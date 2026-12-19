@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600" role="img" aria-label="Illustrative sports car at dusk along a coastal highway">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B112B"/>
+      <stop offset="38%" stop-color="#1D1D48"/>
+      <stop offset="68%" stop-color="#4A2B5B"/>
+      <stop offset="86%" stop-color="#B85D43"/>
+      <stop offset="100%" stop-color="#E29A58"/>
+    </linearGradient>
+    <radialGradient id="sun3" cx="62%" cy="62%" r="28%">
+      <stop offset="0%" stop-color="#FDE6B8" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F59E6C" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F59E6C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27244E"/>
+      <stop offset="50%" stop-color="#131936"/>
+      <stop offset="100%" stop-color="#080D1F"/>
+    </linearGradient>
+    <linearGradient id="road3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10182E"/>
+      <stop offset="100%" stop-color="#060B18"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#1B2847"/>
+      <stop offset="50%" stop-color="#2C3E6B"/>
+      <stop offset="100%" stop-color="#131D36"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Twilight sky -->
+  <rect width="1600" height="980" fill="url(#sky3)"/>
+  <rect width="1600" height="980" fill="url(#sun3)"/>
+
+  <!-- Setting sun on horizon -->
+  <circle cx="990" cy="790" r="115" fill="#FBE4B6" fill-opacity="0.88"/>
+
+  <!-- Distant coastal cliffs -->
+  <path d="M 0 820 L 210 735 L 430 775 L 640 745 L 820 820 Z" fill="#171839"/>
+  <path d="M 1180 820 L 1360 760 L 1600 720 L 1600 840 Z" fill="#151735"/>
+
+  <!-- Ocean & warm sunset reflection -->
+  <rect x="0" y="810" width="1600" height="310" fill="url(#sea3)"/>
+  <g fill="#F4A56B" fill-opacity="0.34">
+    <rect x="860" y="832" width="260" height="8" rx="4"/>
+    <rect x="895" y="858" width="195" height="7" rx="3.5"/>
+    <rect x="920" y="885" width="145" height="6" rx="3"/>
+    <rect x="945" y="914" width="95" height="5" rx="2.5"/>
+  </g>
+
+  <!-- Coastal road deck & low guardrail -->
+  <path d="M 0 1050 Q 740 990 1600 1075 L 1600 1600 L 0 1600 Z" fill="url(#road3)"/>
+  <path d="M 0 1048 Q 740 988 1600 1073" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="5"/>
+  <path d="M 160 1230 Q 820 1190 1520 1265" fill="none" stroke="#F8D186" stroke-opacity="0.22" stroke-width="6" stroke-dasharray="48 36"/>
+
+  <!-- Sleek sports car silhouette -->
+  <g transform="translate(260, 865)">
+    <!-- Soft ground shadow -->
+    <ellipse cx="480" cy="242" rx="420" ry="30" fill="#020510" fill-opacity="0.85"/>
+    <!-- Body lower + fastback profile -->
+    <path d="M 78 192 L 104 142 C 155 128, 228 118, 295 110 C 378 58, 495 40, 620 48 C 708 54, 785 88, 845 122 L 902 142 C 918 149, 926 165, 922 184 L 908 214 L 84 214 Z" fill="url(#carBody)" stroke="#5372A8" stroke-opacity="0.45" stroke-width="3"/>
+    <!-- Greenhouse windows -->
+    <path d="M 332 108 C 402 65, 502 52, 608 58 C 674 62, 725 84, 766 112 Z" fill="#0B132B" stroke="#7FA4D9" stroke-opacity="0.35" stroke-width="2"/>
+    <!-- Tail light glow -->
+    <rect x="96" y="152" width="58" height="12" rx="6" fill="#F97316"/>
+    <ellipse cx="122" cy="158" rx="44" ry="18" fill="#FB923C" fill-opacity="0.35"/>
+    <!-- Headlight glow -->
+    <path d="M 852 144 L 904 152 L 898 164 L 846 156 Z" fill="#E0F2FE"/>
+    <ellipse cx="930" cy="162" rx="70" ry="22" fill="#38BDF8" fill-opacity="0.26"/>
+    <!-- Wheels -->
+    <circle cx="245" cy="204" r="56" fill="#050814" stroke="#334873" stroke-width="7"/>
+    <circle cx="245" cy="204" r="28" fill="#0F172A" stroke="#64748B" stroke-width="4"/>
+    <circle cx="755" cy="204" r="56" fill="#050814" stroke="#334873" stroke-width="7"/>
+    <circle cx="755" cy="204" r="28" fill="#0F172A" stroke="#64748B" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,251 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String                @id @default(cuid())
+  name                 String?
+  email                String                @unique
+  emailVerified        DateTime?
+  passwordHash         String?
+  role                 String                @default("USER")
+  image                String?
+  termsVersion         String?
+  termsAcceptedAt      DateTime?
+  accounts             Account[]
+  sessions             Session[]
+  deviceSessions       UserSession[]
+  otpTokens            OtpToken[]
+  courseEnrollments    CourseEnrollment[]
+  lessonProgress       LessonProgress[]
+  webinarRegistrations WebinarRegistration[]
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+
+  @@index([role])
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model UserSession {
+  id           String    @id @default(cuid())
+  userId       String
+  userAgent    String?
+  ipHash       String?
+  createdAt    DateTime  @default(now())
+  lastActiveAt DateTime  @default(now())
+  revokedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt, createdAt])
+}
+
+model OtpToken {
+  id         String    @id @default(cuid())
+  userId     String
+  email      String
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([email, createdAt])
+  @@index([userId, consumedAt])
+}
+
+model Slide {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  category   String
+  title      String
+  subtitle   String
+  disclaimer String
+  imageUrl   String
+  alt        String
+  featured   Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([featured, sortOrder])
+}
+
+model CourseEnrollment {
+  id             String    @id @default(cuid())
+  userId         String
+  courseSlug     String
+  startedAt      DateTime  @default(now())
+  lastLessonId   String?
+  lastAccessedAt DateTime  @default(now())
+  completedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseSlug])
+  @@index([userId, lastAccessedAt])
+}
+
+model LessonProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  courseSlug  String
+  lessonId    String
+  status      String    @default("in_progress")
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId, courseSlug])
+}
+
+model WebinarRegistration {
+  id           String   @id @default(cuid())
+  userId       String
+  webinarId    String
+  registeredAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, webinarId])
+  @@index([userId])
+}
+
+model TelegramCommunity {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  handle      String
+  inviteUrl   String
+  description String
+  category    String   @default("General Community")
+  memberLabel String   @default("Active Community")
+  isPrimary   Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model ManagedEvent {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  category        String   @default("Nairobi In-Person")
+  badge           String   @default("Upcoming Event")
+  schedule        String
+  venue           String
+  attendance      String   @default("Open Registration")
+  summary         String
+  imageUrl        String   @default("/images/events/session-workshop.jpg")
+  galleryImages   String[] @default([])
+  telegramUrl     String?
+  registrationUrl String?
+  isFeatured      Boolean  @default(false)
+  isPublished     Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model MediaAsset {
+  id         String   @id @default(cuid())
+  filename   String
+  mimeType   String
+  size       Int
+  data       Bytes
+  uploadedBy String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model ManagedCourse {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  code        String   @default("TRK-101")
+  category    String   @default("Core Track")
+  level       String   @default("Beginner")
+  duration    String   @default("4 Weeks")
+  format      String   @default("Online + Live Q&A")
+  summary     String
+  outcomes    String   @default("")
+  imageUrl    String   @default("/images/programs/foundations-chart-study.jpg")
+  targetUrl   String   @default("/classes")
+  telegramUrl String?
+  isFeatured  Boolean  @default(false)
+  isPublished Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model SystemSetting {
+  id                   String   @id @default(cuid())
+  key                  String   @unique @default("global")
+  dashboardHeadline    String   @default("Your Structured Trading Hub & Community Gateway")
+  dashboardSubheadline String   @default("Review live academy announcements, connect with verified Telegram study groups, and choose the learning path that fits your trading stage.")
+  announcementEnabled  Boolean  @default(true)
+  announcementText     String   @default("New Nairobi Risk-Management Workshop & Weekend Chart Clinic registrations are now open.")
+  announcementLink     String?  @default("/events")
+  admissionsOpen       Boolean  @default(true)
+  primaryTelegramUrl   String   @default("https://t.me/renviklabs_community")
+  supportContact       String   @default("support@renviklabs.com")
+  updatedAt            DateTime @updatedAt
+}
