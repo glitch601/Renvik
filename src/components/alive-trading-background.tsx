@@ -11,16 +11,24 @@ interface Candle {
 }
 
 interface ThemePalette {
-  bullBody: string;
-  bullBorder: string;
-  bullWick: string;
-  bullGlow: string;
-  bullVolume: string;
-  bearBody: string;
-  bearBorder: string;
-  bearWick: string;
-  bearGlow: string;
-  bearVolume: string;
+  pastBullBody: string;
+  pastBullBorder: string;
+  pastBullWick: string;
+  pastBullVolume: string;
+  pastBearBody: string;
+  pastBearBorder: string;
+  pastBearWick: string;
+  pastBearVolume: string;
+  liveBullBody: string;
+  liveBullBorder: string;
+  liveBullWick: string;
+  liveBullGlow: string;
+  liveBullVolume: string;
+  liveBearBody: string;
+  liveBearBorder: string;
+  liveBearWick: string;
+  liveBearGlow: string;
+  liveBearVolume: string;
   gridLine: string;
   gridLineStrong: string;
   emaFast: string;
@@ -36,53 +44,75 @@ interface ThemePalette {
 }
 
 const DARK_PALETTE: ThemePalette = {
-  bullBody: "rgba(16, 185, 129, 0.34)",
-  bullBorder: "rgba(52, 211, 153, 0.60)",
-  bullWick: "rgba(52, 211, 153, 0.48)",
-  bullGlow: "rgba(16, 185, 129, 0.24)",
-  bullVolume: "rgba(16, 185, 129, 0.14)",
-  bearBody: "rgba(244, 63, 94, 0.30)",
-  bearBorder: "rgba(251, 113, 133, 0.58)",
-  bearWick: "rgba(251, 113, 133, 0.46)",
-  bearGlow: "rgba(244, 63, 94, 0.22)",
-  bearVolume: "rgba(244, 63, 94, 0.13)",
-  gridLine: "rgba(148, 179, 232, 0.065)",
-  gridLineStrong: "rgba(148, 179, 232, 0.11)",
-  emaFast: "rgba(56, 189, 248, 0.38)",
+  // Dull historical candles (no glow)
+  pastBullBody: "rgba(45, 118, 98, 0.28)",
+  pastBullBorder: "rgba(72, 148, 126, 0.44)",
+  pastBullWick: "rgba(72, 148, 126, 0.36)",
+  pastBullVolume: "rgba(55, 120, 102, 0.14)",
+  pastBearBody: "rgba(148, 68, 86, 0.26)",
+  pastBearBorder: "rgba(176, 92, 110, 0.42)",
+  pastBearWick: "rgba(176, 92, 110, 0.34)",
+  pastBearVolume: "rgba(148, 68, 86, 0.13)",
+  // Glowing active moving candle
+  liveBullBody: "rgba(16, 214, 148, 0.78)",
+  liveBullBorder: "rgba(110, 245, 198, 0.96)",
+  liveBullWick: "rgba(80, 232, 180, 0.90)",
+  liveBullGlow: "rgba(16, 214, 148, 0.88)",
+  liveBullVolume: "rgba(16, 214, 148, 0.34)",
+  liveBearBody: "rgba(251, 78, 112, 0.76)",
+  liveBearBorder: "rgba(255, 148, 168, 0.96)",
+  liveBearWick: "rgba(255, 122, 148, 0.90)",
+  liveBearGlow: "rgba(251, 63, 102, 0.88)",
+  liveBearVolume: "rgba(251, 78, 112, 0.32)",
+  // Chart chrome
+  gridLine: "rgba(148, 179, 232, 0.08)",
+  gridLineStrong: "rgba(148, 179, 232, 0.14)",
+  emaFast: "rgba(56, 189, 248, 0.40)",
   emaSlow: "rgba(59, 130, 246, 0.22)",
   areaTop: "rgba(14, 165, 233, 0.10)",
   areaBottom: "rgba(14, 165, 233, 0.0)",
-  priceLineBull: "rgba(52, 211, 153, 0.42)",
-  priceLineBear: "rgba(251, 113, 133, 0.42)",
-  priceBadgeBg: "rgba(10, 20, 40, 0.72)",
-  priceBadgeBorder: "rgba(120, 150, 210, 0.30)",
-  priceBadgeText: "rgba(241, 245, 255, 0.72)",
-  axisText: "rgba(159, 176, 207, 0.30)",
+  priceLineBull: "rgba(52, 211, 153, 0.56)",
+  priceLineBear: "rgba(251, 113, 133, 0.56)",
+  priceBadgeBg: "rgba(10, 20, 40, 0.84)",
+  priceBadgeBorder: "rgba(120, 150, 210, 0.36)",
+  priceBadgeText: "rgba(241, 245, 255, 0.88)",
+  axisText: "rgba(159, 176, 207, 0.36)",
 };
 
 const LIGHT_PALETTE: ThemePalette = {
-  bullBody: "rgba(5, 150, 105, 0.22)",
-  bullBorder: "rgba(4, 120, 87, 0.42)",
-  bullWick: "rgba(5, 150, 105, 0.36)",
-  bullGlow: "rgba(5, 150, 105, 0.11)",
-  bullVolume: "rgba(5, 150, 105, 0.11)",
-  bearBody: "rgba(225, 29, 72, 0.20)",
-  bearBorder: "rgba(190, 18, 60, 0.40)",
-  bearWick: "rgba(225, 29, 72, 0.34)",
-  bearGlow: "rgba(225, 29, 72, 0.10)",
-  bearVolume: "rgba(225, 29, 72, 0.10)",
-  gridLine: "rgba(15, 35, 72, 0.05)",
-  gridLineStrong: "rgba(15, 35, 72, 0.085)",
-  emaFast: "rgba(2, 132, 199, 0.30)",
-  emaSlow: "rgba(29, 78, 216, 0.17)",
-  areaTop: "rgba(2, 132, 199, 0.075)",
-  areaBottom: "rgba(2, 132, 199, 0.0)",
-  priceLineBull: "rgba(5, 150, 105, 0.34)",
-  priceLineBear: "rgba(225, 29, 72, 0.32)",
-  priceBadgeBg: "rgba(255, 255, 255, 0.78)",
-  priceBadgeBorder: "rgba(15, 35, 72, 0.14)",
-  priceBadgeText: "rgba(11, 22, 48, 0.66)",
-  axisText: "rgba(82, 98, 127, 0.30)",
+  // Darker, dull historical candles for clear visibility in light mode (no glow)
+  pastBullBody: "rgba(18, 68, 58, 0.44)",
+  pastBullBorder: "rgba(12, 52, 44, 0.68)",
+  pastBullWick: "rgba(18, 62, 54, 0.58)",
+  pastBullVolume: "rgba(18, 68, 58, 0.22)",
+  pastBearBody: "rgba(98, 32, 48, 0.42)",
+  pastBearBorder: "rgba(76, 22, 36, 0.66)",
+  pastBearWick: "rgba(88, 28, 42, 0.56)",
+  pastBearVolume: "rgba(98, 32, 48, 0.20)",
+  // Rich darker glowing active moving candle
+  liveBullBody: "rgba(4, 136, 94, 0.90)",
+  liveBullBorder: "rgba(2, 92, 64, 0.98)",
+  liveBullWick: "rgba(4, 120, 84, 0.95)",
+  liveBullGlow: "rgba(16, 185, 129, 0.90)",
+  liveBullVolume: "rgba(4, 136, 94, 0.46)",
+  liveBearBody: "rgba(196, 22, 64, 0.88)",
+  liveBearBorder: "rgba(142, 14, 46, 0.98)",
+  liveBearWick: "rgba(182, 20, 58, 0.95)",
+  liveBearGlow: "rgba(244, 63, 94, 0.88)",
+  liveBearVolume: "rgba(196, 22, 64, 0.44)",
+  // Darker chart chrome for crisp light-mode visibility
+  gridLine: "rgba(15, 28, 56, 0.14)",
+  gridLineStrong: "rgba(15, 28, 56, 0.24)",
+  emaFast: "rgba(12, 74, 138, 0.64)",
+  emaSlow: "rgba(30, 41, 74, 0.44)",
+  areaTop: "rgba(15, 32, 68, 0.14)",
+  areaBottom: "rgba(15, 32, 68, 0.0)",
+  priceLineBull: "rgba(4, 120, 87, 0.72)",
+  priceLineBear: "rgba(190, 18, 60, 0.72)",
+  priceBadgeBg: "rgba(11, 22, 48, 0.90)",
+  priceBadgeBorder: "rgba(15, 35, 72, 0.45)",
+  priceBadgeText: "rgba(248, 250, 252, 0.96)",
+  axisText: "rgba(15, 28, 56, 0.58)",
 };
 
 function readIsLightTheme(): boolean {
@@ -107,6 +137,7 @@ class MarketStream {
   activeElapsedMs = 0;
   readonly candleDurationMs = 2400;
   slideProgress = 1;
+  liveMotion = 0;
 
   constructor(initialCount: number) {
     this.seed(initialCount);
@@ -188,9 +219,14 @@ class MarketStream {
       Math.sin(this.activeElapsedMs * 0.0052 + this.step) * 0.42 +
       Math.cos(this.activeElapsedMs * 0.0115 + this.step * 1.7) * 0.22;
 
+    const prevClose = active.close;
     const lerped =
-      active.close +
-      (this.activeTargetClose + wave - active.close) * Math.min(1, dtMs * 0.0045);
+      prevClose +
+      (this.activeTargetClose + wave - prevClose) * Math.min(1, dtMs * 0.0045);
+
+    const frameDelta = Math.abs(lerped - prevClose) / Math.max(1, dtMs);
+    const targetMotion = Math.min(1, frameDelta * 22);
+    this.liveMotion += (targetMotion - this.liveMotion) * Math.min(1, dtMs * 0.012);
 
     active.close = lerped;
     if (lerped > active.high) active.high = lerped;
@@ -468,6 +504,8 @@ export function AliveTradingBackground() {
       // 3. Volume histogram along bottom edge + Bullish & Bearish Candlesticks
       const bodyWidth = Math.max(7, Math.round(pitch * 0.44));
       const volumeMaxH = height * 0.14;
+      const isLiveMoving = !prefersReducedMotion;
+      const livePulse = (Math.sin(nowMs * 0.0055) + 1) * 0.5;
 
       for (let i = 0; i < visibleCandles.length; i += 1) {
         const candle = visibleCandles[i];
@@ -477,10 +515,17 @@ export function AliveTradingBackground() {
 
         const isBull = candle.close >= candle.open;
         const isLast = i === visibleCandles.length - 1;
+        const shouldGlow = isLast && isLiveMoving;
 
-        // Volume bar at bottom
+        // Volume bar at bottom (dull for past candles, brighter only on live candle)
         const volH = Math.max(4, candle.volume * volumeMaxH);
-        ctx.fillStyle = isBull ? palette.bullVolume : palette.bearVolume;
+        ctx.fillStyle = shouldGlow
+          ? isBull
+            ? palette.liveBullVolume
+            : palette.liveBearVolume
+          : isBull
+            ? palette.pastBullVolume
+            : palette.pastBearVolume;
         ctx.fillRect(
           x - bodyWidth * 0.46,
           height - volH,
@@ -495,35 +540,55 @@ export function AliveTradingBackground() {
         const lowY = priceToY(candle.low);
         const bodyTop = Math.min(openY, closeY);
         const bodyHeight = Math.max(3, Math.abs(closeY - openY));
-
-        // Soft glow halo on active/recent candles
-        if (isLast || i > visibleCandles.length - 8) {
-          ctx.save();
-          ctx.shadowColor = isBull ? palette.bullGlow : palette.bearGlow;
-          ctx.shadowBlur = isLast ? 16 : 9;
-          ctx.fillStyle = isBull ? palette.bullBody : palette.bearBody;
-          ctx.fillRect(x - bodyWidth / 2, bodyTop, bodyWidth, bodyHeight);
-          ctx.restore();
-        }
-
-        // High-low wick
-        ctx.strokeStyle = isBull ? palette.bullWick : palette.bearWick;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(x, highY);
-        ctx.lineTo(x, lowY);
-        ctx.stroke();
-
-        // Candlestick body
-        ctx.fillStyle = isBull ? palette.bullBody : palette.bearBody;
-        ctx.strokeStyle = isBull ? palette.bullBorder : palette.bearBorder;
-        ctx.lineWidth = 1.15;
-
         const rx = x - bodyWidth / 2;
         const radius = Math.min(2.5, bodyHeight / 2);
-        drawRoundedRect(ctx, rx, bodyTop, bodyWidth, bodyHeight, radius);
-        ctx.fill();
-        ctx.stroke();
+
+        if (shouldGlow) {
+          // ONLY the single active moving candle glows while forming
+          const glowColor = isBull ? palette.liveBullGlow : palette.liveBearGlow;
+          const motionBoost = 0.55 + Math.min(0.45, stream.liveMotion * 0.45);
+          const outerBlur = 20 + livePulse * 10 * motionBoost;
+          const innerBlur = 10 + livePulse * 5 * motionBoost;
+
+          ctx.save();
+          // Outer soft glow halo around the active candle body & wick
+          ctx.shadowColor = glowColor;
+          ctx.shadowBlur = outerBlur;
+          ctx.strokeStyle = isBull ? palette.liveBullWick : palette.liveBearWick;
+          ctx.lineWidth = 1.7;
+          ctx.beginPath();
+          ctx.moveTo(x, highY);
+          ctx.lineTo(x, lowY);
+          ctx.stroke();
+
+          ctx.fillStyle = isBull ? palette.liveBullBody : palette.liveBearBody;
+          drawRoundedRect(ctx, rx, bodyTop, bodyWidth, bodyHeight, radius);
+          ctx.fill();
+
+          // Inner crisp bright pass so the live candle pops cleanly
+          ctx.shadowBlur = innerBlur;
+          ctx.strokeStyle = isBull ? palette.liveBullBorder : palette.liveBearBorder;
+          ctx.lineWidth = 1.4;
+          drawRoundedRect(ctx, rx, bodyTop, bodyWidth, bodyHeight, radius);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          // All past candles stay completely dull (zero glow)
+          ctx.strokeStyle = isBull ? palette.pastBullWick : palette.pastBearWick;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(x, highY);
+          ctx.lineTo(x, lowY);
+          ctx.stroke();
+
+          ctx.fillStyle = isBull ? palette.pastBullBody : palette.pastBearBody;
+          ctx.strokeStyle = isBull ? palette.pastBullBorder : palette.pastBearBorder;
+          ctx.lineWidth = 1.05;
+          drawRoundedRect(ctx, rx, bodyTop, bodyWidth, bodyHeight, radius);
+          ctx.fill();
+          ctx.stroke();
+        }
       }
 
       // 4. Live price horizontal guide & pulsing beacon on the active rightmost candle
@@ -547,18 +612,18 @@ export function AliveTradingBackground() {
         ctx.setLineDash([]);
 
         // Pulsing beacon ring around the live candle close
-        const pulse = (Math.sin(nowMs * 0.0055) + 1) * 0.5;
+        const pulse = livePulse;
         ctx.beginPath();
         ctx.arc(liveX, liveY, 4.5 + pulse * 6.5, 0, Math.PI * 2);
         ctx.strokeStyle = lineColor;
-        ctx.globalAlpha = 0.55 - pulse * 0.42;
-        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = 0.60 - pulse * 0.44;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        ctx.globalAlpha = 0.92;
+        ctx.globalAlpha = 0.95;
         ctx.beginPath();
-        ctx.arc(liveX, liveY, 3, 0, Math.PI * 2);
-        ctx.fillStyle = liveBull ? palette.bullBorder : palette.bearBorder;
+        ctx.arc(liveX, liveY, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = liveBull ? palette.liveBullBorder : palette.liveBearBorder;
         ctx.fill();
 
         // Compact subtle live price tag at far right edge on desktop/tablet
@@ -654,11 +719,15 @@ export function AliveTradingBackground() {
       aria-hidden="true"
       className="alive-bg-root pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Layer 1: Theme-aware Scholar Trading Camp photography with gentle ambient motion */}
+      {/* Layer 1A: Primary Scholar Trading Camp photography with gentle ambient motion */}
       <div className="alive-bg-scene alive-bg-scene-dark" />
       <div className="alive-bg-scene alive-bg-scene-light" />
 
-      {/* Layer 2: Semi-opaque linear gradient veil so foreground text stays crystal-clear */}
+      {/* Layer 1B: Secondary Nairobi 100+ seminar crowd & speaker layer blended via linear gradient mask */}
+      <div className="alive-bg-scene-secondary alive-bg-scene-secondary-dark" />
+      <div className="alive-bg-scene-secondary alive-bg-scene-secondary-light" />
+
+      {/* Layer 2: Multi-angle linear gradient blend veil harmonizing both photos for crisp text clarity */}
       <div className="alive-bg-gradient-veil" />
 
       {/* Layer 3: Soft living ambient institutional glow orbs */}

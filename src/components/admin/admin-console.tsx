@@ -18,6 +18,7 @@ import {
   RefreshCw,
   Search,
   Send,
+  Share2,
   Shield,
   ShieldAlert,
   Sparkles,
@@ -32,6 +33,10 @@ import {
 } from "@/lib/academy-content";
 import { buildEventPhotoList, isUploadedMediaUrl } from "@/lib/media-upload";
 import { EventMediaManager } from "@/components/admin/event-media-manager";
+import {
+  ContactChannelsManager,
+  type AdminContactChannel,
+} from "@/components/admin/contact-channels-manager";
 import { BrandLogo } from "@/components/brand-logo";
 import { SignOutButton } from "@/components/sign-out-button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -162,6 +167,8 @@ export interface AdminOverviewStats {
   webinarRegistrations: number;
   activeCommunities: number;
   totalCommunities: number;
+  activeContacts: number;
+  totalContacts: number;
   publishedEvents: number;
   totalEvents: number;
   publishedCourses: number;
@@ -174,6 +181,7 @@ interface AdminConsoleProps {
   admin: { id: string; name: string | null; email: string };
   initialStats: AdminOverviewStats;
   initialCommunities: AdminTelegramCommunity[];
+  initialContactChannels: AdminContactChannel[];
   initialEvents: AdminManagedEvent[];
   initialCourses: AdminManagedCourse[];
   initialUsers: AdminUserRow[];
@@ -186,6 +194,7 @@ type AdminSection =
   | "interactions"
   | "events"
   | "courses"
+  | "contacts"
   | "telegram"
   | "users"
   | "maintenance";
@@ -296,6 +305,7 @@ export function AdminConsole({
   admin,
   initialStats,
   initialCommunities,
+  initialContactChannels,
   initialEvents,
   initialCourses,
   initialUsers,
@@ -310,6 +320,9 @@ export function AdminConsole({
   const [stats, setStats] = useState<AdminOverviewStats>(initialStats);
   const [communities, setCommunities] =
     useState<AdminTelegramCommunity[]>(initialCommunities);
+  const [contactChannels, setContactChannels] = useState<AdminContactChannel[]>(
+    initialContactChannels,
+  );
   const [events, setEvents] = useState<AdminManagedEvent[]>(initialEvents);
   const [courses, setCourses] = useState<AdminManagedCourse[]>(initialCourses);
   const [users, setUsers] = useState<AdminUserRow[]>(initialUsers);
@@ -357,6 +370,7 @@ export function AdminConsole({
       }
       setStats(data.stats);
       setCommunities(data.communities);
+      setContactChannels(data.contactChannels ?? []);
       setEvents(data.events);
       setCourses(data.courses);
       setUsers(data.users);
@@ -815,6 +829,14 @@ export function AdminConsole({
           badge: stats.publishedCourses,
         },
         {
+          id: "contacts",
+          label: "Socials & Contacts",
+          description:
+            "Add and manage official social links, emails, and phone numbers",
+          icon: Share2,
+          badge: stats.activeContacts,
+        },
+        {
           id: "telegram",
           label: "Telegram Links",
           description:
@@ -1199,9 +1221,9 @@ export function AdminConsole({
                     value: String(
                       stats.publishedEvents +
                         stats.publishedCourses +
-                        stats.activeCommunities,
+                        stats.activeContacts,
                     ),
-                    detail: `${stats.publishedEvents} events · ${stats.publishedCourses} courses · ${stats.activeCommunities} Telegram`,
+                    detail: `${stats.publishedEvents} events · ${stats.publishedCourses} courses · ${stats.activeContacts} socials/contacts`,
                     accent: "var(--label)",
                   },
                 ].map((kpi) => (
@@ -1256,10 +1278,10 @@ export function AdminConsole({
 
                 <button
                   type="button"
-                  onClick={() => selectSection("interactions")}
+                  onClick={() => selectSection("contacts")}
                   className="glass-card cursor-pointer p-5 text-left transition-colors hover:border-[var(--label)]"
                 >
-                  <Activity
+                  <Share2
                     className="h-5 w-5"
                     style={{ color: "var(--label)" }}
                   />
@@ -1267,14 +1289,14 @@ export function AdminConsole({
                     className="font-heading mt-3 mb-1 text-[16px] font-bold"
                     style={{ color: "var(--text)" }}
                   >
-                    Monitor User Interactions
+                    Socials, Emails &amp; Phones
                   </h2>
                   <p
                     className="m-0 text-[13px] leading-[1.5]"
                     style={{ color: "var(--muted)" }}
                   >
-                    Inspect active sessions, course activity, lesson progress,
-                    and webinar signups.
+                    Add official social media profiles, support emails, and
+                    phone numbers displayed across the site.
                   </p>
                 </button>
 
@@ -3156,6 +3178,17 @@ export function AdminConsole({
           ) : null}
 
           {/* =================================================================
+              SECTION 5B: SOCIALS, EMAILS & PHONE NUMBERS
+          ================================================================= */}
+          {activeSection === "contacts" ? (
+            <ContactChannelsManager
+              items={contactChannels}
+              onRefresh={refreshAll}
+              onNotice={showNotice}
+            />
+          ) : null}
+
+          {/* =================================================================
               SECTION 6: USERS & ACCESS CONTROL
           ================================================================= */}
           {activeSection === "users" ? (
@@ -3559,12 +3592,12 @@ export function AdminConsole({
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label className="mb-1 block text-[12px] font-semibold">
-                      Primary Telegram URL
+                      Primary Telegram URL (Optional)
                     </label>
                     <input
                       type="url"
-                      required
                       value={settings.primaryTelegramUrl}
+                      placeholder="https://t.me/your_channel"
                       onChange={(e) =>
                         setSettings((prev) => ({
                           ...prev,
@@ -3576,12 +3609,12 @@ export function AdminConsole({
                   </div>
                   <div>
                     <label className="mb-1 block text-[12px] font-semibold">
-                      Support Contact
+                      Default Support Contact (Optional)
                     </label>
                     <input
                       type="text"
-                      required
                       value={settings.supportContact}
+                      placeholder="support@yourdomain.com"
                       onChange={(e) =>
                         setSettings((prev) => ({
                           ...prev,

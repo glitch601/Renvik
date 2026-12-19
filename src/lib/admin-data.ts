@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_SYSTEM_SETTING } from "@/lib/academy-content";
+import { normalizeContactKind } from "@/lib/contact-channels";
 
 export async function getAdminManagementSnapshot() {
   const startedAt = Date.now();
@@ -15,6 +16,7 @@ export async function getAdminManagementSnapshot() {
     completedLessons,
     webinarRegistrationsCount,
     communities,
+    contactChannels,
     events,
     courses,
     users,
@@ -39,6 +41,9 @@ export async function getAdminManagementSnapshot() {
     prisma.webinarRegistration.count(),
     prisma.telegramCommunity.findMany({
       orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }, { createdAt: "asc" }],
+    }),
+    prisma.contactChannel.findMany({
+      orderBy: [{ kind: "asc" }, { sortOrder: "asc" }, { createdAt: "asc" }],
     }),
     prisma.managedEvent.findMany({
       orderBy: [{ isFeatured: "desc" }, { sortOrder: "asc" }, { createdAt: "desc" }],
@@ -114,6 +119,8 @@ export async function getAdminManagementSnapshot() {
       webinarRegistrations: webinarRegistrationsCount,
       activeCommunities: communities.filter((c) => c.isActive).length,
       totalCommunities: communities.length,
+      activeContacts: contactChannels.filter((c) => c.isActive).length,
+      totalContacts: contactChannels.length,
       publishedEvents: events.filter((e) => e.isPublished).length,
       totalEvents: events.length,
       publishedCourses: courses.filter((c) => c.isPublished).length,
@@ -121,6 +128,16 @@ export async function getAdminManagementSnapshot() {
       dbLatencyMs,
     },
     communities,
+    contactChannels: contactChannels.map((c) => ({
+      id: c.id,
+      kind: normalizeContactKind(c.kind),
+      platform: c.platform,
+      label: c.label,
+      value: c.value,
+      handle: c.handle,
+      isActive: c.isActive,
+      sortOrder: c.sortOrder,
+    })),
     events,
     courses,
     users: users.map((u) => ({

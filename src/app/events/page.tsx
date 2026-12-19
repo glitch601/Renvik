@@ -12,7 +12,10 @@ import {
   Users,
 } from "lucide-react";
 import { auth } from "@/lib/auth";
-import { getPublishedManagedEvents } from "@/lib/academy-content";
+import {
+  getActiveContactChannels,
+  getPublishedManagedEvents,
+} from "@/lib/academy-content";
 import { SiteHeader } from "@/components/site-header";
 import { TradingSymbolTicker } from "@/components/portfolio/trading-symbol-ticker";
 import {
@@ -43,9 +46,10 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function EventsPage() {
-  const [session, managedEvents] = await Promise.all([
+  const [session, managedEvents, contactChannels] = await Promise.all([
     auth().catch(() => null),
     getPublishedManagedEvents(),
+    getActiveContactChannels(),
   ]);
   const isSignedIn = Boolean(session?.user?.id);
   const isAdmin = session?.user?.role === "ADMIN";
@@ -378,7 +382,7 @@ export default async function EventsPage() {
         </div>
       </main>
 
-      <PortfolioFooter activePage="events" />
+      <PortfolioFooter activePage="events" contactChannels={contactChannels} />
     </div>
   );
 }

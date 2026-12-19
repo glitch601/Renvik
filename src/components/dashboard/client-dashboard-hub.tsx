@@ -22,12 +22,14 @@ import {
   Users,
 } from "lucide-react";
 import type {
+  PublicContactChannel,
   PublicManagedCourse,
   PublicManagedEvent,
   PublicSystemSetting,
   PublicTelegramCommunity,
 } from "@/lib/academy-content";
 import { EventImageGallery } from "@/components/event-image-gallery";
+import { PublicContactSocialsStrip } from "@/components/contact-socials-section";
 
 interface ClientDashboardHubProps {
   brandName: string;
@@ -39,6 +41,7 @@ interface ClientDashboardHubProps {
   totalLessons: number;
   coursePercent: number;
   communities: readonly PublicTelegramCommunity[];
+  contactChannels?: readonly PublicContactChannel[];
   events: readonly PublicManagedEvent[];
   courses: readonly PublicManagedCourse[];
   settings: PublicSystemSetting;
@@ -56,6 +59,7 @@ export function ClientDashboardHub({
   totalLessons,
   coursePercent,
   communities,
+  contactChannels = [],
   events,
   courses,
   settings,
@@ -1129,6 +1133,15 @@ export function ClientDashboardHub({
           ) : null}
         </div>
       )}
+
+      {contactChannels.length > 0 ? (
+        <div className="mt-10">
+          <PublicContactSocialsStrip
+            channels={contactChannels}
+            sectionId="dashboard-contacts"
+          />
+        </div>
+      ) : null}
 
       <p
         className="mt-10 text-[12.5px]"

@@ -1,4 +1,10 @@
 import { prisma } from "@/lib/prisma";
+import {
+  normalizeContactKind,
+  type PublicContactChannel,
+} from "@/lib/contact-channels";
+
+export type { ContactChannelKind, PublicContactChannel } from "@/lib/contact-channels";
 
 export interface PublicTelegramCommunity {
   id: string;
@@ -154,10 +160,11 @@ export async function getClientHubContent(): Promise<{
   communities: PublicTelegramCommunity[];
   events: PublicManagedEvent[];
   courses: PublicManagedCourse[];
+  contactChannels: PublicContactChannel[];
   settings: PublicSystemSetting;
 }> {
   try {
-    const [communities, events, courses, settingRow] = await Promise.all([
+    const [communities, events, courses, contactRows, settingRow] = await Promise.all([
       prisma.telegramCommunity.findMany({
         where: { isActive: true },
         orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }, { createdAt: "asc" }],
@@ -216,6 +223,19 @@ export async function getClientHubContent(): Promise<{
           sortOrder: true,
         },
       }),
+      prisma.contactChannel.findMany({
+        where: { isActive: true },
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+        select: {
+          id: true,
+          kind: true,
+          platform: true,
+          label: true,
+          value: true,
+          handle: true,
+          sortOrder: true,
+        },
+      }),
       prisma.systemSetting.findUnique({
         where: { key: "global" },
       }),
@@ -227,6 +247,10 @@ export async function getClientHubContent(): Promise<{
       courses: courses.map((course) => ({
         ...course,
         outcomes: parseOutcomes(course.outcomes),
+      })),
+      contactChannels: contactRows.map((row) => ({
+        ...row,
+        kind: normalizeContactKind(row.kind),
       })),
       settings: settingRow
         ? {
@@ -247,8 +271,36 @@ export async function getClientHubContent(): Promise<{
       communities: [],
       events: [],
       courses: [],
+      contactChannels: [],
       settings: DEFAULT_SYSTEM_SETTING,
     };
+  }
+}
+
+export async function getActiveContactChannels(): Promise<
+  PublicContactChannel[]
+> {
+  try {
+    const rows = await prisma.contactChannel.findMany({
+      where: { isActive: true },
+      orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+      select: {
+        id: true,
+        kind: true,
+        platform: true,
+        label: true,
+        value: true,
+        handle: true,
+        sortOrder: true,
+      },
+    });
+
+    return rows.map((row) => ({
+      ...row,
+      kind: normalizeContactKind(row.kind),
+    }));
+  } catch {
+    return [];
   }
 }
 

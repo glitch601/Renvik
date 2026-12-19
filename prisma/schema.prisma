@@ -249,3 +249,18 @@ model SystemSetting {
   supportContact       String   @default("support@renviklabs.com")
   updatedAt            DateTime @updatedAt
 }
+
+model ContactChannel {
+  id        String   @id @default(cuid())
+  kind      String   // "SOCIAL" | "EMAIL" | "PHONE"
+  platform  String   // e.g. "Instagram", "WhatsApp", "X (Twitter)", "Email", "Phone"
+  label     String
+  value     String
+  handle    String?
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, kind, sortOrder])
+}

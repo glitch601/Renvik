@@ -62,6 +62,7 @@ export default async function DashboardPage() {
         totalLessons={CRASH_COURSE_META.totalLessons}
         coursePercent={coursePercent}
         communities={hubContent.communities}
+        contactChannels={hubContent.contactChannels}
         events={hubContent.events}
         courses={hubContent.courses}
         settings={hubContent.settings}

@@ -8,6 +8,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { auth } from "@/lib/auth";
+import { getActiveContactChannels } from "@/lib/academy-content";
 import { SiteHeader } from "@/components/site-header";
 import { TradingSymbolTicker } from "@/components/portfolio/trading-symbol-ticker";
 import {
@@ -37,7 +38,10 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function ProgramsPage() {
-  const session = await auth().catch(() => null);
+  const [session, contactChannels] = await Promise.all([
+    auth().catch(() => null),
+    getActiveContactChannels(),
+  ]);
   const isSignedIn = Boolean(session?.user?.id);
   const isAdmin = session?.user?.role === "ADMIN";
 
@@ -233,7 +237,7 @@ export default async function ProgramsPage() {
         />
       </main>
 
-      <PortfolioFooter activePage="programs" />
+      <PortfolioFooter activePage="programs" contactChannels={contactChannels} />
     </div>
   );
 }

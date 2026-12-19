@@ -18,20 +18,19 @@ import {
   getPublicCourseCategories,
 } from "@/content/classes";
 import { AcademicProgressionCarousel } from "@/components/academic-progression-carousel";
-import { CohortReadinessChart } from "@/components/academy-charts";
 import { CrashCourseModulesPanel } from "@/components/crash-course-modules-panel";
 import { HeroDynamicCopy } from "@/components/hero-dynamic-copy";
 import { HeroShowcaseCarousel } from "@/components/hero-showcase-carousel";
-import { TelegramCommunitiesStrip } from "@/components/telegram-communities-strip";
+import { PublicContactSocialsStrip } from "@/components/contact-socials-section";
 import { HERO_SHOWCASE_SLIDES } from "@/content/hero-showcase";
-import type { PublicTelegramCommunity } from "@/lib/academy-content";
+import type { PublicContactChannel } from "@/lib/contact-channels";
 
 export function AcademyLanding({
   isSignedIn = false,
-  telegramCommunities = [],
+  contactChannels = [],
 }: {
   isSignedIn?: boolean;
-  telegramCommunities?: readonly PublicTelegramCommunity[];
+  contactChannels?: readonly PublicContactChannel[];
 }) {
   const primaryHref = isSignedIn ? "/dashboard" : "/auth#signup";
   const primaryLabel = isSignedIn ? "Go to Dashboard" : "Get Started Free";
@@ -254,7 +253,7 @@ export function AcademyLanding({
       </section>
 
       {/* ================================================================
-          4. CRASH COURSE MODULES & AUDITABLE COHORT BENCHMARKS (2-COLUMN ROW)
+          4. CRASH COURSE MODULES (FULL-WIDTH, BLENDED WITH BACKGROUND)
       ================================================================ */}
       <section id="classes" aria-labelledby="classes-summary-heading" className="mt-16 scroll-mt-20 lg:mt-20">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -263,14 +262,14 @@ export function AcademyLanding({
               className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
               style={{ color: "var(--label)" }}
             >
-              {CRASH_COURSE_META.code} · Curriculum &amp; Auditable Benchmarks
+              {CRASH_COURSE_META.code} · Curriculum Overview
             </p>
             <h2
               id="classes-summary-heading"
               className="font-heading mt-1.5 mb-0 text-[24px] font-extrabold tracking-[-0.02em] sm:text-[28px]"
               style={{ color: "var(--text)" }}
             >
-              Crash Course Modules &amp; Cohort Progression
+              Crash Course Modules
             </h2>
           </div>
           <Link
@@ -283,14 +282,8 @@ export function AcademyLanding({
           </Link>
         </div>
 
-        {/* Merged 2-Column Row: Categorized Modules (Left) + Redesigned Readiness Chart (Right) */}
-        <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-6">
-            <CrashCourseModulesPanel modules={classModules} isSignedIn={isSignedIn} />
-          </div>
-          <div className="lg:col-span-6">
-            <CohortReadinessChart />
-          </div>
+        <div className="mt-6">
+          <CrashCourseModulesPanel modules={classModules} isSignedIn={isSignedIn} />
         </div>
       </section>
 
@@ -443,11 +436,11 @@ export function AcademyLanding({
       </section>
 
       {/* ================================================================
-          6.5. OFFICIAL TELEGRAM TRADING COMMUNITIES (ADMIN-CONTROLLED)
+          6.5. OFFICIAL SOCIALS & CONTACT CHANNELS (ADMIN-CONTROLLED)
       ================================================================ */}
-      {telegramCommunities.length > 0 ? (
+      {contactChannels.length > 0 ? (
         <div className="mt-16 lg:mt-20">
-          <TelegramCommunitiesStrip communities={telegramCommunities} />
+          <PublicContactSocialsStrip channels={contactChannels} />
         </div>
       ) : null}
 

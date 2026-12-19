@@ -26,6 +26,7 @@ export default async function AdminPage() {
       admin={{ id: admin.id, name: admin.name, email: admin.email }}
       initialStats={snapshot.stats}
       initialCommunities={snapshot.communities}
+      initialContactChannels={snapshot.contactChannels}
       initialEvents={snapshot.events}
       initialCourses={snapshot.courses}
       initialUsers={snapshot.users}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { auth } from "@/lib/auth";
+import { getActiveContactChannels } from "@/lib/academy-content";
 import { APP_URL, BRAND_NAME, SEO_KEYWORDS } from "@/lib/brand";
 import { FAQ_ITEMS, getFaqPlainTextAnswer } from "@/content/faq";
 import { SiteHeader } from "@/components/site-header";
@@ -62,8 +63,12 @@ const faqJsonLd = {
 };
 
 export default async function FaqPage() {
-  const session = await auth().catch(() => null);
+  const [session, contactChannels] = await Promise.all([
+    auth().catch(() => null),
+    getActiveContactChannels(),
+  ]);
   const isSignedIn = Boolean(session?.user?.id);
+  const isAdmin = session?.user?.role === "ADMIN";
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -71,7 +76,7 @@ export default async function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <SiteHeader isSignedIn={isSignedIn} />
+      <SiteHeader isSignedIn={isSignedIn} isAdmin={isAdmin} />
 
       <main
         id="main-content"
@@ -100,7 +105,7 @@ export default async function FaqPage() {
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter contactChannels={contactChannels} />
     </div>
   );
 }

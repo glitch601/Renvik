@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
+import { getActiveContactChannels } from "@/lib/academy-content";
 import { SiteHeader } from "@/components/site-header";
+import { PublicContactSocialsStrip } from "@/components/contact-socials-section";
 import { BRAND_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -13,12 +15,16 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function HelpPage() {
-  const session = await auth().catch(() => null);
+  const [session, contactChannels] = await Promise.all([
+    auth().catch(() => null),
+    getActiveContactChannels(),
+  ]);
   const isSignedIn = Boolean(session?.user?.id);
+  const isAdmin = session?.user?.role === "ADMIN";
 
   return (
     <div className="min-h-dvh">
-      <SiteHeader isSignedIn={isSignedIn} />
+      <SiteHeader isSignedIn={isSignedIn} isAdmin={isAdmin} />
       <main className="w-full px-4 py-8 sm:px-6 lg:px-8 xl:px-10">
         <div className="glass-card p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -84,6 +90,20 @@ export default async function HelpPage() {
               </p>
             </section>
           </div>
+          {contactChannels.length > 0 ? (
+            <div
+              className="mt-8 pt-6"
+              style={{ borderTop: "1px solid var(--line)" }}
+            >
+              <PublicContactSocialsStrip
+                channels={contactChannels}
+                sectionId="direct-contact"
+                eyebrow="Direct Support & Official Socials"
+                title="Contact Our Team Directly"
+                subtitle="Use any of the official emails, phone numbers, or social channels below to reach our support desk."
+              />
+            </div>
+          ) : null}
         </div>
       </main>
     </div>

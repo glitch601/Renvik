@@ -17,21 +17,29 @@
   --focus-ring: rgba(56, 189, 248, 0.18);
   --alive-veil: linear-gradient(
     135deg,
-    rgba(6, 11, 28, 0.82) 0%,
-    rgba(9, 19, 44, 0.70) 46%,
-    rgba(6, 16, 36, 0.76) 74%,
-    rgba(6, 11, 28, 0.86) 100%
+    rgba(6, 11, 28, 0.56) 0%,
+    rgba(9, 19, 44, 0.36) 46%,
+    rgba(6, 16, 36, 0.42) 74%,
+    rgba(6, 11, 28, 0.62) 100%
   );
   --alive-vignette: linear-gradient(
-    180deg,
-    rgba(6, 11, 28, 0.48) 0%,
-    rgba(6, 11, 28, 0.22) 24%,
-    rgba(6, 11, 28, 0.24) 76%,
-    rgba(6, 11, 28, 0.58) 100%
-  );
-  --alive-orb-bull: rgba(16, 185, 129, 0.13);
-  --alive-orb-bear: rgba(244, 63, 94, 0.11);
-  --alive-orb-brand: rgba(37, 99, 235, 0.18);
+      180deg,
+      rgba(6, 11, 28, 0.62) 0%,
+      rgba(6, 11, 28, 0.34) 24%,
+      rgba(6, 11, 28, 0.30) 50%,
+      rgba(6, 11, 28, 0.36) 76%,
+      rgba(6, 11, 28, 0.66) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(6, 11, 28, 0.28) 0%,
+      rgba(6, 11, 28, 0.06) 24%,
+      rgba(6, 11, 28, 0.06) 76%,
+      rgba(6, 11, 28, 0.28) 100%
+    );
+  --alive-orb-bull: rgba(16, 185, 129, 0.09);
+  --alive-orb-bear: rgba(244, 63, 94, 0.08);
+  --alive-orb-brand: rgba(37, 99, 235, 0.13);
   color-scheme: dark;
 }
 
@@ -52,21 +60,29 @@
   --focus-ring: rgba(56, 189, 248, 0.22);
   --alive-veil: linear-gradient(
     135deg,
-    rgba(238, 243, 251, 0.82) 0%,
-    rgba(244, 248, 255, 0.72) 48%,
-    rgba(234, 241, 252, 0.78) 76%,
-    rgba(238, 243, 251, 0.86) 100%
+    rgba(238, 243, 251, 0.60) 0%,
+    rgba(244, 248, 255, 0.44) 48%,
+    rgba(234, 241, 252, 0.50) 76%,
+    rgba(238, 243, 251, 0.66) 100%
   );
   --alive-vignette: linear-gradient(
-    180deg,
-    rgba(238, 243, 251, 0.46) 0%,
-    rgba(238, 243, 251, 0.20) 24%,
-    rgba(238, 243, 251, 0.22) 76%,
-    rgba(238, 243, 251, 0.52) 100%
-  );
-  --alive-orb-bull: rgba(5, 150, 105, 0.11);
-  --alive-orb-bear: rgba(225, 29, 72, 0.08);
-  --alive-orb-brand: rgba(2, 132, 199, 0.13);
+      180deg,
+      rgba(238, 243, 251, 0.58) 0%,
+      rgba(238, 243, 251, 0.32) 24%,
+      rgba(238, 243, 251, 0.26) 50%,
+      rgba(238, 243, 251, 0.34) 76%,
+      rgba(238, 243, 251, 0.62) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(238, 243, 251, 0.24) 0%,
+      rgba(238, 243, 251, 0.06) 24%,
+      rgba(238, 243, 251, 0.06) 76%,
+      rgba(238, 243, 251, 0.24) 100%
+    );
+  --alive-orb-bull: rgba(5, 150, 105, 0.08);
+  --alive-orb-bear: rgba(225, 29, 72, 0.06);
+  --alive-orb-brand: rgba(2, 132, 199, 0.09);
   color-scheme: light;
 }
 
@@ -143,6 +159,18 @@ body {
   }
 }
 
+@keyframes alive-scene-drift-secondary {
+  0% {
+    transform: scale(1.06) translate3d(1.0%, 0.6%, 0);
+  }
+  50% {
+    transform: scale(1.03) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(0.5%, -0.9%, 0);
+  }
+}
+
 @keyframes alive-orb-float-a {
   0%,
   100% {
@@ -181,14 +209,14 @@ body {
 
 .alive-bg-scene-dark {
   display: block;
-  opacity: 0.56;
-  filter: brightness(0.62) contrast(1.10) saturate(0.86) blur(1px);
+  opacity: 0.42;
+  filter: brightness(0.66) contrast(1.06) saturate(0.86) blur(0.8px);
 }
 
 .alive-bg-scene-light {
   display: none;
-  opacity: 0.48;
-  filter: brightness(1.04) contrast(0.96) saturate(0.86) blur(1px);
+  opacity: 0.34;
+  filter: brightness(1.02) contrast(0.98) saturate(0.86) blur(0.8px);
 }
 
 :root[data-theme="light"] .alive-bg-scene-dark {
@@ -196,6 +224,51 @@ body {
 }
 
 :root[data-theme="light"] .alive-bg-scene-light {
+  display: block;
+}
+
+.alive-bg-scene-secondary {
+  position: absolute;
+  inset: -4%;
+  background-image: url("/images/events/nairobi-seminar-crowd.jpg");
+  background-position: center 44%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(
+    118deg,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.84) 36%,
+    rgba(0, 0, 0, 0.52) 60%,
+    rgba(0, 0, 0, 0.90) 100%
+  );
+  mask-image: linear-gradient(
+    118deg,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.84) 36%,
+    rgba(0, 0, 0, 0.52) 60%,
+    rgba(0, 0, 0, 0.90) 100%
+  );
+  animation: alive-scene-drift-secondary 38s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.alive-bg-scene-secondary-dark {
+  display: block;
+  opacity: 0.58;
+  filter: brightness(0.74) contrast(1.08) saturate(0.90) blur(0.5px);
+}
+
+.alive-bg-scene-secondary-light {
+  display: none;
+  opacity: 0.46;
+  filter: brightness(1.00) contrast(1.00) saturate(0.88) blur(0.5px);
+}
+
+:root[data-theme="light"] .alive-bg-scene-secondary-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .alive-bg-scene-secondary-light {
   display: block;
 }
 
@@ -245,6 +318,11 @@ body {
   display: block;
   width: 100%;
   height: 100%;
+  opacity: 0.82;
+}
+
+:root[data-theme="light"] .alive-bg-canvas {
+  opacity: 0.88;
 }
 
 .alive-bg-vignette {
@@ -892,6 +970,7 @@ summary:focus-visible {
   .system-loader-shimmer,
   .nav-dropdown-panel,
   .alive-bg-scene,
+  .alive-bg-scene-secondary,
   .alive-bg-orb {
     animation: none !important;
   }

@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/brand";
 import { BrandLogo } from "@/components/brand-logo";
+import { FooterContactSocialsRow } from "@/components/contact-socials-section";
+import type { PublicContactChannel } from "@/lib/contact-channels";
 
 export function PortfolioFooter({
   activePage,
+  contactChannels = [],
 }: {
   activePage: "events" | "programs";
+  contactChannels?: readonly PublicContactChannel[];
 }) {
   return (
     <footer
@@ -55,6 +59,8 @@ export function PortfolioFooter({
           </Link>
         </div>
       </div>
+
+      <FooterContactSocialsRow channels={contactChannels} />
 
       <div
         className="flex flex-col items-start justify-between gap-5 pt-6 text-[12.5px] lg:flex-row lg:items-center"

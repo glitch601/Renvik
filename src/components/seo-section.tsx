@@ -3,6 +3,8 @@ import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { BRAND_NAME } from "@/lib/brand";
 import { FAQ_ITEMS } from "@/content/faq";
 import { BrandLogo } from "@/components/brand-logo";
+import { FooterContactSocialsRow } from "@/components/contact-socials-section";
+import type { PublicContactChannel } from "@/lib/contact-channels";
 
 const ACADEMY_QUICK_FACTS = [
   {
@@ -265,12 +267,17 @@ export function InstitutionalFaqSection() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({
+  contactChannels = [],
+}: {
+  contactChannels?: readonly PublicContactChannel[];
+} = {}) {
   return (
     <footer
       className="mt-10 w-full px-4 pt-8 pb-12 sm:px-6 lg:px-8 xl:px-10"
       style={{ borderTop: "1px solid var(--line)" }}
     >
+      <FooterContactSocialsRow channels={contactChannels} />
       <div
         className="flex flex-col items-start justify-between gap-5 text-[12.5px] lg:flex-row lg:items-center"
         style={{ color: "var(--muted)" }}
