@@ -4,15 +4,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   BookOpen,
-  Building2,
-  Calendar,
+  Cpu,
+  Globe2,
   GraduationCap,
+  Handshake,
+  History,
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
-import { BRAND_NAME } from "@/lib/brand";
+import {
+  BRAND_NAME,
+  FOUNDING_YEAR,
+  LEGACY_BRAND_NAME,
+  REBRAND_YEAR,
+} from "@/lib/brand";
 import {
   ACADEMY_STATS,
   HERO_HEADLINE_ROTATING_WORDS,
@@ -77,7 +83,7 @@ export function HeroDynamicCopy({
 
   return (
     <div className="lg:col-span-5">
-      {/* Live Rotating Institutional Badge */}
+      {/* Live Rotating Global Institutional Badge */}
       <div
         className="inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold tracking-[0.06em] uppercase"
         style={{
@@ -102,16 +108,16 @@ export function HeroDynamicCopy({
         </span>
       </div>
 
-      {/* Dynamic Kinetic Headline */}
+      {/* Dynamic SEO & AI-Search Aligned Kinetic Headline */}
       <h1
         className="font-heading mt-4 mb-0 font-extrabold tracking-[-0.03em]"
         style={{
-          fontSize: "clamp(30px, 3.6vw, 48px)",
+          fontSize: "clamp(30px, 3.55vw, 47px)",
           lineHeight: 1.08,
           color: "var(--text)",
         }}
       >
-        Structured Trading Education Built Like a{" "}
+        Global Institutional Trading &amp;{" "}
         <span
           key={wordIndex}
           className="hero-word-enter inline-block"
@@ -136,7 +142,7 @@ export function HeroDynamicCopy({
           }}
         >
           <TrendingUp className="h-3 w-3" aria-hidden="true" />
-          Live Focus
+          Global Mandate
         </span>
         <div className="min-h-[24px] flex-1">
           <p
@@ -150,17 +156,49 @@ export function HeroDynamicCopy({
       </div>
 
       <p
-        className="mt-3.5 mb-0 max-w-[54ch] text-[15.5px] leading-[1.6]"
+        className="mt-3.5 mb-0 max-w-[56ch] text-[15px] leading-[1.62]"
         style={{ color: "var(--muted)" }}
       >
-        {BRAND_NAME} trains disciplined forex and financial market traders
-        through graded terms, live Nairobi workshops, and prop-firm risk
-        governance — giving students, proprietary firms, and partners clear
-        academic standards before sign-in.
+        Founded in {FOUNDING_YEAR} as the{" "}
+        <strong style={{ color: "var(--text)" }}>{LEGACY_BRAND_NAME}</strong>{" "}
+        and globally rebranded to{" "}
+        <strong style={{ color: "var(--text)" }}>{BRAND_NAME}</strong> in{" "}
+        {REBRAND_YEAR}, we incubate funded-ready FX, Gold, and Index traders
+        across 38+ countries using AI-audited trade ledgers, quantitative
+        drawdown governance, and direct proprietary trading firm sponsorships.
       </p>
 
-      {/* Primary & Secondary CTAs */}
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      {/* Provenance & Rebrand History Callout Pill */}
+      <a
+        href="#heritage"
+        className="mt-3.5 inline-flex max-w-full items-center gap-2 rounded-xl px-3 py-2 text-[12px] font-medium no-underline transition-colors hover:border-[var(--label)]"
+        style={{
+          backgroundColor: "rgba(14, 165, 233, 0.08)",
+          border: "1px solid var(--line)",
+          color: "var(--text)",
+        }}
+      >
+        <History
+          className="h-3.5 w-3.5 shrink-0"
+          style={{ color: "var(--status)" }}
+          aria-hidden="true"
+        />
+        <span className="truncate">
+          Verified 5-Year Track Record: Explore our{" "}
+          <strong style={{ color: "var(--label)" }}>
+            {LEGACY_BRAND_NAME} &rarr; {BRAND_NAME}
+          </strong>{" "}
+          rebrand &amp; past events
+        </span>
+        <ArrowRight
+          className="h-3.5 w-3.5 shrink-0"
+          style={{ color: "var(--label)" }}
+          aria-hidden="true"
+        />
+      </a>
+
+      {/* Primary & Prop-Firm Sponsorship CTAs */}
+      <div className="mt-5 flex flex-wrap items-center gap-3">
         <Link
           href={primaryHref}
           className="btn-primary h-11 px-6 text-[14.5px] no-underline"
@@ -168,27 +206,43 @@ export function HeroDynamicCopy({
           <span>{primaryLabel}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <a
-          href="#programs"
-          className="btn-secondary h-11 px-5 text-[14px] no-underline"
+        <Link
+          href="/events/sponsorships"
+          className="btn-secondary h-11 px-5 text-[13.5px] no-underline"
+        >
+          <Handshake className="h-4 w-4" aria-hidden="true" />
+          <span>Prop-Firm Sponsorships</span>
+        </Link>
+        <Link
+          href="/classes#programs-portfolio"
+          className="btn-secondary h-11 px-5 text-[13.5px] no-underline"
         >
           <BookOpen className="h-4 w-4" aria-hidden="true" />
-          <span>View Programs</span>
-        </a>
-        <Link
-          href="/events"
-          className="btn-secondary h-11 px-5 text-[14px] no-underline"
-        >
-          <Calendar className="h-4 w-4" aria-hidden="true" />
-          <span>Upcoming Events</span>
+          <span>Classes &amp; Tracks</span>
         </Link>
       </div>
 
-      {/* Compliance & Trust Strip */}
+      {/* Compliance, Global Reach & Tech Trust Strip */}
       <div
-        className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium"
+        className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium"
         style={{ color: "var(--muted)" }}
       >
+        <span className="inline-flex items-center gap-1.5">
+          <Globe2
+            className="h-4 w-4 shrink-0"
+            style={{ color: "var(--label)" }}
+            aria-hidden="true"
+          />
+          38+ Countries · UTC / GMT / EST
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Cpu
+            className="h-4 w-4 shrink-0"
+            style={{ color: "var(--label)" }}
+            aria-hidden="true"
+          />
+          AI Journal &amp; Drawdown Telemetry
+        </span>
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck
             className="h-4 w-4 shrink-0"
@@ -197,27 +251,11 @@ export function HeroDynamicCopy({
           />
           100% Educational · Zero Signals
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Building2
-            className="h-4 w-4 shrink-0"
-            style={{ color: "var(--label)" }}
-            aria-hidden="true"
-          />
-          Prop-Firm &amp; Investor Ready
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Award
-            className="h-4 w-4 shrink-0"
-            style={{ color: "var(--label)" }}
-            aria-hidden="true"
-          />
-          Graded Risk Rubrics
-        </span>
       </div>
 
-      {/* Dynamic Spotlight 4-Card Academic Scorecard */}
+      {/* Dynamic Spotlight 4-Card Academic & Institutional Scorecard */}
       <div
-        className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2"
+        className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2"
         onMouseEnter={() => setStatsHovered(true)}
         onMouseLeave={() => setStatsHovered(false)}
       >

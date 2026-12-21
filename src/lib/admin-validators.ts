@@ -122,7 +122,7 @@ export const managedEventCreateSchema = z.strictObject({
     .string()
     .transform(sanitizePlainText)
     .pipe(z.string().min(2).max(50))
-    .default("Nairobi In-Person"),
+    .default("Global Hybrid Summit"),
   badge: z
     .string()
     .transform(sanitizePlainText)

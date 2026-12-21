@@ -245,8 +245,8 @@ model SystemSetting {
   announcementText     String   @default("New Nairobi Risk-Management Workshop & Weekend Chart Clinic registrations are now open.")
   announcementLink     String?  @default("/events")
   admissionsOpen       Boolean  @default(true)
-  primaryTelegramUrl   String   @default("https://t.me/renviklabs_community")
-  supportContact       String   @default("support@renviklabs.com")
+  primaryTelegramUrl   String   @default("https://t.me/thetradersgulid_community")
+  supportContact       String   @default("support@thetradersgulid.com")
   updatedAt            DateTime @updatedAt
 }
 

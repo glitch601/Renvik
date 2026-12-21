@@ -11,7 +11,6 @@ import {
   ExternalLink,
   Images,
   LayoutDashboard,
-  Menu,
   MonitorSmartphone,
   Pencil,
   Plus,
@@ -37,9 +36,10 @@ import {
   ContactChannelsManager,
   type AdminContactChannel,
 } from "@/components/admin/contact-channels-manager";
-import { BrandLogo } from "@/components/brand-logo";
-import { SignOutButton } from "@/components/sign-out-button";
-import { ThemeToggle } from "@/components/theme-toggle";
+import {
+  PortalShell,
+  type PortalNavGroup,
+} from "@/components/portal/portal-shell";
 
 export interface AdminTelegramCommunity {
   id: string;
@@ -215,7 +215,7 @@ const EMPTY_TELEGRAM_FORM = {
 
 const EMPTY_EVENT_FORM = {
   title: "",
-  category: "Nairobi In-Person",
+  category: "Global Hybrid Summit",
   badge: "Upcoming Event",
   schedule: "",
   venue: "",
@@ -250,7 +250,7 @@ const EMPTY_COURSE_FORM = {
 function formatDateTime(iso: string | null): string {
   if (!iso) return "Pending";
   try {
-    return new Intl.DateTimeFormat("en-KE", {
+    return new Intl.DateTimeFormat("en-US", {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -265,7 +265,7 @@ function formatDateTime(iso: string | null): string {
 function formatDateShort(iso: string | null): string {
   if (!iso) return "Pending";
   try {
-    return new Intl.DateTimeFormat("en-KE", {
+    return new Intl.DateTimeFormat("en-US", {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -313,7 +313,6 @@ export function AdminConsole({
   initialSettings,
 }: AdminConsoleProps) {
   const [activeSection, setActiveSection] = useState<AdminSection>("overview");
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [interactionTab, setInteractionTab] =
     useState<InteractionSubTab>("sessions");
 
@@ -356,7 +355,6 @@ export function AdminConsole({
 
   function selectSection(section: AdminSection) {
     setActiveSection(section);
-    setMobileNavOpen(false);
   }
 
   async function refreshAll() {
@@ -785,16 +783,7 @@ export function AdminConsole({
       ? Math.round((stats.verifiedUsers / stats.totalUsers) * 100)
       : 0;
 
-  const navGroups: {
-    group: string;
-    items: {
-      id: AdminSection;
-      label: string;
-      description: string;
-      icon: typeof LayoutDashboard;
-      badge?: number;
-    }[];
-  }[] = [
+  const navGroups: PortalNavGroup<AdminSection>[] = [
     {
       group: "Operations",
       items: [
@@ -875,278 +864,62 @@ export function AdminConsole({
     icon: LayoutDashboard,
   };
 
-  const activeNavMeta =
-    navGroups
-      .flatMap((g) => g.items)
-      .find((item) => item.id === activeSection) ?? fallbackNavMeta;
-  const ActiveSectionIcon = activeNavMeta.icon;
+  return (
+    <PortalShell<AdminSection>
+      portalIcon={Shield}
+      portalLabel="Management Console"
+      navAriaLabel="Admin management navigation"
+      openSidebarLabel="Open management sidebar"
+      navGroups={navGroups}
+      activeSection={activeSection}
+      onSelectSection={selectSection}
+      fallbackMeta={fallbackNavMeta}
+      user={{
+        name: admin.name || "Administrator",
+        email: admin.email,
+        roleLabel: "Admin",
+      }}
+      headerActions={
+        <>
+          <span
+            className="hidden items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-semibold md:inline-flex"
+            style={{
+              backgroundColor: "rgba(16, 185, 129, 0.12)",
+              color: "#34D399",
+              border: "1px solid rgba(52, 211, 153, 0.28)",
+            }}
+          >
+            <Database className="h-3.5 w-3.5" aria-hidden="true" />
+            DB Online &bull; {stats.dbLatencyMs}ms
+          </span>
 
-  const sidebarContent = (
-    <div className="flex h-full flex-col">
-      {/* Sidebar Brand Header */}
-      <div
-        className="flex items-center justify-between gap-2 px-4 py-4"
-        style={{ borderBottom: "1px solid var(--line)" }}
-      >
-        <div className="min-w-0">
-          <BrandLogo size="sm" />
-          <div className="mt-1.5 flex items-center gap-1.5">
-            <Shield
-              className="h-3.5 w-3.5 shrink-0"
-              style={{ color: "var(--label)" }}
+          {activeSection === "events" ? (
+            <a
+              href="/events"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary h-9 px-3 text-[12px] no-underline"
+            >
+              <span>Open Public Events</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={refreshAll}
+            disabled={isRefreshing}
+            className="btn-secondary h-9 px-3 text-[12px]"
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
               aria-hidden="true"
             />
-            <span
-              className="text-[10.5px] font-bold tracking-[0.14em] uppercase"
-              style={{ color: "var(--label)" }}
-            >
-              Management Console
-            </span>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => setMobileNavOpen(false)}
-          aria-label="Close sidebar"
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border bg-transparent lg:hidden"
-          style={{ borderColor: "var(--line)", color: "var(--text)" }}
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
-
-      {/* Sidebar Links */}
-      <nav
-        aria-label="Admin management navigation"
-        className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
-      >
-        {navGroups.map((group) => (
-          <div key={group.group}>
-            <p
-              className="m-0 mb-2 px-2.5 text-[10px] font-bold tracking-[0.16em] uppercase"
-              style={{ color: "var(--muted)" }}
-            >
-              {group.group}
-            </p>
-            <div className="space-y-1">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const active = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => selectSection(item.id)}
-                    aria-current={active ? "page" : undefined}
-                    className="flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl border-0 px-3 py-2.5 text-left text-[13px] font-semibold transition-all"
-                    style={{
-                      background: active
-                        ? "linear-gradient(90deg, var(--p1), var(--p2))"
-                        : "transparent",
-                      color: active ? "#FFFFFF" : "var(--text)",
-                    }}
-                  >
-                    <span className="flex min-w-0 items-center gap-2.5">
-                      <Icon
-                        className="h-4 w-4 shrink-0"
-                        style={{
-                          color: active ? "#FFFFFF" : "var(--label)",
-                        }}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{item.label}</span>
-                    </span>
-                    {typeof item.badge === "number" ? (
-                      <span
-                        className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold"
-                        style={{
-                          backgroundColor: active
-                            ? "rgba(255,255,255,0.22)"
-                            : "var(--input)",
-                          color: active ? "#FFFFFF" : "var(--label)",
-                        }}
-                      >
-                        {item.badge}
-                      </span>
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </nav>
-
-      {/* Sidebar Footer: Operator Card + Sign Out */}
-      <div
-        className="space-y-3 p-3.5"
-        style={{ borderTop: "1px solid var(--line)" }}
-      >
-        <div
-          className="rounded-xl p-3"
-          style={{
-            backgroundColor: "var(--input)",
-            border: "1px solid var(--line)",
-          }}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span
-              className="truncate text-[12.5px] font-bold"
-              style={{ color: "var(--text)" }}
-            >
-              {admin.name || "Administrator"}
-            </span>
-            <span
-              className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-              style={{
-                backgroundColor: "rgba(14, 165, 233, 0.16)",
-                color: "var(--label)",
-              }}
-            >
-              Admin
-            </span>
-          </div>
-          <p
-            className="mt-0.5 mb-0 truncate text-[11.5px]"
-            style={{ color: "var(--muted)" }}
-          >
-            {admin.email}
-          </p>
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <SignOutButton />
-          <ThemeToggle />
-        </div>
-      </div>
-    </div>
-  );
-
-  return (
-    <div className="flex min-h-dvh w-full">
-      {/* Desktop Fixed Management Sidebar */}
-      <aside
-        className="hidden w-[268px] shrink-0 lg:sticky lg:top-0 lg:block lg:h-dvh"
-        style={{
-          backgroundColor: "var(--hdr)",
-          borderRight: "1px solid var(--line)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
-        }}
-      >
-        {sidebarContent}
-      </aside>
-
-      {/* Mobile Slide-Over Sidebar */}
-      {mobileNavOpen ? (
-        <div
-          className="fixed inset-0 z-50 flex lg:hidden"
-          style={{ backgroundColor: "rgba(2, 6, 18, 0.65)" }}
-          onClick={() => setMobileNavOpen(false)}
-        >
-          <aside
-            className="h-full w-[280px] max-w-[85vw]"
-            style={{
-              backgroundColor: "var(--bg)",
-              borderRight: "1px solid var(--line)",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {sidebarContent}
-          </aside>
-        </div>
-      ) : null}
-
-      {/* Right Main Management Workspace */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* Management Top Bar (No student/client navigation) */}
-        <header
-          className="sticky top-0 z-30 flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8"
-          style={{
-            backgroundColor: "var(--hdr)",
-            borderBottom: "1px solid var(--line)",
-            backdropFilter: "blur(14px)",
-            WebkitBackdropFilter: "blur(14px)",
-          }}
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen(true)}
-              aria-label="Open management sidebar"
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border bg-transparent lg:hidden"
-              style={{ borderColor: "var(--line)", color: "var(--text)" }}
-            >
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <div
-              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:flex"
-              style={{
-                backgroundColor: "rgba(14, 165, 233, 0.14)",
-                color: "var(--label)",
-                border: "1px solid var(--line)",
-              }}
-            >
-              <ActiveSectionIcon className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <h1
-                className="font-heading m-0 truncate text-[17px] font-extrabold tracking-[-0.02em] sm:text-[19px]"
-                style={{ color: "var(--text)" }}
-              >
-                {activeNavMeta.label}
-              </h1>
-              <p
-                className="m-0 hidden truncate text-[12px] sm:block"
-                style={{ color: "var(--muted)" }}
-              >
-                {activeNavMeta.description}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <span
-              className="hidden items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-semibold md:inline-flex"
-              style={{
-                backgroundColor: "rgba(16, 185, 129, 0.12)",
-                color: "#34D399",
-                border: "1px solid rgba(52, 211, 153, 0.28)",
-              }}
-            >
-              <Database className="h-3.5 w-3.5" aria-hidden="true" />
-              DB Online &bull; {stats.dbLatencyMs}ms
-            </span>
-
-            {activeSection === "events" ? (
-              <a
-                href="/events"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary h-9 px-3 text-[12px] no-underline"
-              >
-                <span>Open Public Events</span>
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={refreshAll}
-              disabled={isRefreshing}
-              className="btn-secondary h-9 px-3 text-[12px]"
-            >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
-                aria-hidden="true"
-              />
-              <span className="hidden sm:inline">Sync</span>
-            </button>
-          </div>
-        </header>
-
-        {/* Main Content Area */}
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+            <span className="hidden sm:inline">Sync</span>
+          </button>
+        </>
+      }
+    >
           {/* Status Notification Toast */}
           {notice ? (
             <div
@@ -1271,8 +1044,8 @@ export function AdminConsole({
                     className="m-0 text-[13px] leading-[1.5]"
                     style={{ color: "var(--muted)" }}
                   >
-                    Add new Nairobi workshops, online Q&amp;As, schedules, and
-                    event Telegram links.
+                    Add new global hybrid summits, UTC/EST broadcasts,
+                    schedules, and event Telegram links.
                   </p>
                 </button>
 
@@ -1992,7 +1765,7 @@ export function AdminConsole({
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Mombasa Weekend Chart & Risk Clinic"
+                    placeholder="e.g. Global Prop-Firm Drawdown & AI Telemetry Clinic"
                     value={eventForm.title}
                     onChange={(e) =>
                       setEventForm((prev) => ({
@@ -2019,8 +1792,8 @@ export function AdminConsole({
                       }
                       className="field-input field-input-compact"
                     >
-                      <option value="Nairobi In-Person">
-                        Nairobi In-Person
+                      <option value="Global Hybrid Summit">
+                        Global Hybrid Summit
                       </option>
                       <option value="Online Live">Online Live</option>
                       <option value="Q&A & Networking">
@@ -2059,7 +1832,7 @@ export function AdminConsole({
                     <input
                       type="text"
                       required
-                      placeholder="Sat · 10:00 AM – 2:30 PM EAT"
+                      placeholder="Sat · 14:00 – 17:30 UTC (09:00 – 12:30 EST)"
                       value={eventForm.schedule}
                       onChange={(e) =>
                         setEventForm((prev) => ({
@@ -2097,7 +1870,7 @@ export function AdminConsole({
                   <input
                     type="text"
                     required
-                    placeholder="Westlands Innovation Hub, Nairobi"
+                    placeholder="London / Dubai Hybrid Hub + Global UTC Stream"
                     value={eventForm.venue}
                     onChange={(e) =>
                       setEventForm((prev) => ({
@@ -2116,7 +1889,7 @@ export function AdminConsole({
                     </label>
                     <input
                       type="url"
-                      placeholder="https://t.me/renviklabs_events"
+                      placeholder="https://t.me/thetradersgulid_events"
                       value={eventForm.telegramUrl}
                       onChange={(e) =>
                         setEventForm((prev) => ({
@@ -2631,7 +2404,7 @@ export function AdminConsole({
                   </label>
                   <input
                     type="url"
-                    placeholder="https://t.me/renviklabs_classes"
+                    placeholder="https://t.me/thetradersgulid_classes"
                     value={courseForm.telegramUrl}
                     onChange={(e) =>
                       setCourseForm((prev) => ({
@@ -2882,7 +2655,7 @@ export function AdminConsole({
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Renvik Main Trading Community"
+                    placeholder="e.g. The Trader's Guild Main Community"
                     value={telegramForm.name}
                     onChange={(e) =>
                       setTelegramForm((prev) => ({
@@ -3614,7 +3387,7 @@ export function AdminConsole({
                     <input
                       type="text"
                       value={settings.supportContact}
-                      placeholder="support@yourdomain.com"
+                      placeholder="support@thetradersgulid.com"
                       onChange={(e) =>
                         setSettings((prev) => ({
                           ...prev,
@@ -3651,8 +3424,6 @@ export function AdminConsole({
               </form>
             </div>
           ) : null}
-        </main>
-      </div>
-    </div>
+    </PortalShell>
   );
 }

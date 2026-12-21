@@ -717,28 +717,13 @@ export function AliveTradingBackground() {
   return (
     <div
       aria-hidden="true"
-      className="alive-bg-root pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      className="alive-bg-root editorial-grid-bg pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Layer 1A: Primary Scholar Trading Camp photography with gentle ambient motion */}
-      <div className="alive-bg-scene alive-bg-scene-dark" />
-      <div className="alive-bg-scene alive-bg-scene-light" />
-
-      {/* Layer 1B: Secondary Nairobi 100+ seminar crowd & speaker layer blended via linear gradient mask */}
-      <div className="alive-bg-scene-secondary alive-bg-scene-secondary-dark" />
-      <div className="alive-bg-scene-secondary alive-bg-scene-secondary-light" />
-
-      {/* Layer 2: Multi-angle linear gradient blend veil harmonizing both photos for crisp text clarity */}
+      {/* Subtle architectural linear gradient & live candlestick ambient layer */}
       <div className="alive-bg-gradient-veil" />
-
-      {/* Layer 3: Soft living ambient institutional glow orbs */}
       <div className="alive-bg-orb alive-bg-orb-bull" />
-      <div className="alive-bg-orb alive-bg-orb-bear" />
       <div className="alive-bg-orb alive-bg-orb-brand" />
-
-      {/* Layer 4: Live animated bullish & bearish candlestick chart canvas */}
       <canvas ref={canvasRef} className="alive-bg-canvas" />
-
-      {/* Layer 5: Subtle edge readability vignette */}
       <div className="alive-bg-vignette" />
     </div>
   );

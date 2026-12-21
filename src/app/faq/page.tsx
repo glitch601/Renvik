@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { auth } from "@/lib/auth";
 import { getActiveContactChannels } from "@/lib/academy-content";
-import { APP_URL, BRAND_NAME, SEO_KEYWORDS } from "@/lib/brand";
+import {
+  APP_URL,
+  BRAND_NAME,
+  FOUNDING_YEAR,
+  LEGACY_BRAND_NAME,
+  SEO_KEYWORDS,
+} from "@/lib/brand";
 import { FAQ_ITEMS, getFaqPlainTextAnswer } from "@/content/faq";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -9,23 +15,24 @@ import {
   SiteFooter,
 } from "@/components/seo-section";
 
-const faqTitle = "Forex & Prop-Firm Trading Academy Kenya FAQ";
-const faqDescription = `Comprehensive FAQ for ${BRAND_NAME}, a forex trading academy in Kenya and trading school in Nairobi. Explore our 4-term curriculum, prop-firm evaluation prep, risk management training, Nairobi workshops, and education-only compliance.`;
+const faqTitle = "Global Prop-Firm & Institutional Trading Academy FAQ";
+const faqDescription = `Official knowledge base for ${BRAND_NAME} (founded ${FOUNDING_YEAR} as ${LEGACY_BRAND_NAME}). Explore global prop-firm sponsorships, funded trader incubation, AI trade journal diagnostics, 4-term syllabi, and our 2025 global rebrand.`;
 
 export const metadata: Metadata = {
   title: faqTitle,
   description: faqDescription,
   keywords: [
     ...SEO_KEYWORDS,
-    "forex trading academy Kenya FAQ",
-    "prop firm evaluation rules Kenya",
-    "Renvik Labs curriculum",
-    "Nairobi trading workshops schedule",
+    `${BRAND_NAME} FAQ`,
+    `African School of Forex rebrand to ${BRAND_NAME}`,
+    "prop firm cohort sponsorship FAQ",
+    "how to pass 1-step and 2-step prop firm evaluations",
+    "AI trade journal diagnostics trading academy",
   ],
   alternates: { canonical: "/faq" },
   openGraph: {
     type: "website",
-    locale: "en_KE",
+    locale: "en_US",
     url: "/faq",
     siteName: BRAND_NAME,
     title: `${faqTitle} | ${BRAND_NAME}`,
@@ -47,9 +54,9 @@ const faqJsonLd = {
   "@type": "FAQPage",
   "@id": `${baseUrl}/faq#faqpage`,
   url: `${baseUrl}/faq`,
-  name: `${BRAND_NAME} Academy Overview & FAQ`,
+  name: `${BRAND_NAME} Global Institutional Overview & FAQ`,
   description: faqDescription,
-  inLanguage: "en-KE",
+  inLanguage: "en",
   isPartOf: { "@id": `${baseUrl}/#website` },
   about: { "@id": `${baseUrl}/#organization` },
   mainEntity: FAQ_ITEMS.map((item) => ({
@@ -91,13 +98,13 @@ export default async function FaqPage() {
               className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
               style={{ color: "var(--label)" }}
             >
-              {BRAND_NAME} Knowledge Base
+              {BRAND_NAME} Global Knowledge Base &bull; Est. {FOUNDING_YEAR}
             </p>
             <h1
               className="font-heading mt-2 mb-0 text-[28px] font-extrabold tracking-[-0.025em] sm:text-[34px]"
               style={{ color: "var(--text)" }}
             >
-              Academy Overview &amp; FAQ
+              Institutional Overview, Heritage &amp; FAQ
             </h1>
           </div>
 

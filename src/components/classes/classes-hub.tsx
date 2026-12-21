@@ -74,12 +74,15 @@ const CATEGORY_ICONS: Record<CourseCategoryId, typeof Compass> = {
   "funded-accounts": Briefcase,
   "trading-mechanics": SlidersHorizontal,
   "trading-tools": Wrench,
+  "advanced-research-papers": BookOpen,
+  "advanced-backtest-history": Layers,
+  "advanced-institutional-execution": Award,
 };
 
 function formatShortDate(iso: string | null | undefined): string {
   if (!iso) return "Not started yet";
   try {
-    return new Intl.DateTimeFormat("en-KE", {
+    return new Intl.DateTimeFormat("en-US", {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -328,13 +331,8 @@ export function ClassesHub({
   }
 
   function handleRedirectToAuth(mode: "signin" | "signup") {
-    // Store return destination cookie so user comes straight back to /classes (or active module) unlocked!
-    const returnPath = openModuleId
-      ? `/classes?module=${encodeURIComponent(openModuleId)}${
-          activeLessonId ? `&lesson=${encodeURIComponent(activeLessonId)}` : ""
-        }`
-      : "/classes";
-    writeReturnToCookie(returnPath);
+    // Route newly enrolled students directly to their Student Portal (/dashboard), not back to /classes
+    writeReturnToCookie("/dashboard");
     dispatchNavigationStart();
     router.push(`/auth${mode === "signin" ? "#signin" : "#signup"}`);
   }
@@ -902,7 +900,7 @@ export function ClassesHub({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Video className="h-3.5 w-3.5" style={{ color: "var(--label)" }} aria-hidden="true" />
-                Live EAT Webinars
+                Live Global UTC Webinars
               </span>
             </div>
           </div>
@@ -1171,7 +1169,7 @@ export function ClassesHub({
               </h2>
               <p className="m-0 text-[14px]" style={{ color: "var(--muted)" }}>
                 {isSignedIn
-                  ? "Reserve seats for live East Africa Time (EAT) Q&A workshops or unlock studio replay clinics."
+                  ? "Reserve seats for live global UTC / EST risk-desk webinars or unlock HD studio replay clinics."
                   : "Browse upcoming webinar topics below. Sign in to unlock full session agendas and reserve your seat."}
               </p>
             </div>

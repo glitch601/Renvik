@@ -4,21 +4,21 @@ import argon2 from "argon2";
 const prisma = new PrismaClient();
 
 const ADMIN_EMAIL = (
-  process.env.ADMIN_EMAIL?.trim() || "admin@renviklabs.com"
+  process.env.ADMIN_EMAIL?.trim() || "info@thetradersgulid.com"
 ).toLowerCase();
 const ADMIN_PASSWORD =
-  process.env.ADMIN_PASSWORD?.trim() || "RenvikAdmin#2026!";
-const ADMIN_NAME = process.env.ADMIN_NAME?.trim() || "Renvik Labs Admin";
+  process.env.ADMIN_PASSWORD?.trim() || "TraderGulidAdmin#2026!";
+const ADMIN_NAME = process.env.ADMIN_NAME?.trim() || "The Trader's Guild Admin";
 const TERMS_VERSION = process.env.CURRENT_TERMS_VERSION?.trim() || "2026-01";
 
 const DEFAULT_TELEGRAM_COMMUNITIES = [
   {
-    name: "Renvik Main Trading Community",
-    slug: "renvik-main-trading-community",
-    handle: "@renviklabs_community",
-    inviteUrl: "https://t.me/renviklabs_community",
+    name: "The Trader's Guild Main Community",
+    slug: "traders-guild-main-trading-community",
+    handle: "@thetradersgulid_community",
+    inviteUrl: "https://t.me/thetradersgulid_community",
     description:
-      "Official East Africa trader lounge for market structure discussions, weekly study recaps, and peer accountability.",
+      "Official trader lounge for market structure discussions, weekly study recaps, and peer accountability.",
     category: "General Community",
     memberLabel: "4,800+ Members",
     isPrimary: true,
@@ -26,12 +26,12 @@ const DEFAULT_TELEGRAM_COMMUNITIES = [
     sortOrder: 1,
   },
   {
-    name: "Nairobi Events & Live Workshops",
-    slug: "nairobi-events-workshops",
-    handle: "@renviklabs_events",
-    inviteUrl: "https://t.me/renviklabs_events",
+    name: "Global Events & Hybrid Summits",
+    slug: "global-events-hybrid-summits",
+    handle: "@thetradersgulid_events",
+    inviteUrl: "https://t.me/thetradersgulid_events",
     description:
-      "Instant seat alerts, venue check-in updates, and after-session Q&A slides for Nairobi, Mombasa, and Kisumu meetups.",
+      "Instant seat alerts, live UTC/EST broadcast links, and post-summit Q&A slides for international hybrid summits.",
     category: "Events & Meetups",
     memberLabel: "Events Desk",
     isPrimary: false,
@@ -41,8 +41,8 @@ const DEFAULT_TELEGRAM_COMMUNITIES = [
   {
     name: "Crash Course & Chart Study Room",
     slug: "crash-course-study-room",
-    handle: "@renviklabs_classes",
-    inviteUrl: "https://t.me/renviklabs_classes",
+    handle: "@thetradersgulid_classes",
+    inviteUrl: "https://t.me/thetradersgulid_classes",
     description:
       "Companion study group for Crash Course learners reviewing EUR/USD, XAU/USD, and NAS100 backtesting drills.",
     category: "Courses & Study",
@@ -54,8 +54,8 @@ const DEFAULT_TELEGRAM_COMMUNITIES = [
   {
     name: "Prop-Firm Risk & Readiness Desk",
     slug: "prop-firm-readiness-desk",
-    handle: "@renviklabs_propdesk",
-    inviteUrl: "https://t.me/renviklabs_propdesk",
+    handle: "@thetradersgulid_propdesk",
+    inviteUrl: "https://t.me/thetradersgulid_propdesk",
     description:
       "Dedicated peer group focused on daily drawdown limits, position sizing math, and funded evaluation discipline.",
     category: "Prop-Firm Desk",
@@ -68,34 +68,34 @@ const DEFAULT_TELEGRAM_COMMUNITIES = [
 
 const DEFAULT_EVENTS = [
   {
-    title: "Nairobi Market Structure & Risk Clinic",
-    slug: "nairobi-market-structure-risk-clinic",
-    category: "Nairobi In-Person",
+    title: "Global Market Structure & AI Risk Telemetry Clinic",
+    slug: "global-market-structure-ai-risk-clinic",
+    category: "Global Hybrid Summit",
     badge: "Next Flagship Workshop",
-    schedule: "Saturday · 10:00 AM – 2:30 PM EAT",
-    venue: "Westlands Innovation Hub, Nairobi",
-    attendance: "180 Seats · Free Entry",
+    schedule: "Saturday · 14:00 – 17:30 UTC (09:00 – 12:30 EST)",
+    venue: "London / Dubai Hybrid Hub + Global UTC Stream",
+    attendance: "300 Seats · Free Entry",
     summary:
-      "Hands-on laptop session mapping London–New York liquidity sweeps, exact 1% position sizing math, and a 60-minute open Q&A.",
+      "Hands-on execution session mapping London–New York interbank liquidity sweeps, exact 1% position sizing math, and a 60-minute open Risk-Desk AMA.",
     imageUrl: "/images/events/session-workshop.jpg",
-    telegramUrl: "https://t.me/renviklabs_events",
+    telegramUrl: "https://t.me/thetradersgulid_events",
     registrationUrl: "/events",
     isFeatured: true,
     isPublished: true,
     sortOrder: 1,
   },
   {
-    title: "Prop-Firm Drawdown & Psychology Live Q&A",
+    title: "Prop-Firm Drawdown & AI Journal Audit Live Q&A",
     slug: "prop-firm-drawdown-psychology-live-qa",
     category: "Online Live",
-    badge: "Weekly Online Clinic",
-    schedule: "Thursday · 7:30 PM – 9:00 PM EAT",
-    venue: "Live Webinar Studio + Telegram Q&A",
-    attendance: "Nationwide Online",
+    badge: "Weekly Global Clinic",
+    schedule: "Thursday · 17:00 – 18:30 UTC",
+    venue: "Live Global Webinar Studio + Telegram Q&A",
+    attendance: "Global Live Broadcast (38+ Countries)",
     summary:
       "Interactive breakdown of real student trade journals, daily drawdown guardrails, and composure after consecutive losing trades.",
     imageUrl: "/images/events/after-session-qa.jpg",
-    telegramUrl: "https://t.me/renviklabs_propdesk",
+    telegramUrl: "https://t.me/thetradersgulid_propdesk",
     registrationUrl: "/classes#webinars",
     isFeatured: true,
     isPublished: true,
@@ -118,7 +118,7 @@ const DEFAULT_COURSES = [
       "Map pre-London liquidity sweeps cleanly\nCalculate Gold lot size for strict 0.5%–1% risk\nAudit 30 backtested XAU/USD setups in a structured journal",
     imageUrl: "/images/programs/price-action-lab.jpg",
     targetUrl: "/classes",
-    telegramUrl: "https://t.me/renviklabs_classes",
+    telegramUrl: "https://t.me/thetradersgulid_classes",
     isFeatured: true,
     isPublished: true,
     sortOrder: 1,
@@ -137,7 +137,7 @@ const DEFAULT_COURSES = [
       "Complete a 30-day simulated evaluation with zero rule breaches\nMaintain an auditable R-multiple & drawdown journal\nWeekly instructor feedback inside the Prop-Firm Desk group",
     imageUrl: "/images/programs/prop-firm-evaluation-lab.jpg",
     targetUrl: "/programs",
-    telegramUrl: "https://t.me/renviklabs_propdesk",
+    telegramUrl: "https://t.me/thetradersgulid_propdesk",
     isFeatured: true,
     isPublished: true,
     sortOrder: 2,
@@ -186,13 +186,49 @@ async function main() {
         "Start here before picking your trading path — explore academy updates, join official Telegram communities, and launch into classes, events, or guided cohorts.",
       announcementEnabled: true,
       announcementText:
-        "Nairobi Risk-Management Workshop & New Specialization Courses are now open — join our official Telegram channels for live seat alerts.",
+        "Q1 2027 Global Prop-Firm Incubation Cohorts & Hybrid Risk Telemetry Workshops are now open — join our official Telegram channels for live seat alerts.",
       announcementLink: "/events",
       admissionsOpen: true,
-      primaryTelegramUrl: "https://t.me/renviklabs_community",
-      supportContact: "support@renviklabs.com",
+      primaryTelegramUrl: "https://t.me/thetradersgulid_community",
+      supportContact: "support@thetradersgulid.com",
     },
   });
+
+  const existingContacts = await prisma.contactChannel.count();
+  if (existingContacts === 0) {
+    await prisma.contactChannel.createMany({
+      data: [
+        {
+          kind: "EMAIL",
+          platform: "Email",
+          label: "Main Company Desk",
+          value: "info@thetradersgulid.com",
+          handle: "General & executive inquiries",
+          isActive: true,
+          sortOrder: 1,
+        },
+        {
+          kind: "EMAIL",
+          platform: "Email",
+          label: "Student & Technical Support",
+          value: "support@thetradersgulid.com",
+          handle: "Replies within 24 hours",
+          isActive: true,
+          sortOrder: 2,
+        },
+        {
+          kind: "EMAIL",
+          platform: "Email",
+          label: "Partnerships & Marketing",
+          value: "marketing@thetradersgulid.com",
+          handle: "Prop-firm sponsorships & media",
+          isActive: true,
+          sortOrder: 3,
+        },
+      ],
+    });
+    console.log("[seed-admin] Seeded default Zoho company email channels.");
+  }
 
   const existingCommunities = await prisma.telegramCommunity.count();
   if (existingCommunities === 0) {

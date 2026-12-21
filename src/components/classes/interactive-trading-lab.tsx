@@ -50,6 +50,24 @@ const LAB_TITLES: Record<
     subtitle:
       "Check off each desk discipline step to score your process compliance before analyzing charts.",
   },
+  "advanced-research-papers": {
+    badge: "Research Lab · Paper Matrix",
+    title: "Compare Momentum, Trend & Behavioral Study Findings",
+    subtitle:
+      "Use the interactive drawdown & expectancy calculators to stress-test academic hypotheses.",
+  },
+  "advanced-backtest-history": {
+    badge: "Backtest Lab · Kelly & Drawdown Simulator",
+    title: "Stress-Test Your Risk % Against Losing Streaks",
+    subtitle:
+      "Compare Full Kelly vs. Fractional Kelly survival buffers across a 100-trade sequence.",
+  },
+  "advanced-institutional-execution": {
+    badge: "Scaling Lab · Portfolio Risk Budget",
+    title: "Check Correlated USD Exposure & Survival Runway",
+    subtitle:
+      "Model your daily drawdown limit across multiple open pairs and funded allocations.",
+  },
 };
 
 function BasicsLab() {
@@ -591,7 +609,7 @@ function MechanicsLab() {
 }
 
 const DESK_CHECKLIST = [
-  "Economic calendar synced to East Africa Time (EAT / UTC+3)",
+  "Economic calendar synced to UTC / London–New York session clock",
   "Red-folder macro times (CPI, NFP, FOMC) marked on chart",
   "Higher-timeframe structure (Daily / 4H) marked cleanly without clutter",
   "Lot size calculated from exact stop-loss distance via risk calculator",
@@ -751,6 +769,9 @@ export function InteractiveTradingLab({
           {categoryId === "funded-accounts" ? <FundedAccountsLab /> : null}
           {categoryId === "trading-mechanics" ? <MechanicsLab /> : null}
           {categoryId === "trading-tools" ? <ToolsLab /> : null}
+          {categoryId === "advanced-research-papers" ? <MechanicsLab /> : null}
+          {categoryId === "advanced-backtest-history" ? <FundedAccountsLab /> : null}
+          {categoryId === "advanced-institutional-execution" ? <PropFirmsLab /> : null}
         </div>
       ) : null}
     </div>

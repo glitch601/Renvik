@@ -2,14 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Calendar,
-  Clock,
+  CalendarClock,
   Handshake,
-  MapPin,
-  Send,
-  ShieldCheck,
-  Users,
+  History,
+  Layers,
 } from "lucide-react";
 import { auth } from "@/lib/auth";
 import {
@@ -17,30 +14,21 @@ import {
   getPublishedManagedEvents,
 } from "@/lib/academy-content";
 import { SiteHeader } from "@/components/site-header";
-import { TradingSymbolTicker } from "@/components/portfolio/trading-symbol-ticker";
 import {
-  HeroKineticHeadline,
-  TextCarouselBanner,
-} from "@/components/portfolio/text-carousel-banner";
-import { PortfolioMediaCarousel } from "@/components/portfolio/portfolio-media-carousel";
-import { EventsPortfolioGrid } from "@/components/portfolio/events-portfolio-grid";
-import { EventImageGallery } from "@/components/event-image-gallery";
-import { PropFirmPartnerDeck } from "@/components/portfolio/prop-firm-partner-deck";
+  HostedEventsCarousel,
+  type HostedEventSlide,
+} from "@/components/portfolio/hosted-events-carousel";
 import { PortfolioFooter } from "@/components/portfolio/portfolio-footer";
 import {
-  EVENTS_CAROUSEL_QUOTES,
-  EVENTS_HERO_PHRASES,
-  EVENTS_MEDIA_SLIDES,
-  EVENTS_PARTNER_METRICS,
   EVENTS_PARTNER_TIERS,
-  EVENTS_PARTNER_WHY,
   EVENTS_PORTFOLIO_ITEMS,
 } from "@/content/events-portfolio";
-import { BRAND_NAME } from "@/lib/brand";
+import { PAST_ARCHIVE_EVENTS } from "@/content/landing";
+import { BRAND_NAME, FOUNDING_YEAR } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Events Portfolio & Prop-Firm Sponsorships",
-  description: `Explore live Nairobi trading workshops, Q&A sessions, youth networking mixers, and prop-firm sponsorship opportunities hosted by ${BRAND_NAME} in Kenya.`,
+  title: "Events",
+  description: `Explore upcoming trading events, signature summit formats, the ${FOUNDING_YEAR}–2026 archive, and prop-firm sponsorships at ${BRAND_NAME}.`,
 };
 
 export const dynamic = "force-dynamic";
@@ -54,332 +42,342 @@ export default async function EventsPage() {
   const isSignedIn = Boolean(session?.user?.id);
   const isAdmin = session?.user?.role === "ADMIN";
 
+  const categories = [
+    {
+      href: "/events/upcoming",
+      label: "Upcoming Schedule",
+      meta:
+        managedEvents.length > 0
+          ? `${managedEvents.length} scheduled`
+          : "Live calendar",
+      description:
+        "View published international summits, live sessions, venues, and seat reservation links.",
+      icon: CalendarClock,
+      cta: "View schedule",
+    },
+    {
+      href: "/events/formats",
+      label: "Event Formats",
+      meta: `${EVENTS_PORTFOLIO_ITEMS.length} signature formats`,
+      description:
+        "Explore our hybrid execution summits, drawdown clinics, and open-mic ledger audits with photos.",
+      icon: Layers,
+      cta: "Explore formats",
+    },
+    {
+      href: "/events/archive",
+      label: "Past Archive & Rebrand",
+      meta: `${PAST_ARCHIVE_EVENTS.length} landmark records`,
+      description: `Documented events since ${FOUNDING_YEAR}, including our October 2025 global rebrand into ${BRAND_NAME}.`,
+      icon: History,
+      cta: "Browse archive",
+    },
+    {
+      href: "/events/sponsorships",
+      label: "Prop-Firm Sponsorships",
+      meta: `${EVENTS_PARTNER_TIERS.length} partner tiers`,
+      description:
+        "Audience metrics, sponsorship activation tiers, deliverables, and B2B media kit inquiries.",
+      icon: Handshake,
+      cta: "View prospectus",
+    },
+  ];
+
+  const hostedEvents: HostedEventSlide[] = [
+    {
+      id: "oct-2025-asf-to-traders-guild-rebrand-summit",
+      spineTitle: "Rebrand",
+      spineSubtitle: "Global Evolution Summit",
+      spineBadge: "Landmark",
+      locationShort: "Global Hall",
+      dateShort: "Oct 2025",
+      eraShort: "Keynote",
+      formatShort: "Hybrid",
+      stats: [
+        { value: "340", label: "Seated Delegates" },
+        { value: "2.9K+", label: "Live Stream" },
+        { value: "31", label: "Countries" },
+      ],
+      title:
+        "Global Evolution Summit: Official Transition into The Trader's Guild",
+      imageUrl: "/images/events/nairobi-hall-session.jpg",
+      imageAlt:
+        "Packed auditorium of traders attending the October 2025 global rebrand summit",
+      imagePosition: "object-center",
+      href: "/events/archive#oct-2025-asf-to-traders-guild-rebrand-summit",
+    },
+    {
+      id: "nov-2026-global-prop-ai-telemetry-symposium",
+      spineTitle: "FinTech",
+      spineSubtitle: "AI Telemetry Symposium",
+      spineBadge: "Q4 2026",
+      locationShort: "LDN / DXB",
+      dateShort: "Nov 2026",
+      eraShort: "AI Lab",
+      formatShort: "Prop Risk",
+      stats: [
+        { value: "1.85K+", label: "Verified Traders" },
+        { value: "22", label: "Scholarships" },
+        { value: "91%", label: "Compliance" },
+      ],
+      title:
+        "Global Prop-Firm Drawdown Governance & AI Execution Telemetry Symposium",
+      imageUrl: "/images/events/speaker-qa-mic.jpg",
+      imageAlt:
+        "Keynote risk officer speaking during the November 2026 AI Telemetry Symposium",
+      imagePosition: "object-top",
+      href: "/events/archive#nov-2026-global-prop-ai-telemetry-symposium",
+    },
+    {
+      id: "may-2026-institutional-orderflow-summit",
+      spineTitle: "OrderFlow",
+      spineSubtitle: "Cross-Continent Clinic",
+      spineBadge: "Q2 2026",
+      locationShort: "Hybrid Hub",
+      dateShort: "May 2026",
+      eraShort: "Liquidity",
+      formatShort: "Summit",
+      stats: [
+        { value: "280", label: "In-Hall" },
+        { value: "1.42K", label: "Online Viewers" },
+        { value: "14 hrs", label: "Live Labs" },
+      ],
+      title:
+        "Cross-Continent Institutional Order Flow, XAU/USD Liquidity & Desk Audit",
+      imageUrl: "/images/events/session-workshop.jpg",
+      imageAlt:
+        "Traders collaborating on laptops during the May 2026 Order Flow Workshop",
+      imagePosition: "object-center",
+      href: "/events/archive#may-2026-institutional-orderflow-summit",
+    },
+    {
+      id: "aug-2024-legacy-asf-capital-preservation-forum",
+      spineTitle: "Heritage",
+      spineSubtitle: "Capital Preservation Forum",
+      spineBadge: "ASF Era",
+      locationShort: "Regional",
+      dateShort: "Aug 2024",
+      eraShort: "4th Annual",
+      formatShort: "Forum",
+      stats: [
+        { value: "260", label: "Seated" },
+        { value: "1.1K", label: "Online" },
+        { value: "60d", label: "Audit Standard" },
+      ],
+      title:
+        "4th Annual Capital Preservation & Funded-Account Readiness Forum",
+      imageUrl: "/images/events/growing-community.jpg",
+      imageAlt:
+        "Conference delegates wearing event badges at the 2024 Capital Preservation Forum",
+      imagePosition: "object-top",
+      href: "/events/archive#aug-2024-legacy-asf-capital-preservation-forum",
+    },
+    {
+      id: "ev-slide-qa",
+      spineTitle: "Risk AMA",
+      spineSubtitle: "Open-Mic Rulebook Audit",
+      spineBadge: "Featured",
+      locationShort: "Hybrid",
+      dateShort: "Live Q&A",
+      eraShort: "Risk Desk",
+      formatShort: "Clinic",
+      stats: [
+        { value: "60+ min", label: "Open-Mic AMA" },
+        { value: "MT5", label: "& cTrader" },
+        { value: "100%", label: "Unscripted" },
+      ],
+      title: "Unfiltered Drawdown & Prop-Rulebook Dissections",
+      imageUrl: "/images/events/after-session-qa.jpg",
+      imageAlt:
+        "Workshop delegates raising their hands during a live risk-desk Q&A session",
+      imagePosition: "object-center",
+      href: "/events/formats",
+    },
+    {
+      id: "ev-slide-networking",
+      spineTitle: "Mixers",
+      spineSubtitle: "B2B Sponsor Lounge",
+      spineBadge: "Partners",
+      locationShort: "VIP Lounge",
+      dateShort: "Quarterly",
+      eraShort: "Scouting",
+      formatShort: "Networking",
+      stats: [
+        { value: "38+", label: "Countries" },
+        { value: "60-Day", label: "Ledger Review" },
+        { value: "B2B", label: "Prop Desks" },
+      ],
+      title: "Where Global Prop-Firm Scouts Meet 60-Day Audited Traders",
+      imageUrl: "/images/events/networking-mixer.jpg",
+      imageAlt:
+        "Trading professionals and prop-firm representatives conversing in the partner lounge",
+      imagePosition: "object-top",
+      href: "/events/formats",
+    },
+    {
+      id: "youth-mentorship-clinic",
+      spineTitle: "Mentorship",
+      spineSubtitle: "Hands-On Floor Clinic",
+      spineBadge: "Academy",
+      locationShort: "In-Person",
+      dateShort: "Cohort",
+      eraShort: "Execution",
+      formatShort: "Coaching",
+      stats: [
+        { value: "1:1", label: "Chart Reviews" },
+        { value: "≤ 1.5%", label: "Daily Risk Cap" },
+        { value: "Live", label: "Desk Audit" },
+      ],
+      title: "Hands-On Youth Mentorship & Execution Coaching",
+      imageUrl: "/images/events/kenyan-youth-laptops.jpg",
+      imageAlt:
+        "Young traders working on laptops together during an in-person mentorship clinic",
+      imagePosition: "object-top",
+      href: "/events/formats",
+    },
+  ];
+
   return (
     <div className="min-h-dvh">
       <SiteHeader isSignedIn={isSignedIn} isAdmin={isAdmin} />
 
-      <main className="w-full py-8 sm:py-10">
-        {/* 1. Split Hero + Featured Visual Event Reel Row */}
-        <section id="events-reel" className="scroll-mt-20 px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center xl:gap-10">
-            {/* Left Column: Editorial Hero (blended directly with page background) */}
-            <div className="lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.15em] uppercase"
-                  style={{
-                    backgroundColor: "rgba(14, 165, 233, 0.14)",
-                    color: "var(--label)",
-                    border: "1px solid var(--line)",
-                  }}
-                >
-                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                  Kenya Trading Events Portfolio
-                </span>
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold"
-                  style={{
-                    backgroundColor: "var(--input)",
-                    color: "var(--muted)",
-                    border: "1px solid var(--line)",
-                  }}
-                >
-                  <MapPin
-                    className="h-3.5 w-3.5"
-                    style={{ color: "var(--status)" }}
-                    aria-hidden="true"
-                  />
-                  Nairobi &bull; Mombasa &bull; Kisumu &bull; Nationwide Live
-                </span>
-              </div>
-
-              <h1
-                className="font-heading mt-4 mb-0 font-extrabold tracking-[-0.03em]"
-                style={{
-                  color: "var(--text)",
-                  fontSize: "clamp(28px, 3.4vw, 44px)",
-                  lineHeight: 1.08,
-                }}
-              >
-                Where Kenyan Youths Master Markets, Ask Bold Questions &amp;
-                Build Real Trading Networks
-              </h1>
-
-              <HeroKineticHeadline phrases={EVENTS_HERO_PHRASES} />
-
-              <p
-                className="mt-4 mb-0 max-w-[60ch] text-[15px] leading-[1.7]"
-                style={{ color: "var(--muted)" }}
-              >
-                Inside our Nairobi conference rooms and nationwide chart labs,
-                ambitious young traders step away from noisy signal groups into
-                disciplined market structure, honest after-session Q&amp;A,
-                genuine peer networking, and direct interaction with global
-                trading &amp; prop-firm partners.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/auth#signup"
-                  className="btn-primary h-11 px-5 text-[14px] no-underline"
-                >
-                  Reserve Free Event Seat
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href="#prop-firm-partnerships"
-                  className="btn-secondary h-11 px-5 text-[14px] no-underline"
-                >
-                  <Handshake className="h-4 w-4" aria-hidden="true" />
-                  Prop-Firm Sponsorships &amp; Adverts
-                </a>
-                <Link
-                  href="/programs"
-                  className="btn-secondary h-11 px-5 text-[14px] no-underline"
-                >
-                  View Programs Portfolio
-                </Link>
-              </div>
-
-              {/* Blended Quick Proof Stats */}
-              <div
-                className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 pt-5 sm:grid-cols-4"
-                style={{ borderTop: "1px solid var(--line)" }}
-              >
-                {[
-                  {
-                    value: "4,800+",
-                    label: "Youth Traders Reached",
-                    accent: "var(--label)",
-                  },
-                  {
-                    value: "42+",
-                    label: "Nairobi & Regional Events",
-                    accent: "var(--status)",
-                  },
-                  {
-                    value: "60 min",
-                    label: "Open Q&A Every Event",
-                    accent: "#34D399",
-                  },
-                  {
-                    value: "100%",
-                    label: "Education-First Standards",
-                    accent: "var(--label)",
-                  },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <p
-                      className="font-heading m-0 text-[22px] font-extrabold tracking-[-0.03em] sm:text-[24px]"
-                      style={{ color: stat.accent }}
-                    >
-                      {stat.value}
-                    </p>
-                    <p
-                      className="mt-0.5 mb-0 text-[11.5px] leading-[1.35] font-semibold"
-                      style={{ color: "var(--muted)" }}
-                    >
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <p
-                className="mt-4 mb-0 flex items-center gap-2 text-[12.5px]"
-                style={{ color: "var(--muted)" }}
-              >
-                <ShieldCheck
-                  className="h-4 w-4 shrink-0 text-[#34D399]"
-                  aria-hidden="true"
-                />
-                <span>
-                  Strictly educational &bull; Zero trade signals &bull; Built
-                  for disciplined risk management &amp; prop-firm readiness.
-                </span>
-              </p>
-            </div>
-
-            {/* Right Column: Featured Interactive Event Photo Portfolio Carousel */}
-            <div className="space-y-3 lg:col-span-6">
-              <div className="flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <p
-                    className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
-                    style={{ color: "var(--label)" }}
-                  >
-                    Visual Event Reel &bull; Real Session Photography
-                  </p>
-                  <h2
-                    className="font-heading mt-1 mb-0 text-[20px] font-extrabold tracking-[-0.02em] sm:text-[22px]"
-                    style={{ color: "var(--text)" }}
-                  >
-                    Inside the Room: Sessions, Q&amp;A &amp; Community
-                  </h2>
-                </div>
-                <span
-                  className="inline-flex items-center gap-1.5 text-[12px] font-medium"
-                  style={{ color: "var(--muted)" }}
-                >
-                  <Users
-                    className="h-3.5 w-3.5"
-                    style={{ color: "var(--label)" }}
-                    aria-hidden="true"
-                  />
-                  Use arrows or thumbnails
-                </span>
-              </div>
-
-              <PortfolioMediaCarousel
-                slides={EVENTS_MEDIA_SLIDES}
-                ariaLabel="Kenya trading event highlights carousel"
-                compact
-              />
-            </div>
-          </div>
-        </section>
-
-        <div className="my-10 sm:my-12">
-          <TradingSymbolTicker showTopBorder />
-        </div>
-
-        <div className="w-full space-y-14 px-4 sm:space-y-18 sm:px-6 lg:px-8 xl:px-10">
-        {/* 2. Rotating Kinetic Text Carousel Banner */}
-        <TextCarouselBanner
-          eyebrow="Trading Ethos & Community Voice"
-          slides={EVENTS_CAROUSEL_QUOTES}
-        />
-
-        {/* 3. Live Admin-Scheduled Events & Clinics */}
-        {managedEvents.length > 0 ? (
-          <section
-            id="upcoming-events"
-            aria-labelledby="upcoming-events-heading"
-            className="scroll-mt-20 space-y-6"
+      <main className="w-full px-4 py-10 sm:px-6 sm:py-14 lg:px-8 xl:px-10">
+        {/* Minimal Page Header */}
+        <header
+          className="pb-8 sm:pb-10"
+          style={{ borderBottom: "1px solid var(--line)" }}
+        >
+          <p
+            className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
+            style={{ color: "var(--label)" }}
           >
-            <div className="max-w-[70ch]">
-              <p
-                className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
-                style={{ color: "var(--status)" }}
-              >
-                Live Schedule &bull; Admin Updated
-              </p>
-              <h2
-                id="upcoming-events-heading"
-                className="font-heading mt-2 mb-1.5 text-[24px] font-extrabold tracking-[-0.02em] sm:text-[30px]"
+            Events
+          </p>
+          <div className="mt-2.5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-[56ch]">
+              <h1
+                className="font-heading m-0 text-[30px] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[42px]"
                 style={{ color: "var(--text)" }}
               >
-                Upcoming Trading Events &amp; Workshops
-              </h2>
+                Global events &amp; partnerships
+              </h1>
               <p
-                className="m-0 text-[14px] leading-[1.6]"
+                className="mt-3 mb-0 text-[15px] leading-[1.6]"
                 style={{ color: "var(--muted)" }}
               >
-                Reserve your spot or join the dedicated Telegram alerts channel
-                for venue check-in and Q&amp;A updates.
+                Select a category below to open its dedicated page with full
+                schedules, galleries, history, or sponsor details.
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2">
-              {managedEvents.map((ev) => (
-                <article
-                  key={ev.id}
-                  className="glass-card flex flex-col overflow-hidden sm:flex-row"
-                >
-                  <EventImageGallery
-                    title={ev.title}
-                    badge={ev.badge}
-                    coverUrl={ev.imageUrl}
-                    galleryImages={ev.galleryImages}
-                  />
-
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <p
-                        className="m-0 text-[11px] font-bold uppercase"
-                        style={{ color: "var(--label)" }}
-                      >
-                        {ev.category} &bull; {ev.attendance}
-                      </p>
-                      <h3
-                        className="font-heading mt-1 mb-2 text-[17.5px] font-bold"
-                        style={{ color: "var(--text)" }}
-                      >
-                        {ev.title}
-                      </h3>
-                      <p
-                        className="m-0 flex items-center gap-1.5 text-[12.5px] font-medium"
-                        style={{ color: "var(--text)" }}
-                      >
-                        <Clock
-                          className="h-3.5 w-3.5 shrink-0"
-                          style={{ color: "var(--status)" }}
-                          aria-hidden="true"
-                        />
-                        <span>{ev.schedule}</span>
-                      </p>
-                      <p
-                        className="mt-1 mb-0 flex items-center gap-1.5 text-[12.5px]"
-                        style={{ color: "var(--muted)" }}
-                      >
-                        <MapPin
-                          className="h-3.5 w-3.5 shrink-0"
-                          style={{ color: "var(--label)" }}
-                          aria-hidden="true"
-                        />
-                        <span>{ev.venue}</span>
-                      </p>
-                      <p
-                        className="mt-2.5 mb-0 text-[13px] leading-[1.55]"
-                        style={{ color: "var(--muted)" }}
-                      >
-                        {ev.summary}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <Link
-                        href={isSignedIn ? "/dashboard" : "/auth#signup"}
-                        className="btn-primary h-9 px-3.5 text-[12.5px] no-underline"
-                      >
-                        {isSignedIn ? "Open Dashboard" : "Reserve Free Seat"}
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                      {ev.telegramUrl ? (
-                        <a
-                          href={ev.telegramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-secondary h-9 px-3.5 text-[12.5px] no-underline"
-                        >
-                          <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Telegram Updates</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                </article>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/events/upcoming"
+                className="btn-primary h-10 px-5 text-[13.5px] no-underline"
+              >
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Upcoming Events</span>
+              </Link>
+              <Link
+                href="/events/sponsorships"
+                className="btn-secondary h-10 px-5 text-[13.5px] no-underline"
+              >
+                Partner With Us
+              </Link>
             </div>
-          </section>
-        ) : null}
+          </div>
 
-        {/* 4. Three Alternating Signature Event Articles */}
-        <EventsPortfolioGrid items={EVENTS_PORTFOLIO_ITEMS.slice(0, 3)} />
+          {/* Quiet Inline Facts */}
+          <dl className="mt-8 mb-0 flex flex-wrap gap-x-10 gap-y-3">
+            {[
+              { value: "18,400+", label: "Traders reached" },
+              { value: "68+", label: `Events since ${FOUNDING_YEAR}` },
+              { value: "38+", label: "Countries" },
+            ].map((item) => (
+              <div key={item.label} className="flex items-baseline gap-2">
+                <dt
+                  className="font-heading text-[20px] font-extrabold tracking-[-0.02em]"
+                  style={{ color: "var(--text)" }}
+                >
+                  {item.value}
+                </dt>
+                <dd
+                  className="m-0 text-[13px]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  {item.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </header>
 
-        {/* 5. Prop-Firm Sponsorships, Adverts & Community Interaction Prospectus */}
-        <PropFirmPartnerDeck
-          sectionId="prop-firm-partnerships"
-          context="events"
-          eyebrow="Commercial & Sponsorship Prospectus"
-          title="Partner With Kenya's Most Disciplined Youth Trading Events"
-          subtitle={`Global and regional trading prop firms, brokers, and fintech platforms partner with ${BRAND_NAME} to connect directly with high-intent East African traders through flagship Nairobi stages, transparent risk-desk Q&A panels, live demo challenges, and high-trust digital placements.`}
-          metrics={EVENTS_PARTNER_METRICS}
-          tiers={EVENTS_PARTNER_TIERS}
-          whyPartnerPoints={EVENTS_PARTNER_WHY}
-        />
-        </div>
+        {/* Hosted Events Carousel */}
+        <HostedEventsCarousel items={hostedEvents} />
+
+        {/* Minimal 2x2 Category Directory */}
+        <section
+          aria-labelledby="events-categories-heading"
+          className="mt-10 pt-10"
+          style={{ borderTop: "1px solid var(--line)" }}
+        >
+          <h2 id="events-categories-heading" className="sr-only">
+            Event Categories
+          </h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            {categories.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <Link
+                  key={cat.href}
+                  href={cat.href}
+                  className="glass-card group flex flex-col justify-between p-6 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--label)] sm:p-7"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className="flex h-10 w-10 items-center justify-center rounded-lg"
+                        style={{
+                          backgroundColor: "rgba(62, 207, 142, 0.12)",
+                          color: "var(--label)",
+                        }}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span
+                        className="text-[12px] font-medium"
+                        style={{ color: "var(--muted)" }}
+                      >
+                        {cat.meta}
+                      </span>
+                    </div>
+
+                    <h3
+                      className="font-heading mt-5 mb-2 text-[20px] font-bold tracking-[-0.015em]"
+                      style={{ color: "var(--text)" }}
+                    >
+                      {cat.label}
+                    </h3>
+                    <p
+                      className="m-0 text-[14px] leading-[1.6]"
+                      style={{ color: "var(--muted)" }}
+                    >
+                      {cat.description}
+                    </p>
+                  </div>
+
+                  <span
+                    className="mt-6 inline-flex items-center gap-1.5 text-[13.5px] font-semibold transition-transform duration-200 group-hover:translate-x-0.5"
+                    style={{ color: "var(--label)" }}
+                  >
+                    <span>{cat.cta}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       </main>
 
       <PortfolioFooter activePage="events" contactChannels={contactChannels} />

@@ -13,7 +13,7 @@ export function TelegramCommunitiesStrip({
   communities,
   eyebrow = "Official Trading Communities · Telegram",
   title = "Join Our Verified Telegram Trading Communities",
-  subtitle = "Connect with Kenyan and East African traders for live event notices, course study discussions, and risk-management accountability — curated directly by academy admins.",
+  subtitle = "Connect with 18,400+ verified global traders across 38+ countries for live UTC/EST event dispatches, order-flow discussions, and drawdown accountability — moderated by faculty.",
   sectionId = "telegram-communities",
 }: TelegramCommunitiesStripProps) {
   if (communities.length === 0) {

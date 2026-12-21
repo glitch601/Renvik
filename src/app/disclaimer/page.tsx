@@ -72,9 +72,10 @@ export default async function DisclaimerPage() {
                 Educational Platform Only
               </h2>
               <p className="m-0">
-                {BRAND_NAME} is an educational platform only. Nothing presented in
-                our classes, webinars, Nairobi events, or study programs
-                constitutes financial, investment, legal, or tax advice, nor a
+                {BRAND_NAME} is an international educational platform only.
+                Nothing presented in our classes, webinars, global hybrid
+                summits, AI journal audits, or study programs constitutes
+                financial, investment, legal, or tax advice, nor a
                 recommendation to buy or sell any financial instrument.
               </p>
             </div>

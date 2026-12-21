@@ -1,6 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
-import { BRAND_NAME } from "@/lib/brand";
+import { ArrowRight, CheckCircle2, ChevronDown, Mail, MapPin } from "lucide-react";
+import {
+  BRAND_EMAILS,
+  BRAND_NAME,
+  FOUNDING_YEAR,
+  LEGACY_BRAND_NAME,
+  REBRAND_YEAR,
+} from "@/lib/brand";
 import { FAQ_ITEMS } from "@/content/faq";
 import { BrandLogo } from "@/components/brand-logo";
 import { FooterContactSocialsRow } from "@/components/contact-socials-section";
@@ -8,24 +14,24 @@ import type { PublicContactChannel } from "@/lib/contact-channels";
 
 const ACADEMY_QUICK_FACTS = [
   {
-    label: "Academic Pathway",
-    value: "4 Terms · 12 Weeks",
-    detail: "MKT-101, STR-201, RSK-301 & PRO-401 progression",
+    label: "Market Heritage",
+    value: `Est. ${FOUNDING_YEAR} · Rebranded ${REBRAND_YEAR}`,
+    detail: `Evolved from ${LEGACY_BRAND_NAME} into global ${BRAND_NAME}`,
   },
   {
-    label: "Risk Weighting",
-    value: "40%–50% Core Focus",
-    detail: "≤ 1.5%–2.0% daily drawdown & R-multiple math",
+    label: "Global Footprint",
+    value: "18,400+ Traders · 38+ Countries",
+    detail: "Live cohorts across UTC, GMT, EST & GST sessions",
   },
   {
-    label: "Campus & Online",
-    value: "Nairobi + East Africa",
-    detail: "Westlands, Kilimani & CBD labs plus live EAT webinars",
+    label: "FinTech & Risk Stack",
+    value: "AI Ledger + ≤ 1.5% Cap",
+    detail: "Automated behavioral leak audits & Monte Carlo math",
   },
   {
-    label: "Compliance Posture",
-    value: "100% Education Only",
-    detail: "Zero trade signals, zero fund management",
+    label: "B2B & Compliance",
+    value: "Prop-Sponsor Ready",
+    detail: "100% education only — zero trade signals or fund custody",
   },
 ] as const;
 
@@ -35,40 +41,47 @@ export function InstitutionalFaqSection() {
       aria-label="Institutional overview and frequently asked questions"
       className="grid gap-10 lg:grid-cols-12"
     >
-      <div id="institutional-overview" className="scroll-mt-20 space-y-5 lg:col-span-5">
+      <div
+        id="institutional-overview"
+        className="scroll-mt-20 space-y-5 lg:col-span-5"
+      >
         <div className="space-y-4">
           <p
             className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
             style={{ color: "var(--label)" }}
           >
-            Institutional Trading Academy · Kenya &amp; East Africa
+            Global Trading Institution &bull; Prop-Firm Talent Incubator
           </p>
           <h2
             className="font-heading m-0 text-[22px] font-bold tracking-[-0.02em] sm:text-[26px]"
             style={{ color: "var(--text)" }}
           >
-            School-grade financial markets education for students, prop firms &amp; partners
+            Five years of institutional trading education, AI risk telemetry
+            &amp; global prop-firm sponsorships
           </h2>
           <p
             className="m-0 text-[14.5px] leading-[1.68]"
             style={{ color: "var(--muted)" }}
           >
-            {BRAND_NAME} is an independent forex trading academy in Kenya built
-            around structured academic terms, graded risk rubrics, and transparent
-            learning outcomes. Whether you are starting a beginner forex trading
-            course in Kenya or preparing for proprietary trading firm evaluations,
-            every module places capital preservation and disciplined journaling
-            first.
+            Founded in {FOUNDING_YEAR} as the{" "}
+            <strong style={{ color: "var(--text)" }}>
+              {LEGACY_BRAND_NAME}
+            </strong>{" "}
+            and transitioned in October {REBRAND_YEAR} into{" "}
+            <strong style={{ color: "var(--text)" }}>{BRAND_NAME}</strong>, our
+            platform operates as an international trading academy and B2B
+            proprietary trading firm incubation partner. Across four graded
+            academic terms, every module prioritizes quantitative drawdown
+            governance and AI-audited execution ledgers.
           </p>
           <p
             className="m-0 text-[14.5px] leading-[1.68]"
             style={{ color: "var(--muted)" }}
           >
-            By uniting in-person trading workshops in Nairobi with scalable live
-            online labs, {BRAND_NAME} serves aspiring traders, funded-account
-            candidates, prop firms seeking drawdown-disciplined talent, and
-            investors looking for credible financial education infrastructure in
-            East Africa. Strictly educational — never financial advice or trade
+            Serving learners across Europe, the Middle East, North America,
+            Asia-Pacific, and Africa, {BRAND_NAME} bridges rigorous multi-asset
+            education with sponsored evaluation pathways for leading global prop
+            firms. Strictly educational — never financial advice or trade
             signals.
           </p>
         </div>
@@ -116,20 +129,20 @@ export function InstitutionalFaqSection() {
             className="m-0 text-[11px] font-semibold tracking-[0.12em] uppercase"
             style={{ color: "var(--label)" }}
           >
-            Core Instruments &amp; Curriculum Pillars
+            Multi-Asset Coverage &amp; Execution Telemetry
           </p>
           <p
             className="mt-2 mb-3 text-[13px] leading-[1.6]"
             style={{ color: "var(--muted)" }}
           >
-            Training spans London &amp; New York session liquidity in East Africa
-            Time (EAT) across EUR/USD, GBP/USD, XAU/USD (Gold), NAS100, US30,
-            USD/JPY, AUD/USD, and regional USD/KES context — backed by 100+
-            backtested drills and 60-day audited trade journals.
+            Labs synchronize with peak London &amp; New York interbank liquidity
+            (UTC / GMT / EST) across EUR/USD, GBP/USD, XAU/USD (Gold), NAS100,
+            US30, USD/JPY, GBP/JPY, and BTC/USD — backed by MT5/cTrader
+            telemetry, 100+ backtested setups, and 60-day audited ledgers.
           </p>
           <div className="flex flex-wrap gap-2 text-[12.5px] font-semibold">
             <Link
-              href="/programs"
+              href="/classes#programs-portfolio"
               className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 no-underline transition-opacity hover:opacity-80"
               style={{
                 backgroundColor: "var(--input)",
@@ -137,11 +150,11 @@ export function InstitutionalFaqSection() {
                 border: "1px solid var(--line)",
               }}
             >
-              <span>Programs</span>
+              <span>Global Programs</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
-              href="/classes"
+              href="/events/archive"
               className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 no-underline transition-opacity hover:opacity-80"
               style={{
                 backgroundColor: "var(--input)",
@@ -149,11 +162,11 @@ export function InstitutionalFaqSection() {
                 border: "1px solid var(--line)",
               }}
             >
-              <span>Crash Course</span>
+              <span>Rebrand &amp; Past Events</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
-              href="/events"
+              href="/events/sponsorships"
               className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 no-underline transition-opacity hover:opacity-80"
               style={{
                 backgroundColor: "var(--input)",
@@ -161,7 +174,7 @@ export function InstitutionalFaqSection() {
                 border: "1px solid var(--line)",
               }}
             >
-              <span>Nairobi Events</span>
+              <span>Prop-Firm Sponsorships</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -180,7 +193,7 @@ export function InstitutionalFaqSection() {
             className="text-[12px] font-medium"
             style={{ color: "var(--muted)" }}
           >
-            {FAQ_ITEMS.length} detailed guides
+            {FAQ_ITEMS.length} institutional guides
           </span>
         </div>
         <div
@@ -274,85 +287,239 @@ export function SiteFooter({
 } = {}) {
   return (
     <footer
-      className="mt-10 w-full px-4 pt-8 pb-12 sm:px-6 lg:px-8 xl:px-10"
-      style={{ borderTop: "1px solid var(--line)" }}
+      className="w-full"
+      style={{
+        borderTop: "1px solid var(--line)",
+        backgroundColor: "var(--bg)",
+      }}
     >
-      <FooterContactSocialsRow channels={contactChannels} />
-      <div
-        className="flex flex-col items-start justify-between gap-5 text-[12.5px] lg:flex-row lg:items-center"
-        style={{ color: "var(--muted)" }}
-      >
-        <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-4">
-          <Link
-            href="/"
-            aria-label={`${BRAND_NAME} Home`}
-            className="inline-flex shrink-0 items-center no-underline"
-          >
-            <BrandLogo size="sm" />
-          </Link>
-          <p className="m-0">
-            &copy; {new Date().getFullYear()} {BRAND_NAME}. Institutional trading
-            academy in Kenya. Educational only — not financial advice.
-          </p>
+      <div className="w-full px-4 pt-16 pb-14 sm:px-6 lg:px-8 lg:pt-20 xl:px-10">
+        <FooterContactSocialsRow channels={contactChannels} />
+
+        <div className="grid gap-12 md:grid-cols-12 lg:gap-14">
+          {/* Brand + Mission + Support Email */}
+          <div className="space-y-5 md:col-span-6 lg:col-span-4">
+            <Link
+              href="/"
+              aria-label={`${BRAND_NAME} Home`}
+              className="inline-flex items-center no-underline"
+            >
+              <BrandLogo size="sm" />
+            </Link>
+            <p
+              className="m-0 max-w-[38ch] text-[13.5px] leading-[1.7]"
+              style={{ color: "var(--muted)" }}
+            >
+              Mentorship, prop-firm &amp; brokerage guidance, and live community
+              education for youth and serious traders. Over five years in the
+              markets — now under one name.
+            </p>
+            <div className="pt-1">
+              <p className="landing-eyebrow m-0">Support Desk</p>
+              <a
+                href={`mailto:${BRAND_EMAILS.support}`}
+                className="mt-2 inline-flex items-center gap-2 text-[13.5px] font-medium no-underline transition-colors hover:underline"
+                style={{ color: "var(--label)" }}
+              >
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{BRAND_EMAILS.support}</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Physical Locations */}
+          <div className="md:col-span-6 lg:col-span-3">
+            <p className="landing-eyebrow m-0">Physical Locations</p>
+            <ul
+              className="mt-5 mb-0 list-none space-y-4 p-0 text-[13.5px]"
+              style={{ color: "var(--muted)" }}
+            >
+              <li className="flex items-start gap-2.5">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  style={{ color: "var(--label)" }}
+                  aria-hidden="true"
+                />
+                <div>
+                  <span
+                    className="block font-medium"
+                    style={{ color: "var(--text)" }}
+                  >
+                    Nairobi, Kenya
+                  </span>
+                  <span className="text-[12.5px]">
+                    Flagship Convention &amp; Youth Clinic Hub
+                  </span>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  style={{ color: "var(--label)" }}
+                  aria-hidden="true"
+                />
+                <div>
+                  <span
+                    className="block font-medium"
+                    style={{ color: "var(--text)" }}
+                  >
+                    Lagos · Johannesburg · Accra
+                  </span>
+                  <span className="text-[12.5px]">
+                    Regional Mentorship &amp; Seminar Hubs
+                  </span>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  style={{ color: "var(--label)" }}
+                  aria-hidden="true"
+                />
+                <div>
+                  <span
+                    className="block font-medium"
+                    style={{ color: "var(--text)" }}
+                  >
+                    London · Dubai · New York
+                  </span>
+                  <span className="text-[12.5px]">
+                    Global Hybrid Desks &amp; Partner Summits
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          {/* What We Do */}
+          <div className="md:col-span-6 lg:col-span-2">
+            <p className="landing-eyebrow m-0">What we do</p>
+            <ul className="mt-5 mb-0 list-none space-y-3 p-0 text-[13.5px]">
+              <li>
+                <Link
+                  href="/classes"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Classes &amp; Trading Lab
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/classes#programs-portfolio"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Mentorship Programs
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/classes#prop-firm-programs"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Prop-Firm &amp; Broker Guidance
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/events"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Events &amp; Seminars
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/events/sponsorships"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Sponsorship
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* The Guild */}
+          <div className="md:col-span-6 lg:col-span-3">
+            <p className="landing-eyebrow m-0">The Guild</p>
+            <ul className="mt-5 mb-0 list-none space-y-3 p-0 text-[13.5px]">
+              <li>
+                <Link
+                  href="/about"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Our story &amp; partners
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/faq"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/help"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Help Centre
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Terms &amp; Privacy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/disclaimer"
+                  className="no-underline transition-colors hover:text-[var(--label)]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Risk Disclaimer
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
-        <nav aria-label="Legal and support links" className="flex flex-wrap gap-5">
-          <Link
-            href="/programs"
-            className="no-underline hover:underline"
-            style={{ color: "var(--muted)" }}
-          >
-            Programs
-          </Link>
-          <Link
-            href="/events"
-            className="no-underline hover:underline"
-            style={{ color: "var(--muted)" }}
-          >
-            Events
-          </Link>
-          <Link
-            href="/faq"
-            className="no-underline hover:underline"
-            style={{ color: "var(--muted)" }}
-          >
-            FAQ
-          </Link>
-          <Link
-            href="/terms"
-            className="no-underline hover:underline"
-            style={{ color: "var(--muted)" }}
-          >
-            Terms
-          </Link>
-          <Link
-            href="/privacy"
-            className="no-underline hover:underline"
-            style={{ color: "var(--muted)" }}
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="/disclaimer"
-            className="no-underline hover:underline"
-            style={{ color: "var(--muted)" }}
-          >
-            Risk Disclaimer
-          </Link>
-          <Link
-            href="/help"
-            className="no-underline hover:underline"
-            style={{ color: "var(--muted)" }}
-          >
-            Help
-          </Link>
+
+        <div
+          className="mt-14 flex flex-col items-start justify-between gap-4 pt-8 text-[12px] sm:flex-row sm:items-center"
+          style={{ borderTop: "1px solid var(--line)", color: "var(--muted)" }}
+        >
+          <div>
+            <p className="m-0 leading-[1.6]">
+              Risk notice: trading financial markets carries a high level of risk
+              and is not suitable for everyone. Everything {BRAND_NAME} shares is
+              education, not financial advice, and past results never guarantee
+              future ones.
+            </p>
+            <p className="mt-2.5 mb-0">
+              &copy; {FOUNDING_YEAR}&ndash;{new Date().getFullYear()}{" "}
+              {BRAND_NAME} (formerly {LEGACY_BRAND_NAME}). All rights reserved.
+            </p>
+          </div>
           <Link
             href="/admin/login"
-            className="no-underline hover:underline"
+            className="shrink-0 no-underline transition-colors hover:text-[var(--label)]"
             style={{ color: "var(--muted)" }}
           >
             Admin Portal
           </Link>
-        </nav>
+        </div>
       </div>
     </footer>
   );

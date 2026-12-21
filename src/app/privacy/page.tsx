@@ -6,7 +6,7 @@ import { BRAND_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `How ${BRAND_NAME} collects, protects, and uses account information in Kenya.`,
+  description: `How ${BRAND_NAME} collects, safeguards, and processes global student and B2B partner account information.`,
   alternates: { canonical: "/privacy" },
 };
 
@@ -48,7 +48,8 @@ export default async function PrivacyPage() {
 
           <p className="mt-5 mb-0 text-[14.5px] leading-[1.65]" style={{ color: "var(--muted)" }}>
             {BRAND_NAME} respects your privacy and processes personal data in
-            line with Kenya&apos;s Data Protection Act.
+            accordance with GDPR and international data protection standards
+            across all jurisdictions we serve.
           </p>
 
           <div

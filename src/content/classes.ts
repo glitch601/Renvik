@@ -5,7 +5,19 @@ export type CourseCategoryId =
   | "prop-firms"
   | "funded-accounts"
   | "trading-mechanics"
-  | "trading-tools";
+  | "trading-tools"
+  | "advanced-research-papers"
+  | "advanced-backtest-history"
+  | "advanced-institutional-execution";
+
+export type CourseGroupName =
+  | "Intro to Trading"
+  | "Prop Firm & Brokerage Selection"
+  | "Importance of Funded Account"
+  | "Trading Tools"
+  | "Advanced Modules ($2 USD)";
+
+export const ADVANCED_MODULE_PRICE_USD = 2;
 
 export interface LessonSection {
   heading: string;
@@ -59,6 +71,10 @@ export interface CourseCategoryMeta {
   title: string;
   shortTitle: string;
   badge: string;
+  categoryGroup: CourseGroupName;
+  tier: "Free Core" | "Advanced";
+  priceUsd: number;
+  isPaid: boolean;
   accentColor: string;
   briefSummary: string;
   milestoneTitle: string;
@@ -101,10 +117,14 @@ export const CRASH_COURSE_META = {
   code: "CRASH-101",
   title: "Trading Industry Crash Course",
   subtitle:
-    "A structured 5-module orientation built to familiarize new learners with trading basics, proprietary trading firms, funded accounts, market mechanics, and essential desk tools.",
-  totalModules: 5,
-  totalLessons: 15,
-  totalMinutes: 145,
+    "Structured across Intro to Trading, Prop Firm & Brokerage Selection, Importance of Funded Accounts, Trading Tools (free core), plus research-backed Advanced Modules at $2 USD each.",
+  totalModules: 8,
+  coreModules: 5,
+  advancedModules: 3,
+  totalLessons: 24,
+  coreLessons: 15,
+  totalMinutes: 235,
+  advancedModulePriceUsd: ADVANCED_MODULE_PRICE_USD,
 } as const;
 
 export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
@@ -112,9 +132,13 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
     id: "basics-of-trading",
     moduleNumber: "01",
     code: "MOD-01",
-    title: "Basics of Trading & Industry Overview",
-    shortTitle: "Trading Basics",
-    badge: "Foundation",
+    title: "Intro to Trading & Industry Overview",
+    shortTitle: "Intro to Trading",
+    badge: "Free Core",
+    categoryGroup: "Intro to Trading",
+    tier: "Free Core",
+    priceUsd: 0,
+    isPaid: false,
     accentColor: "#0EA5E9",
     briefSummary:
       "Understand how global financial markets operate, who participates, and the core vocabulary every trader needs before analyzing a chart.",
@@ -139,7 +163,7 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
             bullets: [
               "Tier-1 Liquidity Providers (major banks) quote institutional buy and sell prices.",
               "Brokers aggregate liquidity and give individual traders access through trading platforms.",
-              "Regulators such as the CMA (Kenya), FCA (UK), and ASIC (Australia) oversee broker compliance and client fund segregation.",
+              "Global financial regulators such as the FCA (UK), CFTC/NFA (US), ASIC (Australia), CySEC (EU), and DFSA (Dubai) oversee broker compliance and client fund segregation.",
             ],
           },
           {
@@ -213,44 +237,44 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
         id: "bas-103",
         categoryId: "basics-of-trading",
         code: "BAS-103",
-        title: "Market Sessions & East Africa Time (EAT)",
+        title: "Global Market Sessions & UTC / EST Overlaps",
         durationMinutes: 8,
         level: "Beginner",
         briefIntro:
-          "Learn when major liquidity hubs open in Nairobi time (EAT) and why session overlaps create cleaner price movement.",
+          "Learn when major interbank liquidity hubs open in UTC / GMT / EST and why session overlaps create cleaner institutional order flow.",
         objective:
-          "Align your study and practice schedule with high-liquidity trading windows in EAT.",
+          "Align your study and execution schedule with peak global liquidity windows across UTC, London, and New York.",
         sections: [
           {
-            heading: "The 24-Hour FX Cycle in Kenya (EAT / UTC+3)",
-            body: "Although Forex runs 24 hours a day Monday through Friday, liquidity is uneven. Traders focus on active institutional sessions rather than watching charts all day.",
+            heading: "The 24-Hour Global FX Cycle (UTC / GMT / EST)",
+            body: "Although Forex runs 24 hours a day Monday through Friday, institutional liquidity concentrates around major financial centers. Disciplined traders focus on active interbank sessions rather than watching charts round the clock.",
             bullets: [
-              "Asian (Tokyo) Session: ~03:00 – 12:00 EAT — Often range-bound with JPY and AUD activity.",
-              "London Session: ~10:00 – 19:00 EAT (DST dependent) — Major European liquidity enters; strong EUR and GBP movement.",
-              "New York Session: ~15:00 – 00:00 EAT — High-impact US macro releases and London/NY overlap (15:00 – 19:00 EAT).",
+              "Asian (Tokyo / Singapore) Session: ~00:00 – 09:00 UTC — Often range-bound liquidity accumulation with JPY and AUD order flow.",
+              "London Session: ~07:00 – 16:00 UTC (DST dependent) — Deep European interbank liquidity enters; strong EUR, GBP, and Gold movement.",
+              "New York Session: ~12:00 – 21:00 UTC (07:00 – 16:00 EST) — High-impact US macro catalysts and peak London–NY overlap (13:00 – 16:00 UTC).",
             ],
           },
           {
             heading: "Avoiding Low-Liquidity Rollover Hours",
-            body: "Between 23:00 and 01:00 EAT (NY close / Sydney open), spreads widen sharply as banks settle daily positions. Disciplined traders avoid initiating entries during rollover.",
+            body: "Between 21:00 and 23:00 UTC (New York close / Sydney open), interbank spreads widen sharply as Tier-1 desks settle daily positions. Funded prop-firm traders avoid initiating entries during rollover.",
           },
         ],
         practicalExample: {
-          label: "Nairobi Study Schedule",
-          title: "Building a 90-Minute Focused Practice Window",
+          label: "Global Session Blueprint",
+          title: "Building a 90-Minute High-Liquidity Execution Window",
           content:
-            "Instead of screen fatigue, schedule a consistent 10:00–11:30 EAT (London Open) or 15:30–17:00 EAT (London/NY Overlap) study block to observe real institutional volume.",
+            "Instead of screen fatigue, schedule a consistent 07:30–09:00 UTC (London Open) or 13:30–15:00 UTC / 08:30–10:00 EST (London–NY Overlap) block to trade real institutional volume.",
         },
         keyTakeaways: [
-          "The London–New York overlap (mid-afternoon EAT) offers peak liquidity and tightest spreads.",
-          "Consistency comes from trading one defined session window rather than all day.",
-          "Wide rollover spreads can trigger stops unexpectedly if ignored.",
+          "The London–New York overlap (13:00–16:00 UTC / 08:00–11:00 EST) delivers peak interbank liquidity and tightest spreads.",
+          "Consistency comes from mastering one defined global session window rather than overtrading all day.",
+          "Wide rollover spreads can trigger trailing drawdowns unexpectedly if ignored.",
         ],
         selfCheckQuestion: {
           prompt:
             "Which daily window typically delivers the deepest FX liquidity and tightest spreads?",
           answer:
-            "The London–New York session overlap (roughly 15:00 to 19:00 EAT, depending on daylight saving time).",
+            "The London–New York session overlap (roughly 13:00 to 16:00 UTC / 08:00 to 11:00 EST, depending on daylight saving time).",
         },
       },
     ],
@@ -259,9 +283,13 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
     id: "prop-firms",
     moduleNumber: "02",
     code: "MOD-02",
-    title: "Proprietary Trading Firms (Prop Firms)",
-    shortTitle: "Prop Firms",
-    badge: "Industry Model",
+    title: "Prop Firm & Brokerage Selection",
+    shortTitle: "Prop Firms & Brokers",
+    badge: "Free Core",
+    categoryGroup: "Prop Firm & Brokerage Selection",
+    tier: "Free Core",
+    priceUsd: 0,
+    isPaid: false,
     accentColor: "#2563EB",
     briefSummary:
       "Demystify proprietary trading firms: how modern evaluation models work, rulebooks, profit splits, and how to conduct due diligence.",
@@ -404,9 +432,13 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
     id: "funded-accounts",
     moduleNumber: "03",
     code: "MOD-03",
-    title: "Funded Accounts & Capital Governance",
+    title: "Importance of Funded Accounts & Capital Governance",
     shortTitle: "Funded Accounts",
-    badge: "Risk & Payouts",
+    badge: "Free Core",
+    categoryGroup: "Importance of Funded Account",
+    tier: "Free Core",
+    priceUsd: 0,
+    isPaid: false,
     accentColor: "#38BDF8",
     briefSummary:
       "Learn how funded accounts work after passing an evaluation, including static vs. trailing drawdown math, payout cycles, and scaling milestones.",
@@ -548,8 +580,12 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
     moduleNumber: "04",
     code: "MOD-04",
     title: "Trading Mechanics & Execution Craft",
-    shortTitle: "Mechanics",
-    badge: "Execution Lab",
+    shortTitle: "Mechanics & Risk",
+    badge: "Free Core",
+    categoryGroup: "Intro to Trading",
+    tier: "Free Core",
+    priceUsd: 0,
+    isPaid: false,
     accentColor: "#FBBF24",
     briefSummary:
       "Learn how orders execute, how to read candlestick market structure, and how risk-to-reward expectancy math governs trade outcomes.",
@@ -696,8 +732,12 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
     moduleNumber: "05",
     code: "MOD-05",
     title: "Essential Trading Tools & Desk Setup",
-    shortTitle: "Tools & Setup",
-    badge: "Toolkit",
+    shortTitle: "Trading Tools",
+    badge: "Free Core",
+    categoryGroup: "Trading Tools",
+    tier: "Free Core",
+    priceUsd: 0,
+    isPaid: false,
     accentColor: "#10B981",
     briefSummary:
       "Familiarize yourself with charting platforms, execution terminals, economic calendars, risk calculators, and digital trade journals.",
@@ -762,7 +802,7 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
         sections: [
           {
             heading: "Economic Calendar Discipline",
-            body: "Macroeconomic announcements can move currency pairs 50–150 pips in seconds. Checking an economic calendar (such as Forex Factory or Investing.com) set to East Africa Time (UTC+3) is mandatory before every session.",
+            body: "Macroeconomic announcements can move currency pairs and indices 50–150 pips in seconds. Syncing an institutional economic calendar (such as Forex Factory or TradingEconomics) to UTC or your local trading desk timezone is mandatory before every session.",
             bullets: [
               "Red-Folder High-Impact Events: US CPI (Inflation), Non-Farm Payrolls (NFP), FOMC / ECB / BoE interest rate decisions, and GDP releases.",
               "Risk Rule: Avoid opening new positions immediately before red-folder releases due to spread spikes and prop-firm news restrictions.",
@@ -775,14 +815,14 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
         ],
         practicalExample: {
           label: "Pre-Session Check",
-          title: "09:45 EAT Morning Desk Checklist",
+          title: "07:00 UTC London / 13:00 UTC NY Desk Checklist",
           content:
-            "1) Sync economic calendar to EAT (UTC+3). 2) Highlight red-folder USD/EUR/GBP times on your chart. 3) Verify daily risk cap (e.g., max 1.5% daily loss) and open your lot-size calculator.",
+            "1) Sync economic calendar to UTC / local desk clock. 2) Highlight red-folder USD/EUR/GBP macro releases on your chart. 3) Verify daily drawdown lock (≤ 1.5% daily loss) and open your position-size calculator.",
         },
         keyTakeaways: [
-          "Always configure your economic calendar timezone to East Africa Time (EAT / UTC+3).",
+          "Always verify that your economic calendar timezone matches your charting and MT5/cTrader execution clock.",
           "Never estimate lot size mentally—verify with a calculator before every trade.",
-          "Macro calendar awareness also prevents accidental prop-firm news-rule breaches.",
+          "Macro calendar awareness prevents accidental prop-firm news-window breaches.",
         ],
         selfCheckQuestion: {
           prompt:
@@ -807,7 +847,7 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
             heading: "What Belongs in Every Journal Entry",
             body: "A journal is not just a profit/loss tally—it is an objective feedback loop that exposes which setups work and which habits cost you money.",
             bullets: [
-              "Trade Metadata: Date, session (EAT), pair, direction, setup type, and R-multiple outcome.",
+              "Trade Metadata: Date, session (London / NY / Asia UTC), instrument, direction, setup model, and R-multiple outcome.",
               "Visual Evidence: Before-entry chart screenshot and post-close screenshot.",
               "Rule Compliance Score: Did you follow your checklist (Yes/No)? A losing trade that followed all rules is a GOOD execution; a winning trade that broke rules is a dangerous habit.",
               "Psychological Notes: Record sleep quality, focus level, FOMO, or hesitation.",
@@ -838,7 +878,547 @@ export const FULL_COURSE_CATEGORIES: readonly FullCourseCategory[] = [
       },
     ],
   },
+  {
+    id: "advanced-research-papers",
+    moduleNumber: "06",
+    code: "ADV-06",
+    title: "Quantitative Trading Research Papers & Evidence",
+    shortTitle: "Research Papers",
+    badge: "$2 USD Module",
+    categoryGroup: "Advanced Modules ($2 USD)",
+    tier: "Advanced",
+    priceUsd: 2,
+    isPaid: true,
+    accentColor: "#A855F7",
+    briefSummary:
+      "Deep-dive synthesis of peer-reviewed finance papers on momentum, time-series trend following, and retail behavioral biases.",
+    milestoneTitle: "Research Literature Scholar",
+    estimatedMinutes: 30,
+    lessons: [
+      {
+        id: "adv-601",
+        categoryId: "advanced-research-papers",
+        code: "ADV-601",
+        title: "Cross-Sectional vs. Time-Series Momentum (Jegadeesh–Titman & Moskowitz)",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "Compare relative winner/loser momentum (1993) with cross-asset absolute trend following across 58 futures markets (2012).",
+        objective:
+          "Distinguish relative momentum crashes from trend-filtered time-series momentum across FX, indices, and commodities.",
+        sections: [
+          {
+            heading: "Jegadeesh & Titman (1993): Relative Momentum",
+            body: "Published in the Journal of Finance, Jegadeesh and Titman showed that buying past 3–12 month winners and shorting past losers generated significant abnormal returns over 3–12 month holding periods—challenging strict weak-form market efficiency. However, pure cross-sectional momentum experiences severe reversals ('momentum crashes') during sharp regime shifts.",
+            bullets: [
+              "Strongest horizon: 3 to 12 month lookback and holding periods.",
+              "Long-term mean reversion: Gains partially reverse over 3 to 5 years.",
+              "Risk note: Always combine relative strength with hard volatility/drawdown caps.",
+            ],
+          },
+          {
+            heading: "Moskowitz, Ooi & Pedersen (2012): Time-Series Momentum (TSMOM)",
+            body: "In the Journal of Financial Economics, the authors tested 58 liquid futures and forward contracts across equities, FX, commodities, and sovereign bonds over 25+ years. Going long assets with positive past 12-month returns and short those with negative past returns produced robust risk-adjusted returns across every single asset class.",
+          },
+        ],
+        practicalExample: {
+          label: "Research Synthesis",
+          title: "Asness, Moskowitz & Pedersen (2013): Value & Momentum Everywhere",
+          content:
+            "Combining negatively correlated factors—value (mean reversion) and momentum (trend)—across asset classes reduces portfolio drawdown substantially compared to relying on a single signal.",
+        },
+        keyTakeaways: [
+          "Time-series momentum evaluates an asset against its own past trend rather than peers.",
+          "Momentum regimes persist over 1–12 months but require tail-risk protection against abrupt reversals.",
+          "Multi-factor diversification (trend + value) improves risk-adjusted stability.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "How does Time-Series Momentum (Moskowitz et al., 2012) differ from Cross-Sectional Momentum (Jegadeesh & Titman, 1993)?",
+          answer:
+            "Time-series momentum evaluates an asset's trend relative to its own past returns, whereas cross-sectional momentum ranks assets relative to one another.",
+        },
+      },
+      {
+        id: "adv-602",
+        categoryId: "advanced-research-papers",
+        code: "ADV-602",
+        title: "Why Most Retail Traders Lose (Barber & Odean Evidence)",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "Audit empirical brokerage data from Barber & Odean (2000, 2008, 2023) showing how overtrading, friction, and news chasing destroy expectancy.",
+        objective:
+          "Eliminate the three highest-cost behavioral leaks documented in retail trading literature.",
+        sections: [
+          {
+            heading: "Barber & Odean (2000): Trading Is Hazardous to Your Wealth",
+            body: "Analyzing tens of thousands of individual brokerage accounts, Barber and Odean documented that the most active traders significantly underperformed the broad market net of spreads, commissions, and slippage. Overconfidence drove excess turnover without improving signal quality.",
+            bullets: [
+              "High turnover compounds bid-ask spreads and commissions faster than edge accumulates.",
+              "Barber & Odean (2001): Higher overconfidence directly correlates with increased trading frequency and lower net returns.",
+              "Barber & Odean (2008): Retail buyers disproportionately chase attention-grabbing news spikes and extreme volatility.",
+            ],
+          },
+          {
+            heading: "The 2023 Retail Flow Paradox",
+            body: "In Barber, Lin & Odean (2023, JFQA), retail order imbalances positively predicted short-term price pops, yet retail accounts still lost money overall because they herded into high-beta, exhausted moves right before mean reversion and friction ate their gains.",
+          },
+        ],
+        practicalExample: {
+          label: "Behavioral Audit",
+          title: "Cutting Turnover by 60% Using Session Filters",
+          content:
+            "Restricting entries strictly to pre-planned London/NY setups cuts commission drag and eliminates impulsive news-chasing trades.",
+        },
+        keyTakeaways: [
+          "Overtrading is empirically the single largest drag on retail net performance.",
+          "Avoid buying attention-driven spikes immediately after red-folder news releases.",
+          "Fewer, higher-quality rule-compliant setups outperform high-frequency discretionary clicking.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "According to Barber & Odean's empirical studies, why do the most active retail traders underperform?",
+          answer:
+            "Overconfidence leads to excessive turnover, attention-driven entries, and heavy transaction-cost drag (spreads, commissions, and slippage).",
+        },
+      },
+      {
+        id: "adv-603",
+        categoryId: "advanced-research-papers",
+        code: "ADV-603",
+        title: "Translating Academic Papers into Auditable Trading Rules",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "Learn how to convert peer-reviewed hypotheses into objective, falsifiable entry, exit, and invalidation checklists.",
+        objective:
+          "Write a testable rule specification without ambiguity or hindsight bias.",
+        sections: [
+          {
+            heading: "From Literature to Testable Hypotheses",
+            body: "Academic papers report average historical premiums across large samples—never guarantees for any single trade. To test a hypothesis responsibly, you must freeze the exact lookback window, asset universe, transaction cost assumptions, and exit rule before looking at new data.",
+            bullets: [
+              "Define Universe: Exact pairs/futures/indices tested (no cherry-picking winners).",
+              "Model Friction: Include realistic spread, swap, commission, and slippage estimates.",
+              "Out-of-Sample Reserve: Hold back at least 20–30% of historical data for blind validation.",
+            ],
+          },
+        ],
+        practicalExample: {
+          label: "Hypothesis Template",
+          title: "Objective Rule Card",
+          content:
+            "Market: EUR/USD & XAU/USD | Filter: 12-week positive TSMOM | Entry: Pullback to 4H structure | Risk: 0.5% fixed | Cost assumption: 1.2 pips spread + commission.",
+        },
+        keyTakeaways: [
+          "If a rule cannot be written in plain yes/no conditions, it cannot be backtested honestly.",
+          "Always assume real execution costs will be worse than idealized paper mid-prices.",
+          "Keep research educational—never treat historical correlations as future promises.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "Why must you reserve an out-of-sample dataset when validating a trading hypothesis?",
+          answer:
+            "To verify whether the rule generalizes to unseen market data rather than merely memorizing past historical noise.",
+        },
+      },
+    ],
+  },
+  {
+    id: "advanced-backtest-history",
+    moduleNumber: "07",
+    code: "ADV-07",
+    title: "Backtest History, Kelly Sizing & Drawdown Math",
+    shortTitle: "Backtest History",
+    badge: "$2 USD Module",
+    categoryGroup: "Advanced Modules ($2 USD)",
+    tier: "Advanced",
+    priceUsd: 2,
+    isPaid: true,
+    accentColor: "#EC4899",
+    briefSummary:
+      "Master historical backtesting methodology, the Kelly Criterion, Fractional Kelly drawdown control, and walk-forward validation.",
+    milestoneTitle: "Backtest Auditor Certified",
+    estimatedMinutes: 30,
+    lessons: [
+      {
+        id: "adv-701",
+        categoryId: "advanced-backtest-history",
+        code: "ADV-701",
+        title: "Full Kelly vs. Fractional Kelly (Kelly 1956 & Thorp)",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "See why Full Kelly produces extreme drawdowns in live backtests and why institutions use Quarter- to Half-Kelly sizing.",
+        objective:
+          "Calculate Kelly fraction and apply fractional shrinkage to protect funded drawdown limits.",
+        sections: [
+          {
+            heading: "The Kelly Criterion Formula",
+            body: "Introduced by John Kelly (1956) and popularized in finance by Edward Thorp, Full Kelly maximizes long-term geometric capital growth: f* = (p × b - q) ÷ b, where p is win probability, q = 1 - p is loss probability, and b is average win divided by average loss.",
+            bullets: [
+              "Overbetting above Full Kelly rapidly destroys capital even when a strategy has positive expectancy.",
+              "Full Kelly frequently suffers 50%–60%+ peak-to-trough drawdowns—fatal for prop-firm accounts with 8%–10% max loss limits.",
+              "Half Kelly (0.5f*) retains roughly 75%–80% of growth while cutting maximum drawdown roughly in half.",
+            ],
+          },
+          {
+            heading: "Risk-Constrained Kelly (Busseti et al., 2016)",
+            body: "Modern quantitative research adds an explicit drawdown-probability constraint on top of Kelly growth optimization, scaling position risk down dynamically when parameter uncertainty or volatility rises.",
+          },
+        ],
+        practicalExample: {
+          label: "Drawdown Math",
+          title: "Why Funded Accounts Cap Risk at 0.5%–1.0%",
+          content:
+            "With a 45% win rate and 2:1 reward-to-risk (b = 2), Full Kelly = (0.45×2 - 0.55)÷2 = 17.5% per trade (catastrophic for prop rules!). Institutional desks shrink this to 0.5%–1.0% per trade to survive losing streaks.",
+        },
+        keyTakeaways: [
+          "Treat Full Kelly as a theoretical ceiling, never a live risk target.",
+          "Estimation error in win rate or payoff ratio makes fractional sizing mandatory.",
+          "A 50% drawdown requires a +100% return just to break even.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "What happens to growth and maximum drawdown when shifting from Full Kelly to Half Kelly?",
+          answer:
+            "You retain roughly 75%–80% of the theoretical growth rate while cutting maximum drawdown roughly in half.",
+        },
+      },
+      {
+        id: "adv-702",
+        categoryId: "advanced-backtest-history",
+        code: "ADV-702",
+        title: "Drawdown Recovery Asymmetry & Monte Carlo Sequencing",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "Understand path dependency: why two traders with identical win rates can experience completely different drawdown curves.",
+        objective:
+          "Estimate worst-case losing streaks across 100+ trades before risking capital.",
+        sections: [
+          {
+            heading: "The Asymmetry of Losses",
+            body: "Compounding is non-linear. Losing 10% requires an 11.1% gain to recover; losing 20% requires 25%; losing 50% requires 100%. Protecting the downside protects your ability to compound.",
+            bullets: [
+              "Even a 50% win-rate system has a high probability of seeing 6–8 consecutive losses within 100 trades.",
+              "At 2% risk per trade, 5 straight losses = -10% (evaluation breached).",
+              "At 0.5% risk per trade, 5 straight losses = -2.5% (account remains healthy).",
+            ],
+          },
+        ],
+        practicalExample: {
+          label: "Stress Test",
+          title: "100-Trade Losing Streak Buffer",
+          content:
+            "Before entering any prop evaluation, simulate your worst 8-trade losing streak. If 8 × (Risk %) exceeds your maximum drawdown limit, your risk per trade is too high.",
+        },
+        keyTakeaways: [
+          "Sequence-of-returns risk destroys oversized accounts even with positive expectancy.",
+          "Check your survival margin against at least 8–10 consecutive losses.",
+          "Consistent small sizing keeps psychology calm during normal variance.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "What percentage gain is required to recover from a 50% drawdown?",
+          answer: "A 100% gain is required to return to the original peak balance.",
+        },
+      },
+      {
+        id: "adv-703",
+        categoryId: "advanced-backtest-history",
+        code: "ADV-703",
+        title: "Avoiding Overfitting, Curve-Fitting & Look-Ahead Bias",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "Audit backtest reports like a skeptic by detecting survivorship bias, data snooping, and unrealistic fills.",
+        objective:
+          "Spot the five classic backtest flaws before trusting any historical equity curve.",
+        sections: [
+          {
+            heading: "Why Beautiful Backtests Fail Live",
+            body: "Overfitting occurs when a model has too many tuned parameters that memorize historical noise rather than capturing a real market driver.",
+            bullets: [
+              "Look-Ahead Bias: Accidentally using future candle close data in an entry decision.",
+              "Survivorship Bias: Testing only surviving instruments while excluding delisted failures.",
+              "Missing Friction: Ignoring spreads, overnight swaps, slippage, and rollover widening.",
+              "Parameter Brittleness: If changing a moving average from 20 to 22 breaks the entire curve, the edge is likely noise.",
+            ],
+          },
+        ],
+        practicalExample: {
+          label: "Audit Checklist",
+          title: "Walk-Forward Robustness Test",
+          content:
+            "Split 5 years of historical data into rolling train/test windows across trending, ranging, and high-volatility macro regimes. A durable model survives with modest, stable parameters.",
+        },
+        keyTakeaways: [
+          "Simpler rules with fewer parameters generalize better out-of-sample.",
+          "Always demand realistic transaction costs in every historical backtest.",
+          "Treat unusually steep, smooth equity curves as a red flag for overfitting.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "What does it signal if changing a strategy parameter slightly causes profitability to collapse?",
+          answer:
+            "It signals parameter brittleness and likely overfitting (curve-fitting) to past noise.",
+        },
+      },
+    ],
+  },
+  {
+    id: "advanced-institutional-execution",
+    moduleNumber: "08",
+    code: "ADV-08",
+    title: "Institutional Execution & Funded Scaling",
+    shortTitle: "Institutional Scaling",
+    badge: "$2 USD Module",
+    categoryGroup: "Advanced Modules ($2 USD)",
+    tier: "Advanced",
+    priceUsd: 2,
+    isPaid: true,
+    accentColor: "#14B8A6",
+    briefSummary:
+      "Learn multi-account correlation risk control, scaling funded allocations responsibly, and building a professional desk scorecard.",
+    milestoneTitle: "Institutional Desk Ready",
+    estimatedMinutes: 30,
+    lessons: [
+      {
+        id: "adv-801",
+        categoryId: "advanced-institutional-execution",
+        code: "ADV-801",
+        title: "Correlated Exposure & Multi-Pair Risk Budgeting",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "Discover why taking three USD-correlated trades simultaneously triples your effective drawdown risk.",
+        objective:
+          "Measure portfolio-level currency correlation before stacking open positions.",
+        sections: [
+          {
+            heading: "The Hidden Correlation Multiplier",
+            body: "Buying EUR/USD, GBP/USD, and XAU/USD at 0.5% risk each does not represent three independent bets—all three share short USD exposure, creating ~1.5% concentrated single-theme risk.",
+            bullets: [
+              "Always track net currency exposure across open positions.",
+              "Cap total combined portfolio open risk to protect your daily drawdown lock.",
+              "Use a hard daily stop (e.g. 1.0%–1.5%) across all correlated instruments combined.",
+            ],
+          },
+        ],
+        practicalExample: {
+          label: "Risk Budget",
+          title: "Portfolio USD Cap",
+          content:
+            "If your daily risk ceiling is 1.0%, split across two correlated setups at 0.5% each rather than opening three full 1% positions.",
+        },
+        keyTakeaways: [
+          "Risk is additive across correlated currency themes.",
+          "Count net macro exposure, not just individual ticket count.",
+          "Protecting the daily drawdown limit always takes priority over chasing an extra trade.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "Why are simultaneous Long EUR/USD and Long GBP/USD trades not independent risks?",
+          answer:
+            "Both carry short US Dollar exposure, so a sudden USD rally can stop out both positions at the same time.",
+        },
+      },
+      {
+        id: "adv-802",
+        categoryId: "advanced-institutional-execution",
+        code: "ADV-802",
+        title: "Scaling Funded Accounts & Payout Governance",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "Transition smoothly from a single funded evaluation to structured withdrawals and diversified firm allocation.",
+        objective:
+          "Apply disciplined payout harvesting and counterparty diversification rules.",
+        sections: [
+          {
+            heading: "Counterparty Diversification",
+            body: "Just as traders diversify market exposure, experienced funded traders avoid relying on a single prop firm or broker. Split capital across regulated brokers and reputable firms with verified payout histories.",
+            bullets: [
+              "Harvest eligible payouts regularly rather than leaving oversized buffers at one firm.",
+              "Keep living expenses separate from evaluation fees and trading capital.",
+              "Review every rule update (news, consistency, copy-trading) before scaling lot sizes.",
+            ],
+          },
+        ],
+        practicalExample: {
+          label: "Governance Plan",
+          title: "90-Day Payout & Scale Cycle",
+          content:
+            "Month 1–2: Build buffer at 0.5% risk -> Eligible payout: bank profit into personal regulated reserve -> Only scale after 60+ rule-compliant journal entries.",
+        },
+        keyTakeaways: [
+          "Regular withdrawals reduce counterparty concentration risk.",
+          "Scale slowly only after proven multi-month statistical consistency.",
+          "Never treat trading payouts as guaranteed fixed monthly salary.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "Why should funded traders avoid concentrating all capital at a single prop firm?",
+          answer:
+            "To reduce counterparty risk from sudden rule changes, technical outages, or firm solvency issues.",
+        },
+      },
+      {
+        id: "adv-803",
+        categoryId: "advanced-institutional-execution",
+        code: "ADV-803",
+        title: "Professional Desk Scorecard & Award Readiness",
+        durationMinutes: 10,
+        level: "Applied",
+        briefIntro:
+          "Build your 30/60/90-day personal audit scorecard to track expectancy, rule adherence, and graduation readiness.",
+        objective:
+          "Establish objective KPIs for continuous skill improvement and certification.",
+        sections: [
+          {
+            heading: "Four Core Performance KPIs",
+            body: "Track process metrics alongside outcome metrics so a temporary losing week never causes emotional abandonment of a sound system.",
+            bullets: [
+              "Rule Compliance % (Target ≥ 90%): Executed only valid, pre-sized setups.",
+              "Average R-Multiple & Expectancy: (Win% × Avg Win R) - (Loss% × Avg Loss R).",
+              "Max Drawdown vs. Limit: Peak-to-trough depth relative to your allowed cap.",
+              "Journal Completeness: % of trades tagged with screenshots and session notes.",
+            ],
+          },
+        ],
+        practicalExample: {
+          label: "Scorecard",
+          title: "Weekly Review Gate",
+          content:
+            "Every Sunday, record 4 numbers: Total R, Win Rate %, Rule Compliance %, and Largest Mistake Cost. Reduce risk by half if compliance drops below 85%.",
+        },
+        keyTakeaways: [
+          "Process KPIs are 100% within your control; short-term outcomes are not.",
+          "Consistent journaling qualifies graduates for academy completion certificates.",
+          "Treat trading as a lifelong craft grounded in data and humility.",
+        ],
+        selfCheckQuestion: {
+          prompt:
+            "Which KPI is completely within a trader's control on every single trade?",
+          answer:
+            "Rule compliance (following the checklist, position sizing, stop-loss, and journaling rules).",
+        },
+      },
+    ],
+  },
 ] as const;
+
+export interface StudyResourceItem {
+  id: string;
+  category: "Trading Notes" | "Charts & Tables" | "Research Papers" | "Checklists";
+  title: string;
+  code: string;
+  summary: string;
+  moduleId: CourseCategoryId;
+  keyLines: readonly string[];
+}
+
+export const COURSE_STUDY_RESOURCES: readonly StudyResourceItem[] = [
+  {
+    id: "res-fx-math-notes",
+    category: "Trading Notes",
+    title: "Pips, Lots, Leverage & Position Sizing Cheat Sheet",
+    code: "NOTE-01",
+    summary:
+      "Core unit conversions and the universal lot-size formula for EUR/USD, GBP/JPY, and XAU/USD.",
+    moduleId: "basics-of-trading",
+    keyLines: [
+      "1.00 Standard Lot = 100,000 units (~$10/pip on EUR/USD)",
+      "0.10 Mini Lot = 10,000 units (~$1/pip on EUR/USD)",
+      "0.01 Micro Lot = 1,000 units (~$0.10/pip on EUR/USD)",
+      "Lot Size = (Balance × Risk%) ÷ (Stop-Loss Pips × Pip Value/Lot)",
+    ],
+  },
+  {
+    id: "res-broker-prop-checklist",
+    category: "Checklists",
+    title: "Prop Firm & Brokerage Due Diligence Checklist",
+    code: "CHK-02",
+    summary:
+      "Verify tier-1 regulation, segregated client funds, static vs. trailing drawdown, and payout history before signing up.",
+    moduleId: "prop-firms",
+    keyLines: [
+      "Regulator check: FCA (UK), CFTC/NFA (US), ASIC (AU), CySEC (EU), DFSA (Dubai)",
+      "Drawdown type: Static balance-based vs. Intraday trailing high-water mark",
+      "Hidden rules: News trading window, weekend holding, consistency %, min trading days",
+      "Always compare total spread + commission cost on your primary session pairs",
+    ],
+  },
+  {
+    id: "res-session-overlap-chart",
+    category: "Charts & Tables",
+    title: "Global FX Liquidity Sessions (UTC / EST Overlap Map)",
+    code: "CHT-03",
+    summary:
+      "Reference window showing Asian accumulation, London open, peak London–NY overlap, and rollover spread danger.",
+    moduleId: "basics-of-trading",
+    keyLines: [
+      "Asian (Tokyo/Sydney): 00:00 – 09:00 UTC · Range / JPY & AUD flow",
+      "London Open: 07:00 – 16:00 UTC · Deep EUR, GBP, Gold liquidity",
+      "London–NY Overlap (Peak): 13:00 – 16:00 UTC (08:00 – 11:00 EST) · Tightest spreads",
+      "Rollover Caution: 21:00 – 23:00 UTC · Avoid new entries (wide spreads)",
+    ],
+  },
+  {
+    id: "res-drawdown-chart",
+    category: "Charts & Tables",
+    title: "Drawdown Recovery Asymmetry & Risk-of-Ruin Table",
+    code: "CHT-04",
+    summary:
+      "Visual math showing why protecting downside matters exponentially more than chasing big single-trade returns.",
+    moduleId: "funded-accounts",
+    keyLines: [
+      "-10% Drawdown → Requires +11.1% gain to recover",
+      "-20% Drawdown → Requires +25.0% gain to recover",
+      "-30% Drawdown → Requires +42.9% gain to recover",
+      "-50% Drawdown → Requires +100.0% gain to recover",
+    ],
+  },
+  {
+    id: "res-tools-setup",
+    category: "Trading Notes",
+    title: "Two-Window Trading Desk Setup (TradingView + MT5/cTrader)",
+    code: "NOTE-05",
+    summary:
+      "Clean workspace blueprint separating chart markup from pre-sized demo/live order execution.",
+    moduleId: "trading-tools",
+    keyLines: [
+      "Window 1: TradingView (Daily / 4H / 1H clean candlesticks + session alerts)",
+      "Window 2: MT5 or cTrader Demo terminal strictly for verified lot-size orders",
+      "Pre-session: Sync Forex Factory / TradingEconomics calendar to UTC",
+      "Post-session: Log setup screenshot, R-multiple, and rule compliance %",
+    ],
+  },
+  {
+    id: "res-papers-digest",
+    category: "Research Papers",
+    title: "Peer-Reviewed Trading Research Papers Digest",
+    code: "RES-06",
+    summary:
+      "Citation index of foundational studies on momentum, trend following, behavioral finance, and Kelly sizing.",
+    moduleId: "advanced-research-papers",
+    keyLines: [
+      "Jegadeesh & Titman (1993, JF) — Cross-sectional 3–12M momentum premium",
+      "Moskowitz, Ooi & Pedersen (2012, JFE) — Time-series momentum across 58 futures",
+      "Asness, Moskowitz & Pedersen (2013, JF) — Value & Momentum Everywhere",
+      "Barber & Odean (2000, JF; 2008, RFS; 2023, JFQA) — Retail overtrading & friction",
+      "Kelly (1956) & Busseti et al. (2016) — Fractional & Risk-Constrained Kelly sizing",
+    ],
+  },
+] as const;
+
+export const FREE_CORE_LESSON_IDS = new Set<string>(
+  FULL_COURSE_CATEGORIES.filter((cat) => !cat.isPaid).flatMap((cat) =>
+    cat.lessons.map((lesson) => lesson.id),
+  ),
+);
 
 export const ACADEMY_WEBINARS: readonly AcademyWebinar[] = [
   {
@@ -848,26 +1428,26 @@ export const ACADEMY_WEBINARS: readonly AcademyWebinar[] = [
     statusLabel: "Upcoming Live",
     title: "Inside Prop Firms & Funded Accounts: Rules, Drawdown & Payout Reality",
     categoryTag: "Prop Firms & Funded Accounts",
-    hostName: "David Kamau, CFA",
-    hostRole: "Head of Risk Curriculum · Nairobi Desk",
-    dateLabel: "Thu, 24 Dec",
-    timeEat: "19:00 – 20:30 EAT",
-    durationLabel: "90 mins · Live Q&A",
-    seatsTaken: 164,
-    seatsTotal: 220,
+    hostName: "Marcus Vance, CFA",
+    hostRole: "Director of Quantitative Risk · Global Prop Desk",
+    dateLabel: "Thu, 14 Jan 2027",
+    timeEat: "17:00 – 18:30 UTC",
+    durationLabel: "90 mins · Live Global Q&A",
+    seatsTaken: 284,
+    seatsTotal: 400,
     imageUrl: "/images/events/speaker-qa-mic.jpg",
     imageAlt:
-      "Lead trading educator speaking with a microphone during a live interactive prop-firm Q&A webinar",
+      "Lead risk strategist speaking with a microphone during a live international prop-firm Q&A broadcast",
     briefIntro:
-      "A candid educational breakdown of how modern proprietary trading firms structure 1-step and 2-step evaluations, daily drawdown limits, and funded payout rules.",
+      "A quantitative breakdown of how global proprietary trading firms structure 1-step, 2-step, and instant-funding evaluations, trailing drawdowns, and payout scaling.",
     agendaPoints: [
-      "Live walkthrough of a real prop-firm rulebook and common hidden breach traps",
-      "Worked spreadsheet math for static vs. trailing drawdown on $10K–$100K accounts",
-      "How to build a 60-day audit journal before attempting any challenge",
-      "Open student Q&A session (strictly educational, no signals)",
+      "Live audit of 2027 prop-firm rulebooks and hidden high-water-mark breach traps",
+      "Monte Carlo spreadsheet math for static vs. trailing drawdown on $25K–$200K accounts",
+      "How our AI-assisted 60-day trade ledger qualifies graduates for sponsor scholarships",
+      "Open global Q&A session across UTC/EST/GMT (100% educational, zero signals)",
     ],
     roomBriefing:
-      "Your seat is confirmed. The live interactive broadcast room link opens 15 minutes before 19:00 EAT, and a reminder summary is saved to your student record.",
+      "Your seat is confirmed. The global interactive broadcast room opens 15 minutes before 17:00 UTC (12:00 EST), and a reminder is saved to your study record.",
   },
   {
     id: "web-trading-mechanics-lab",
@@ -876,10 +1456,10 @@ export const ACADEMY_WEBINARS: readonly AcademyWebinar[] = [
     statusLabel: "Upcoming Live",
     title: "Trading Mechanics Lab: Order Types, Market Structure & Position Sizing",
     categoryTag: "Basics & Mechanics",
-    hostName: "Grace Wambui",
-    hostRole: "Senior Market Structure Instructor",
-    dateLabel: "Sat, 26 Dec",
-    timeEat: "11:00 – 12:15 EAT",
+    hostName: "Elena Rostova",
+    hostRole: "Senior Interbank Order-Flow Strategist",
+    dateLabel: "Sat, 16 Jan 2027",
+    timeEat: "14:00 – 15:15 UTC",
     durationLabel: "75 mins · Chart Demo",
     seatsTaken: 92,
     seatsTotal: 150,
@@ -903,22 +1483,22 @@ export const ACADEMY_WEBINARS: readonly AcademyWebinar[] = [
     statusLabel: "On-Demand Replay",
     title: "Essential Trading Toolkit: TradingView, Economic Calendar & Journal Setup",
     categoryTag: "Tools & Workspace",
-    hostName: "Brian Ochieng",
-    hostRole: "Trading Operations & Analytics Mentor",
+    hostName: "Daniel Mensah",
+    hostRole: "FinTech Telemetry & Operations Lead",
     dateLabel: "Available Anytime",
     timeEat: "Self-Paced · HD Replay",
     durationLabel: "48 mins · Guided Setup",
-    seatsTaken: 318,
-    seatsTotal: 500,
+    seatsTaken: 1420,
+    seatsTotal: 2000,
     imageUrl: "/images/programs/foundations-chart-study.jpg",
     imageAlt:
       "Organized trading study desk with laptop charts, tablet market display, and written journal",
     briefIntro:
-      "Step-by-step orientation showing beginners how to configure TradingView layouts, East Africa Time macro calendars, risk calculators, and a weekly journal template.",
+      "Step-by-step orientation showing global traders how to configure TradingView, MT5/cTrader risk locks, UTC macro calendars, and our AI-ready weekly ledger template.",
     agendaPoints: [
-      "Clean TradingView chart template and price-alert workflow",
-      "Syncing red-folder macro news calendars to Nairobi time (UTC+3)",
-      "Setting up your weekly trade audit spreadsheet",
+      "Clean multi-timeframe TradingView & MT5/cTrader workspace calibration",
+      "Syncing red-folder FOMC/CPI/NFP macro calendars to UTC & local desk time",
+      "Configuring your 60-day AI-auditable trade ledger spreadsheet",
     ],
     roomBriefing:
       "Replay unlocked in your study record. Follow the 3-step desk checklist alongside Module 05 of the Crash Course.",
@@ -945,6 +1525,10 @@ export function getPublicCourseCategories(): PublicCourseCategory[] {
     title: category.title,
     shortTitle: category.shortTitle,
     badge: category.badge,
+    categoryGroup: category.categoryGroup,
+    tier: category.tier,
+    priceUsd: category.priceUsd,
+    isPaid: category.isPaid,
     accentColor: category.accentColor,
     briefSummary: category.briefSummary,
     milestoneTitle: category.milestoneTitle,

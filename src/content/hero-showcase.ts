@@ -25,64 +25,64 @@ export interface HeroShowcaseSlide {
 export const HERO_SHOWCASE_SLIDES: readonly HeroShowcaseSlide[] = [
   {
     id: "charts-gold-btc-profits",
-    kicker: "XAU/USD · BTC/USD · Closed Profits",
-    title: "Gold, Bitcoin & Real Trade Profits",
+    kicker: "Multi-Asset Execution · MT5 · cTrader · AI Telemetry",
+    title: "Quantitative Order Flow Across FX, Gold & Digital Assets",
     caption:
-      "XAU/USD +$3,480 · BTC/USD +$4,150 · Disciplined 1:3 R:R setups from live market execution.",
+      "XAU/USD · EUR/USD · BTC/USD · NAS100 — Audited 1:3 R-multiple setups governed by automated ≤ 1.5% daily drawdown limits.",
     scrimGradient:
       "linear-gradient(to top, rgba(6, 16, 26, 0.90) 0%, rgba(8, 22, 34, 0.62) 26%, rgba(8, 22, 34, 0.14) 50%, transparent 70%)",
     accentColor: "#34D399",
     imageUrl: "/images/hero-carousel/charts-gold-btc-profits.jpg",
     imagePosition: "object-center",
-    alt: "Dual-monitor trading office workstation displaying XAU/USD gold candlestick chart, BTC/USD bitcoin chart, and green closed trade profits",
+    alt: "Dual-monitor institutional trading workstation displaying XAU/USD gold candlestick chart, BTC/USD bitcoin chart, and audited execution metrics",
   },
   {
-    id: "kenya-nairobi-events",
-    kicker: "Nairobi Live Workshop · Westlands, Kenya",
-    title: "Institutional Risk & Market Structure Seminar",
+    id: "oct-2025-global-rebrand-summit",
+    kicker: "Oct 18, 2025 Archive · Global Rebrand & FinTech Summit",
+    title: "African School of Forex → The Trader's Guild Global Transition",
     caption:
-      "Sat, May 16 · 09:30–13:30 EAT · Westlands Campus, Nairobi · 46/60 Seats · Live Chart Breakdown & Q&A.",
+      "340 Seated Delegates + 2,900 International Stream (31 Countries) · Unveiled AI journal diagnostics & global prop-firm sponsorships.",
     scrimGradient:
       "linear-gradient(to top, rgba(10, 18, 34, 0.90) 0%, rgba(14, 24, 44, 0.60) 26%, rgba(14, 24, 44, 0.12) 50%, transparent 70%)",
     accentColor: "#38BDF8",
     imageUrl: "/images/hero-carousel/kenya-nairobi-event.jpg",
     imagePosition: "object-center",
-    alt: "Young Kenyan traders seated with laptops and notebooks inside a bright Westlands Nairobi conference hall watching a live candlestick chart presentation",
+    alt: "Delegates seated with laptops and notebooks inside an auditorium during the landmark October 2025 rebrand summit from African School of Forex to The Trader's Guild",
   },
   {
     id: "first-trade-level-up",
-    kicker: "First Trade → Leveled Up Desk",
-    title: "From Your First 0.01 Lot Trade to Funded Mastery",
+    kicker: "Incubation Pipeline · Retail Entrant → Sponsored Prop Desk",
+    title: "From First 0.01 Micro-Lot Drill to Funded Capital Allocation",
     caption:
-      "Day 1 single-laptop demo drills evolving through 1% risk discipline into a multi-screen institutional desk.",
+      "Structured 4-term progression transforming single-screen beginners into AI-audited, rule-certified prop-firm evaluation candidates.",
     scrimGradient:
       "linear-gradient(to top, rgba(6, 14, 28, 0.92) 0%, rgba(10, 20, 38, 0.64) 28%, rgba(10, 20, 38, 0.14) 52%, transparent 72%)",
     accentColor: "#60A5FA",
     imageUrl: "/images/programs/prop-firm-evaluation-lab.jpg",
     imagePosition: "object-center",
-    alt: "Before and after real trading desk progression from a single beginner laptop chart to a multi-screen institutional evaluation setup",
+    alt: "Before and after real trading desk progression from a single beginner laptop chart to a multi-screen institutional prop-firm evaluation setup",
     splitMedia: {
       leftImageUrl: "/images/programs/foundations-chart-study.jpg",
       leftAlt:
-        "Beginner trader single laptop displaying a first starter price chart on a study desk",
-      leftTag: "First Trade · Day 1",
+        "Term 1 trader single laptop displaying a foundational market structure chart on a study desk",
+      leftTag: "Term 1 · 0.01 Demo",
       rightImageUrl: "/images/programs/prop-firm-evaluation-lab.jpg",
       rightAlt:
-        "Leveled-up multi-screen trading workstation with candlestick charts, tablet confirmation, and structured journal",
-      rightTag: "Leveled Up · Pro Desk",
+        "Term 4 multi-screen prop-firm workstation with candlestick telemetry, tablet confirmation, and 60-day audited ledger",
+      rightTag: "PRO-401 · Prop-Ready",
     },
   },
   {
     id: "real-lifestyle-cars-mansions",
-    kicker: "Discipline on the Charts · Freedom Beyond",
-    title: "Real Results Built Through Consistency",
+    kicker: "5+ Years of Alumni Outcomes · Est. 2021",
+    title: "Long-Term Capital Growth Built on Institutional Discipline",
     caption:
-      "Modern Nairobi estate lifestyle unlocked through patience, structured risk math, and long-term execution.",
+      "Five years of verified community milestones achieved through patience, Monte Carlo risk math, and funded-account consistency.",
     scrimGradient:
       "linear-gradient(to top, rgba(22, 16, 11, 0.90) 0%, rgba(28, 21, 14, 0.58) 26%, rgba(28, 21, 14, 0.10) 50%, transparent 70%)",
     accentColor: "#FBBF24",
     imageUrl: "/images/hero-carousel/luxury-cars-mansion.jpg",
     imagePosition: "object-[center_22%]",
-    alt: "Three sharp-dressed young Kenyan men standing outside a modern luxury stone-and-glass mansion beside a black Mercedes-AMG G-Class and white Porsche 911",
+    alt: "Senior academy alumni standing outside a modern stone-and-glass residence representing multi-year trading discipline",
   },
 ] as const;

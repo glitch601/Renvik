@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { BRAND_EMAILS, PRIMARY_TELEGRAM_URL } from "@/lib/brand";
 import {
   normalizeContactKind,
   type PublicContactChannel,
@@ -72,16 +73,16 @@ export const DEFAULT_SYSTEM_SETTING: PublicSystemSetting = {
     "Start here before picking your trading path — explore academy updates, join official Telegram communities, and launch into classes, events, or guided cohorts.",
   announcementEnabled: true,
   announcementText:
-    "Nairobi Risk-Management Workshop & New Specialization Courses are now open.",
+    "Q1 2027 Global Prop-Firm Incubation Cohorts & Hybrid Risk Telemetry Workshops are now open.",
   announcementLink: "/events",
   admissionsOpen: true,
-  primaryTelegramUrl: "https://t.me/renviklabs_community",
-  supportContact: "support@renviklabs.com",
+  primaryTelegramUrl: PRIMARY_TELEGRAM_URL,
+  supportContact: BRAND_EMAILS.support,
 };
 
 export const EVENT_IMAGE_PRESETS = [
   {
-    label: "Nairobi Workshop Session",
+    label: "Global Workshop Session",
     value: "/images/events/session-workshop.jpg",
   },
   {
@@ -105,7 +106,7 @@ export const EVENT_IMAGE_PRESETS = [
     value: "/images/events/live-chart-desk.jpg",
   },
   {
-    label: "Nairobi Hall Session",
+    label: "Convention Hall Keynote",
     value: "/images/events/nairobi-hall-session.jpg",
   },
   {

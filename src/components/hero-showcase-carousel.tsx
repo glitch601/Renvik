@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { HeroShowcaseSlide } from "@/content/hero-showcase";
+import { BRAND_NAME } from "@/lib/brand";
 
 const DEFAULT_INTERVAL_MS = 4500;
 
@@ -42,8 +43,8 @@ export function HeroShowcaseCarousel({
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Renvik Labs trading charts, Nairobi events, trader progression, and lifestyle gallery"
-      className="group relative h-[480px] w-full overflow-hidden rounded-[28px] bg-[#060B1C] shadow-xl sm:h-[560px] lg:h-[620px] xl:h-[650px]"
+      aria-label={`${BRAND_NAME} multi-asset execution charts, global rebrand summit, prop-firm desk progression, and alumni milestones`}
+      className="group relative h-[400px] w-full overflow-hidden rounded-[28px] bg-[#060B1C] shadow-xl sm:h-[480px] lg:h-[540px] 2xl:h-[600px]"
       style={{ border: "1px solid var(--line)" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

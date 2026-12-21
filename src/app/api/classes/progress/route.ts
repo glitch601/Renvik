@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { ALL_LESSON_IDS, CRASH_COURSE_SLUG } from "@/content/classes";
+import {
+  ALL_LESSON_IDS,
+  CRASH_COURSE_SLUG,
+  FREE_CORE_LESSON_IDS,
+} from "@/content/classes";
 import { writeCourseProgressCacheCookie } from "@/lib/class-cookies";
 import { getUserCourseProgress } from "@/lib/course-progress";
 
@@ -172,16 +176,20 @@ export async function POST(request: Request) {
       });
     }
 
-    // 3. Recompute course completion status
-    const completedCount = await prisma.lessonProgress.count({
+    // 3. Recompute core course completion status (for certificate eligibility)
+    const completedRows = await prisma.lessonProgress.findMany({
       where: {
         userId,
         courseSlug: CRASH_COURSE_SLUG,
         status: "completed",
       },
+      select: { lessonId: true },
     });
 
-    const isAllCompleted = completedCount >= ALL_LESSON_IDS.size;
+    const coreDoneCount = completedRows.filter((r) =>
+      FREE_CORE_LESSON_IDS.has(r.lessonId),
+    ).length;
+    const isAllCompleted = coreDoneCount >= FREE_CORE_LESSON_IDS.size;
     await prisma.courseEnrollment.update({
       where: {
         userId_courseSlug: {

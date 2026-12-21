@@ -1,21 +1,21 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { BRAND_NAME } from "@/lib/brand";
+import { BRAND_NAME, FOUNDING_YEAR, LEGACY_BRAND_NAME } from "@/lib/brand";
 
-export const alt = `${BRAND_NAME} — Institutional Forex & Prop-Firm Trading Academy in Kenya`;
+export const alt = `${BRAND_NAME} — Global Institutional Forex & Prop-Firm Trading Academy`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const logoPath = path.join(
+  const markPath = path.join(
     process.cwd(),
     "public",
     "images",
-    "renvik-logo-dark.png",
+    "renvik-mark-dark.png",
   );
-  const logoBuffer = await readFile(logoPath);
-  const logoDataUri = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+  const markBuffer = await readFile(markPath);
+  const markDataUri = `data:image/png;base64,${markBuffer.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -34,15 +34,74 @@ export default async function OpenGraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={logoDataUri}
-            alt={BRAND_NAME}
-            width={248}
-            height={58}
-            style={{ objectFit: "contain" }}
-          />
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={markDataUri}
+              alt={BRAND_NAME}
+              width={56}
+              height={56}
+              style={{ objectFit: "contain" }}
+            />
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: "8px",
+                color: "#FFFFFF",
+              }}
+            >
+              <span
+                style={{
+                  fontSize: "30px",
+                  fontWeight: 800,
+                  letterSpacing: "0.02em",
+                }}
+              >
+                THE TRADER&apos;S
+              </span>
+              <span
+                style={{
+                  fontSize: "30px",
+                  fontWeight: 500,
+                  letterSpacing: "0.02em",
+                  color: "#E2E8F0",
+                }}
+              >
+                GUILD
+              </span>
+              <span
+                style={{
+                  fontSize: "13px",
+                  fontWeight: 700,
+                  color: "#CBD5E1",
+                  marginTop: "2px",
+                }}
+              >
+                TM
+              </span>
+            </div>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              fontSize: "15px",
+              color: "#9FB0CF",
+              border: "1px solid rgba(120, 150, 210, 0.35)",
+              borderRadius: "999px",
+              padding: "8px 18px",
+            }}
+          >
+            {`Est. ${FOUNDING_YEAR} · Formerly ${LEGACY_BRAND_NAME}`}
+          </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
@@ -55,34 +114,35 @@ export default async function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            Institutional Trading Academy · Nairobi &amp; Global
+            Global Prop-Firm Talent Incubator &amp; FinTech Risk Academy
           </div>
           <div
             style={{
-              fontSize: "56px",
+              fontSize: "54px",
               fontWeight: 800,
               lineHeight: 1.08,
-              maxWidth: "940px",
+              maxWidth: "980px",
             }}
           >
-            Structured Trading Education Built Like a Financial School.
+            Institutional Trading Education &amp; Funded Desk Readiness.
           </div>
           <div
             style={{
-              fontSize: "24px",
+              fontSize: "23px",
               color: "#9FB0CF",
-              maxWidth: "860px",
+              maxWidth: "920px",
               lineHeight: 1.4,
             }}
           >
-            Forex programs, Nairobi workshops, and prop-firm risk management for
-            students, proprietary trading firms, and institutional partners.
+            AI-audited risk governance, multi-asset execution labs, and global
+            cohort sponsorships connecting disciplined traders with leading
+            proprietary trading firms.
           </div>
         </div>
 
         <div style={{ fontSize: "18px", color: "#9FB0CF" }}>
-          Educational only · No signals or financial advice · Trading carries a
-          high risk of loss.
+          100% Educational · Zero trade signals · Serving 38+ countries across
+          UTC, GMT &amp; EST sessions.
         </div>
       </div>
     ),

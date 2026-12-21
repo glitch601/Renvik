@@ -9,7 +9,7 @@ import { HERO_SLIDES } from "@/content/slides";
 
 export const metadata: Metadata = {
   title: "Sign In & Registration",
-  description: `Create a free student account or sign in to ${BRAND_NAME} to access structured forex trading classes, Nairobi workshops, and prop-firm risk programs.`,
+  description: `Create a free global student account or sign in to ${BRAND_NAME} to access structured institutional trading classes, AI risk tools, global hybrid events, and funded prop-firm readiness programs.`,
   alternates: {
     canonical: "/auth",
   },

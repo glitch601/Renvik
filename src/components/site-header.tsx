@@ -12,9 +12,9 @@ import {
   Building2,
   Calendar,
   FileText,
-  GraduationCap,
   Handshake,
   HelpCircle,
+  History,
   Home,
   KeyRound,
   Layers,
@@ -23,7 +23,10 @@ import {
   MailCheck,
   Menu,
   MessageCircleQuestion,
+  Quote,
   ShieldCheck,
+  Sparkles,
+  Users,
   Video,
   X,
   type LucideIcon,
@@ -61,19 +64,56 @@ const NAV_GROUPS: readonly NavLinkGroup[] = [
     icon: Home,
     links: [
       {
-        href: "/#pathway",
-        label: "Academic Pathway",
+        href: "/#explore",
+        label: "Explore the Platform",
         icon: Layers,
       },
       {
-        href: "/#classes",
-        label: "Crash Course Preview",
+        href: "/#locations-events",
+        label: "Hubs & Live Events",
+        icon: Calendar,
+      },
+      {
+        href: "/#how-it-works",
+        label: "Your Pathway",
         icon: BarChart3,
       },
       {
-        href: "/#institutions",
-        label: "Prop Firms & Partners",
+        href: "/#heritage",
+        label: "Our Story",
+        icon: History,
+      },
+      {
+        href: "/#get-started",
+        label: "Get Started",
         icon: Building2,
+      },
+    ],
+  },
+  {
+    href: "/about",
+    label: "About",
+    icon: Users,
+    links: [
+      {
+        href: "/about#mission-heritage",
+        label: "Our Mission & Heritage",
+        icon: History,
+      },
+      {
+        href: "/about#official-partners",
+        label: "FundedNext & Deriv Partner",
+        icon: Handshake,
+      },
+      {
+        href: "/about#mentee-testimonials",
+        label: "Student & Mentee Stories",
+        icon: Quote,
+      },
+      {
+        href: "/about#global-impact",
+        label: "200K+ Global Impact",
+        icon: Sparkles,
       },
     ],
   },
@@ -83,14 +123,34 @@ const NAV_GROUPS: readonly NavLinkGroup[] = [
     icon: Bookmark,
     links: [
       {
-        href: "/classes#webinars",
-        label: "Webinar Studio",
+        href: "/classes/crash-course",
+        label: "Crash Course",
+        icon: BookOpen,
+      },
+      {
+        href: "/classes/webinars",
+        label: "Webinars",
         icon: Video,
       },
       {
-        href: "/classes#crash-course",
-        label: "Crash Course Syllabus",
-        icon: BookOpen,
+        href: "/classes/tracks",
+        label: "Specialized Tracks",
+        icon: Layers,
+      },
+      {
+        href: "/classes#programs-portfolio",
+        label: "Flagship Tracks",
+        icon: Award,
+      },
+      {
+        href: "/classes#prop-firm-evaluation-readiness",
+        label: "Prop-Firm Readiness",
+        icon: ShieldCheck,
+      },
+      {
+        href: "/classes#prop-firm-programs",
+        label: "Sponsor a Cohort",
+        icon: Handshake,
       },
     ],
   },
@@ -100,35 +160,23 @@ const NAV_GROUPS: readonly NavLinkGroup[] = [
     icon: Calendar,
     links: [
       {
-        href: "/events#events-portfolio",
-        label: "Signature Events",
+        href: "/events/upcoming",
+        label: "Upcoming Schedule",
         icon: Calendar,
       },
       {
-        href: "/events#prop-firm-partnerships",
-        label: "Prop-Firm Sponsorships",
-        icon: Handshake,
-      },
-    ],
-  },
-  {
-    href: "/programs",
-    label: "Programs",
-    icon: GraduationCap,
-    links: [
-      {
-        href: "/programs#programs-portfolio",
-        label: "Flagship Tracks",
-        icon: Award,
+        href: "/events/formats",
+        label: "Event Formats",
+        icon: Layers,
       },
       {
-        href: "/programs#prop-firm-evaluation-readiness",
-        label: "Prop-Firm Readiness",
-        icon: ShieldCheck,
+        href: "/events/archive",
+        label: "Past Archive",
+        icon: History,
       },
       {
-        href: "/programs#prop-firm-programs",
-        label: "Sponsor a Cohort",
+        href: "/events/sponsorships",
+        label: "Sponsorships",
         icon: Handshake,
       },
     ],
@@ -311,7 +359,7 @@ export function SiteHeader({
       onMouseLeave={scheduleDesktopClose}
     >
       <div className="site-header-inner">
-        {/* Left: Theme-Aware Renvik Labs Brand Logo */}
+        {/* Left: Theme-Aware Brand Logo */}
         <div className="flex min-w-0 items-center justify-self-start">
           <Link
             href="/"
@@ -349,17 +397,16 @@ export function SiteHeader({
                   aria-expanded={isHovered}
                   onFocus={() => openDesktopMenu(group.href)}
                   onClick={closeAllMenus}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium no-underline transition-all duration-150"
+                  className="inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap no-underline transition-all duration-150"
                   style={{
-                    color:
-                      isCurrentRoute || isHovered
+                    color: isCurrentRoute
+                      ? "var(--label)"
+                      : isHovered
                         ? "var(--text)"
                         : "var(--muted)",
                     backgroundColor: isHovered
-                      ? "rgba(56, 189, 248, 0.12)"
-                      : isCurrentRoute
-                        ? "rgba(120, 150, 210, 0.09)"
-                        : "transparent",
+                      ? "rgba(62, 207, 142, 0.08)"
+                      : "transparent",
                   }}
                 >
                   <NavLinkStatusIcon Icon={group.icon} />
@@ -433,13 +480,23 @@ export function SiteHeader({
               <SignOutButton compact variant="primary" />
             </>
           ) : (
-            <button
-              type="button"
-              onClick={() => triggerAuthMode("signup")}
-              className="btn-primary h-8 px-3 text-[12.5px] whitespace-nowrap sm:h-9 sm:px-4 sm:text-[13px]"
-            >
-              Get Started
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => triggerAuthMode("signin")}
+                className="hidden cursor-pointer border-0 bg-transparent px-2 py-1 text-[13px] font-medium transition-colors hover:text-[var(--label)] sm:inline-flex"
+                style={{ color: "var(--text)" }}
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                onClick={() => triggerAuthMode("signup")}
+                className="btn-primary h-8 px-3.5 text-[12.5px] whitespace-nowrap sm:h-9 sm:px-4 sm:text-[13px]"
+              >
+                Get Started
+              </button>
+            </div>
           )}
           <button
             type="button"

@@ -30,6 +30,9 @@ const CATEGORY_ICONS: Record<CourseCategoryId, typeof Compass> = {
   "funded-accounts": Briefcase,
   "trading-mechanics": SlidersHorizontal,
   "trading-tools": Wrench,
+  "advanced-research-papers": FileText,
+  "advanced-backtest-history": Layers,
+  "advanced-institutional-execution": Building2,
 };
 
 type TrackId = "all" | "foundations" | "capital" | "execution";

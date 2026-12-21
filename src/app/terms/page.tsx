@@ -6,7 +6,7 @@ import { BRAND_NAME, CURRENT_TERMS_VERSION } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: `Terms of Use for ${BRAND_NAME}, an educational trading academy in Kenya.`,
+  description: `Terms of Use for ${BRAND_NAME}, an international trading education and prop-firm incubation platform.`,
   alternates: { canonical: "/terms" },
 };
 
@@ -47,9 +47,10 @@ export default async function TermsPage() {
           </div>
 
           <p className="mt-5 mb-0 text-[14.5px] leading-[1.65]" style={{ color: "var(--muted)" }}>
-            Welcome to {BRAND_NAME}. By creating an account or signing in, you
-            agree to these Terms of Use. {BRAND_NAME} provides educational
-            classes, workshops, events, and study programs in Kenya.
+            Welcome to {BRAND_NAME} (originally established in 2021 as the
+            African School of Forex). By creating an account or signing in, you
+            agree to these Terms of Use governing our global educational
+            classes, quantitative labs, hybrid summits, and study programs.
           </p>
 
           <div

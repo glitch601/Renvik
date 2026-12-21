@@ -99,10 +99,10 @@ const FOREX_SYMBOLS: readonly ForexSymbolItem[] = [
     accent: "#0284C7",
   },
   {
-    pair: "USD/KES",
-    name: "US Dollar / Shilling",
-    session: "East Africa FX",
-    glyph: "KSh",
+    pair: "USD/CHF",
+    name: "US Dollar / Swiss Franc",
+    session: "Safe-Haven FX",
+    glyph: "Fr",
     accent: "#F97316",
   },
   {
@@ -207,7 +207,7 @@ const RECOGNIZED_TRADING_FIRMS: readonly TradingFirmItem[] = [
     monogram: "EX",
     category: "Global Broker",
     status: "Approved",
-    recognitionNote: "Regional FX Desk Prep",
+    recognitionNote: "Multi-Asset Liquidity",
     accent: "#EAB308",
   },
   {
@@ -231,7 +231,7 @@ const RECOGNIZED_TRADING_FIRMS: readonly TradingFirmItem[] = [
     monogram: "FX",
     category: "Global Broker",
     status: "Recognized",
-    recognitionNote: "East Africa Education",
+    recognitionNote: "Global Execution Standards",
     accent: "#14B8A6",
   },
 ];

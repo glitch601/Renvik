@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Official Brand & Trademark Identity (System-Wide Rule)
+
+- **Official Brand Name**: `The Trader's Guild` (uppercase trademark lockup: `THE TRADER'S GUILD™`).
+- **Exact Spelling Mandate**: Always spell the brand as **`THE TRADER'S GUILD`** / **`The Trader's Guild`** — including `THE`, possessive `Trader's`, and `Guild` (`G-U-I-L-D`).
+- **Official Domain (currently configured for live mail/DNS)**: `thetradersgulid.com`
+- **Legacy Pre-Rebrand Name (Historical Context Only)**: `African School of Forex` (Est. 2021, globally rebranded to `The Trader's Guild`).

@@ -41,9 +41,10 @@ export function ProgramsPortfolioGrid({
           className="m-0 text-[14.5px] leading-[1.65]"
           style={{ color: "var(--muted)" }}
         >
-          Each flagship track pairs structured live classes with open
-          after-class Q&amp;A clinics, Kenyan accountability pods, and dedicated
-          sponsorship pathways for global trading prop firms.
+          Each flagship track pairs multi-timezone live execution labs (UTC /
+          GMT / EST) with AI-assisted trade ledger diagnostics, global
+          accountability pods across 38+ countries, and direct B2B sponsorship
+          pathways for international proprietary trading firms.
         </p>
       </div>
 

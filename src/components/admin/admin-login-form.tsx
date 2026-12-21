@@ -117,7 +117,7 @@ export function AdminLoginForm({ brandName }: { brandName: string }) {
               type="email"
               autoComplete="username"
               required
-              placeholder="admin@renviklabs.com"
+              placeholder="info@thetradersgulid.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="field-input pr-3.5 pl-10"

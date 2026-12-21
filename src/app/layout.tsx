@@ -1,17 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Inter, Manrope } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AliveTradingBackground } from "@/components/alive-trading-background";
 import { SystemRouteLoader } from "@/components/system-loader";
 import {
   APP_URL,
   BRAND_NAME,
+  FOUNDING_YEAR,
+  LEGACY_BRAND_NAME,
   SEO_KEYWORDS,
   getSiteDescription,
   getSiteTitle,
 } from "@/lib/brand";
-import { EVENT_SUMMARIES, PROGRAM_SUMMARIES } from "@/content/landing";
+import {
+  EVENT_SUMMARIES,
+  PAST_ARCHIVE_EVENTS,
+  PROGRAM_SUMMARIES,
+} from "@/content/landing";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,6 +31,14 @@ const manrope = Manrope({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -50,7 +64,7 @@ export const metadata: Metadata = {
   description: siteDescription,
   keywords: SEO_KEYWORDS,
   applicationName: BRAND_NAME,
-  category: "Finance Education",
+  category: "Finance & Proprietary Trading Education",
   creator: BRAND_NAME,
   publisher: BRAND_NAME,
   robots: {
@@ -69,7 +83,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_KE",
+    locale: "en_US",
     url: "/",
     siteName: BRAND_NAME,
     title: siteTitle,
@@ -79,7 +93,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${BRAND_NAME} — Institutional Forex & Prop-Firm Trading Academy in Kenya`,
+        alt: `${BRAND_NAME} — Global Institutional Forex & Prop-Firm Trading Academy`,
       },
     ],
   },
@@ -98,20 +112,27 @@ const jsonLd = {
       "@type": "EducationalOrganization",
       "@id": `${APP_URL}/#organization`,
       name: BRAND_NAME,
+      alternateName: LEGACY_BRAND_NAME,
+      foundingDate: String(FOUNDING_YEAR),
       url: APP_URL,
-      logo: `${APP_URL}/images/renvik-logo-dark.png`,
-      description:
-        "Institutional trading academy in Kenya delivering structured forex programs, risk management curricula, Nairobi workshops, and prop-firm evaluation preparation. Educational only — no signals or financial advice.",
+      logo: `${APP_URL}/images/renvik-mark-dark.png`,
+      description: `${BRAND_NAME} (founded in ${FOUNDING_YEAR} as ${LEGACY_BRAND_NAME} and globally rebranded in October 2025) is an international institutional trading academy and proprietary trading firm talent incubator serving learners and B2B prop-firm sponsors across 38+ countries. Delivers AI-audited trade journal diagnostics, quantitative drawdown governance, and multi-asset FX, Gold, and Index execution curricula. Strictly educational — zero trade signals or financial advice.`,
       areaServed: [
-        { "@type": "Country", name: "Kenya" },
-        { "@type": "Place", name: "East Africa" },
+        { "@type": "Place", name: "Worldwide" },
+        { "@type": "Place", name: "Europe" },
+        { "@type": "Place", name: "Middle East" },
+        { "@type": "Place", name: "North America" },
+        { "@type": "Place", name: "Asia-Pacific" },
+        { "@type": "Place", name: "Africa" },
       ],
       knowsAbout: [
-        "Forex Trading Education",
-        "Risk Management in Trading",
         "Proprietary Trading Firm Evaluation Readiness",
-        "Market Structure Analysis",
-        "Financial Markets Curriculum",
+        "Funded Trader Sponsorship & Talent Incubation",
+        "Institutional Forex & Multi-Asset Market Structure",
+        "Interbank Liquidity & Order Flow Analysis",
+        "Quantitative Drawdown & Risk-of-Ruin Governance",
+        "AI-Assisted Trade Journal Diagnostics & Telemetry",
+        "MT5, cTrader & TradingView Execution Workflows",
       ],
     },
     {
@@ -119,7 +140,8 @@ const jsonLd = {
       "@id": `${APP_URL}/#website`,
       url: APP_URL,
       name: BRAND_NAME,
-      inLanguage: "en-KE",
+      alternateName: `${BRAND_NAME} (Formerly ${LEGACY_BRAND_NAME})`,
+      inLanguage: "en",
       publisher: {
         "@id": `${APP_URL}/#organization`,
       },
@@ -127,7 +149,7 @@ const jsonLd = {
     {
       "@type": "ItemList",
       "@id": `${APP_URL}/#programs`,
-      name: `${BRAND_NAME} Trading Programs`,
+      name: `${BRAND_NAME} Global Trading & Prop-Firm Incubation Programs`,
       itemListElement: PROGRAM_SUMMARIES.map((program, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
@@ -137,6 +159,7 @@ const jsonLd = {
           description: program.tagline,
           educationalLevel: program.level,
           courseCode: program.code,
+          inLanguage: "en",
           provider: {
             "@id": `${APP_URL}/#organization`,
           },
@@ -146,28 +169,51 @@ const jsonLd = {
     {
       "@type": "ItemList",
       "@id": `${APP_URL}/#events`,
-      name: `${BRAND_NAME} Upcoming Trading Events`,
-      itemListElement: EVENT_SUMMARIES.map((ev, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        item: {
-          "@type": "EducationEvent",
-          name: ev.title,
-          eventAttendanceMode:
-            ev.format === "Live Online"
-              ? "https://schema.org/OnlineEventAttendanceMode"
-              : ev.format === "Nairobi Campus"
-                ? "https://schema.org/OfflineEventAttendanceMode"
-                : "https://schema.org/MixedEventAttendanceMode",
-          location: {
-            "@type": "Place",
-            name: ev.location,
+      name: `${BRAND_NAME} Global Trading Events & Verified Historical Archive`,
+      itemListElement: [
+        ...EVENT_SUMMARIES.map((ev, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "EducationEvent",
+            name: ev.title,
+            startDate: ev.isoStartDate,
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode:
+              ev.format === "Live Global Stream"
+                ? "https://schema.org/OnlineEventAttendanceMode"
+                : ev.format === "In-Person Hub"
+                  ? "https://schema.org/OfflineEventAttendanceMode"
+                  : "https://schema.org/MixedEventAttendanceMode",
+            location: {
+              "@type": "Place",
+              name: ev.location,
+            },
+            organizer: {
+              "@id": `${APP_URL}/#organization`,
+            },
           },
-          organizer: {
-            "@id": `${APP_URL}/#organization`,
+        })),
+        ...PAST_ARCHIVE_EVENTS.map((pastEv, idx) => ({
+          "@type": "ListItem",
+          position: EVENT_SUMMARIES.length + idx + 1,
+          item: {
+            "@type": "EducationEvent",
+            name: pastEv.title,
+            startDate: pastEv.isoDate,
+            description: pastEv.summary,
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
+            location: {
+              "@type": "Place",
+              name: pastEv.venue,
+            },
+            organizer: {
+              "@id": `${APP_URL}/#organization`,
+            },
           },
-        },
-      })),
+        })),
+      ],
     },
   ],
 };
@@ -175,8 +221,8 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en-KE"
-      className={`${inter.variable} ${manrope.variable}`}
+      lang="en"
+      className={`${inter.variable} ${manrope.variable} ${cormorant.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">

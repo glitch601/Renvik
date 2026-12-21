@@ -131,9 +131,12 @@ export async function POST(request: Request) {
     const returnTo = await consumeReturnToCookie();
     const defaultRedirect =
       account?.role === "ADMIN" ? "/admin" : "/dashboard";
+    // Students enrolling in classes are directed to their Student Portal, not back to /classes
+    const finalRedirect =
+      returnTo && !returnTo.startsWith("/classes") ? returnTo : defaultRedirect;
 
     return NextResponse.json(
-      { ok: true, redirectTo: returnTo || defaultRedirect },
+      { ok: true, redirectTo: finalRedirect },
       { status: 200 },
     );
   } catch (error) {

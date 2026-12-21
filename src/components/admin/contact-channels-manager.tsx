@@ -368,7 +368,7 @@ export function ContactChannelsManager({
               form.kind === "EMAIL"
                 ? "e.g. Support Desk, Admissions, Partnerships"
                 : form.kind === "PHONE"
-                  ? "e.g. Nairobi Office, Admissions Line"
+                  ? "e.g. Global Desk, B2B Partnerships Line"
                   : `e.g. Official ${form.platform}`
             }
             className="field-input field-input-compact"
@@ -399,9 +399,9 @@ export function ContactChannelsManager({
             }
             placeholder={
               form.kind === "EMAIL"
-                ? "info@renviklabs.com"
+                ? "info@thetradersgulid.com"
                 : form.kind === "PHONE"
-                  ? "+254 700 123 456"
+                  ? "+44 20 7946 0192"
                   : "https://instagram.com/yourhandle"
             }
             className="field-input field-input-compact"
@@ -424,9 +424,9 @@ export function ContactChannelsManager({
               }
               placeholder={
                 form.kind === "SOCIAL"
-                  ? "@renviklabs"
+                  ? "@thetradersgulid"
                   : form.kind === "PHONE"
-                    ? "Mon–Fri · 8am–5pm EAT"
+                    ? "Mon–Fri · 08:00–18:00 UTC"
                     : "Replies within 24 hours"
               }
               className="field-input field-input-compact"

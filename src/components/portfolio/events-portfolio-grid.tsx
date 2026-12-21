@@ -28,22 +28,23 @@ export function EventsPortfolioGrid({
           className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
           style={{ color: "var(--label)" }}
         >
-          Event Dispatches &amp; Featured Highlights
+          Global Event Formats &amp; Sponsor Activations
         </p>
         <h2
           id="events-portfolio-heading"
           className="font-heading mt-2 mb-2 text-[26px] leading-[1.15] font-extrabold tracking-[-0.025em] sm:text-[34px]"
           style={{ color: "var(--text)" }}
         >
-          Inside Our Three Signature Trading Events Across Kenya
+          Inside Our Three Signature International Event Formats
         </h2>
         <p
           className="m-0 text-[14.5px] leading-[1.65]"
           style={{ color: "var(--muted)" }}
         >
-          Explore our flagship Nairobi workshops, prop-firm readiness clinics,
-          and open-mic Q&amp;A nights — built for real chart mastery, community
-          accountability, and direct industry partnerships.
+          Explore our quarterly global hybrid summits, quantitative prop-firm
+          drawdown clinics, and AI-audited trade ledger review broadcasts —
+          engineered for institutional chart mastery and B2B prop-firm
+          sponsorships across 38+ countries.
         </p>
       </div>
 
@@ -216,12 +217,12 @@ export function EventsPortfolioGrid({
                     Reserve Free Seat
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                  <a
-                    href="#prop-firm-partnerships"
+                  <Link
+                    href="/events/sponsorships"
                     className="btn-secondary h-10 px-4 text-[13px] no-underline"
                   >
                     Sponsor Event
-                  </a>
+                  </Link>
                 </div>
               </div>
             </article>

@@ -6,7 +6,7 @@ import { Loader2 } from "lucide-react";
 import { BRAND_NAME } from "@/lib/brand";
 import { BrandLogo, BrandMark } from "@/components/brand-logo";
 
-export const NAV_START_EVENT = "renvik:nav-start";
+export const NAV_START_EVENT = "the-traders-guild:nav-start";
 
 export function dispatchNavigationStart() {
   if (typeof window !== "undefined") {
@@ -182,13 +182,13 @@ function SystemRouteLoaderInner() {
         />
       </div>
 
-      {/* Subtle floating page-loading badge */}
+      {/* Floating branded route-loading pill */}
       <div
         className="mt-3 flex justify-center transition-opacity duration-200"
         style={{ opacity: finishing ? 0 : 1 }}
       >
         <div
-          className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-semibold shadow-lg"
+          className="inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold shadow-lg"
           style={{
             backgroundColor: "var(--hdr)",
             border: "1px solid var(--line)",
@@ -197,13 +197,18 @@ function SystemRouteLoaderInner() {
             WebkitBackdropFilter: "blur(14px)",
           }}
         >
-          <BrandMark size={16} />
+          <BrandLogo size="xs" />
+          <span
+            aria-hidden="true"
+            className="h-3.5 w-[1px]"
+            style={{ backgroundColor: "var(--line)" }}
+          />
           <Loader2
             className="h-3.5 w-3.5 animate-spin"
             style={{ color: "var(--label)" }}
             aria-hidden="true"
           />
-          <span>Loading {BRAND_NAME}...</span>
+          <span className="sr-only">Loading {BRAND_NAME}...</span>
         </div>
       </div>
     </div>
@@ -236,16 +241,16 @@ export function PageLoadingView() {
         />
       </div>
 
-      <div className="glass-card flex w-full max-w-[420px] flex-col items-center px-7 py-9 text-center">
-        {/* Branded orbital spinner */}
+      <div className="glass-card flex w-full max-w-[430px] flex-col items-center px-7 py-9 text-center">
+        {/* Branded orbital spinner with 3D emerald geometric emblem */}
         <div className="relative flex h-16 w-16 items-center justify-center">
           <span
             aria-hidden="true"
             className="system-loader-ring absolute inset-0 rounded-full"
             style={{
               border: "2.5px solid var(--line)",
-              borderTopColor: "var(--p1)",
-              borderRightColor: "var(--p2)",
+              borderTopColor: "#10B981",
+              borderRightColor: "var(--p1)",
             }}
           />
           <span
@@ -259,20 +264,21 @@ export function PageLoadingView() {
           </span>
         </div>
 
+        {/* Same logo design lockup with THE TRADER'S GUILD™ trademark name */}
         <div className="mt-5 flex justify-center">
-          <BrandLogo size="sm" priority />
+          <BrandLogo size="md" priority />
         </div>
         <p
-          className="font-heading mt-2.5 mb-0 text-[18px] font-extrabold tracking-[-0.02em]"
-          style={{ color: "var(--text)" }}
-        >
-          Loading page...
-        </p>
-        <p
-          className="mt-1 mb-0 text-[13px]"
+          className="font-heading mt-2.5 mb-0 text-[16px] font-bold tracking-[-0.015em]"
           style={{ color: "var(--muted)" }}
         >
-          Fetching the latest modules and session details.
+          Loading desk environment...
+        </p>
+        <p
+          className="mt-1 mb-0 text-[12.5px]"
+          style={{ color: "var(--muted)" }}
+        >
+          Syncing global modules, telemetry &amp; session details.
         </p>
 
         {/* Subtle content shimmer bars */}

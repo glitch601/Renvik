@@ -61,14 +61,15 @@ export async function POST(request: Request) {
     });
 
     const returnTo = await consumeReturnToCookie();
+    // Always direct newly verified students to their Student Portal rather than back to /classes
+    const finalRedirect =
+      returnTo && !returnTo.startsWith("/classes") ? returnTo : "/dashboard";
 
     return NextResponse.json(
       {
         ok: true,
-        redirectTo: returnTo || "/dashboard",
-        message: returnTo
-          ? "Email verified! Unlocking your classes now..."
-          : "Email verified! Taking you to your dashboard...",
+        redirectTo: finalRedirect,
+        message: "Email verified! Taking you to your student portal...",
       },
       { status: 200 },
     );

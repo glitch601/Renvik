@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { BRAND_NAME } from "@/lib/brand";
+import { BRAND_EMAILS, BRAND_NAME } from "@/lib/brand";
 
 export interface PartnerTier {
   id: string;
@@ -55,8 +55,8 @@ export function PropFirmPartnerDeck({
   const [contactEmail, setContactEmail] = useState("");
   const [goal, setGoal] = useState(
     context === "events"
-      ? "Nairobi Flagship Event Title Sponsorship & Live AMA Booth"
-      : "Co-Branded Cohort Sponsorship & Prop-Firm Readiness Scholarships",
+      ? "Global Hybrid Summit Title Sponsorship & Live Risk-Desk AMA"
+      : "Co-Branded Funded Trader Incubation Cohort & Evaluation Scholarships",
   );
   const [notes, setNotes] = useState("");
   const [copied, setCopied] = useState(false);
@@ -72,7 +72,7 @@ export function PropFirmPartnerDeck({
       `Contact Email: ${contactEmail.trim() || "[Contact Email]"}`,
       `Selected Package: ${selectedTier?.name ?? "Custom Partnership"}`,
       `Primary Activation Goal: ${goal}`,
-      `Notes / Target Launch Window: ${notes.trim() || "Requesting full Kenya & East Africa Media Kit, audience demographics, and 2026–2027 event/cohort calendar."}`,
+      `Notes / Target Launch Window: ${notes.trim() || "Requesting Global Prop-Firm Sponsorship Media Kit, 38-country trader demographics, AI ledger audit specs, and 2027 hybrid summit/cohort calendar."}`,
     ].join("\n");
   }
 
@@ -92,8 +92,8 @@ export function PropFirmPartnerDeck({
     setSubmitted(true);
   }
 
-  const mailtoHref = `mailto:partnerships@tradeacademy.ke?subject=${encodeURIComponent(
-    `Prop Firm Partnership & Advert Inquiry — ${firmName.trim() || BRAND_NAME}`,
+  const mailtoHref = `mailto:${BRAND_EMAILS.marketing}?subject=${encodeURIComponent(
+    `Global Prop-Firm Sponsorship & B2B Partnership Inquiry — ${firmName.trim() || BRAND_NAME}`,
   )}&body=${encodeURIComponent(buildBriefText())}`;
 
   return (
@@ -388,9 +388,10 @@ export function PropFirmPartnerDeck({
             className="mt-0 mb-5 text-[13.5px] leading-[1.55]"
             style={{ color: "var(--muted)" }}
           >
-            Build a fast partnership brief for our Nairobi commercial &amp;
-            events team to receive our full East Africa trader demographics deck,
-            rate card, and upcoming Q1–Q4 dates.
+            Generate an instant B2B sponsorship brief for our global
+            partnerships desk to receive our international 38-country audience
+            demographics deck, AI ledger benchmark data, rate card, and Q1–Q4
+            2027 activation dates.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -407,7 +408,7 @@ export function PropFirmPartnerDeck({
                 type="text"
                 value={firmName}
                 onChange={(e) => setFirmName(e.target.value)}
-                placeholder="e.g. Apex / Funding Desk / Regional Broker"
+                placeholder="e.g. FTMO / The5ers / FundedNext / Global Prop Desk"
                 className="field-input px-3.5"
               />
             </div>
@@ -444,17 +445,17 @@ export function PropFirmPartnerDeck({
                 onChange={(e) => setGoal(e.target.value)}
                 className="field-input px-3.5"
               >
-                <option value="Nairobi Flagship Event Title Sponsorship & Live AMA Booth">
-                  Nairobi Flagship Event Title Sponsorship &amp; Live AMA Booth
+                <option value="Global Hybrid Summit Title Sponsorship & Live Risk-Desk AMA">
+                  Global Hybrid Summit Title Sponsorship &amp; Live Risk-Desk AMA
                 </option>
-                <option value="Co-Branded Cohort Sponsorship & Prop-Firm Readiness Scholarships">
-                  Co-Branded Cohort Sponsorship &amp; Readiness Scholarships
+                <option value="Co-Branded Funded Trader Incubation Cohort & Evaluation Scholarships">
+                  Co-Branded Incubation Cohort &amp; Evaluation Scholarships
                 </option>
-                <option value="Live Demo Trading Competition & Challenge Voucher Activation">
-                  Live Demo Trading Competition &amp; Challenge Vouchers
+                <option value="Global 30-Day Demo Drawdown Competition & Challenge Vouchers">
+                  Global 30-Day Demo Drawdown Contest &amp; Vouchers
                 </option>
-                <option value="Digital Portal Adverts, Newsletter & Regional Webinar Co-Host">
-                  Digital Adverts, Newsletter &amp; Webinar Co-Host
+                <option value="Always-On Global Portal Adverts, AI Toolkit & Broadcast Co-Host">
+                  Always-On Global Portal Adverts &amp; Broadcast Co-Host
                 </option>
               </select>
             </div>
@@ -472,7 +473,7 @@ export function PropFirmPartnerDeck({
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Share your target Kenya cities, speaker interest, or challenge voucher campaign..."
+                placeholder="Share your target regions (UK/EU, MENA, US, APAC, Africa), platform (MT5/cTrader), or scholarship campaign goals..."
                 className="field-input h-auto py-2.5 px-3.5"
               />
             </div>
@@ -510,7 +511,7 @@ export function PropFirmPartnerDeck({
                 <strong>{selectedTier?.name}</strong>. Use your email client or
                 paste the copied brief directly to{" "}
                 <span style={{ color: "var(--label)" }}>
-                  partnerships@tradeacademy.ke
+                  {BRAND_EMAILS.marketing}
                 </span>
                 .
               </div>

@@ -51,6 +51,9 @@ const CATEGORY_ICONS: Record<CourseCategoryId, typeof Compass> = {
   "funded-accounts": Briefcase,
   "trading-mechanics": SlidersHorizontal,
   "trading-tools": Wrench,
+  "advanced-research-papers": BookOpen,
+  "advanced-backtest-history": Layers,
+  "advanced-institutional-execution": Award,
 };
 
 interface ModuleLearningViewProps {

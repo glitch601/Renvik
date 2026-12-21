@@ -39,6 +39,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Allow the dev server to be used through VS Code / Dev Tunnels port
+  // forwarding (https://<id>-3000.<region>.devtunnels.ms). Dev-only setting.
+  allowedDevOrigins: ["**.devtunnels.ms"],
   serverExternalPackages: ["argon2"],
   images: {
     dangerouslyAllowSVG: true,

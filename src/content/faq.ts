@@ -1,11 +1,16 @@
-import { BRAND_NAME } from "@/lib/brand";
+import {
+  BRAND_NAME,
+  FOUNDING_YEAR,
+  LEGACY_BRAND_NAME,
+  REBRAND_YEAR,
+} from "@/lib/brand";
 
 export interface FaqItem {
   category: string;
   question: string;
-  /** Concise direct answer optimized for search snippets and AI answer engines */
+  /** Concise direct answer optimized for Google AI Overviews, ChatGPT, Perplexity & SERP snippets */
   answer: string;
-  /** Scannable factual bullet points matching the academy syllabus and operations */
+  /** Scannable factual bullet points matching the academy syllabus, heritage, and B2B operations */
   details?: readonly string[];
   /** Optional contextual internal link for deeper user navigation */
   relatedLink?: {
@@ -16,162 +21,125 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
+    category: "Heritage & Rebrand",
+    question: `Why did ${LEGACY_BRAND_NAME} rebrand to ${BRAND_NAME}, and how long has the academy operated?`,
+    answer: `${BRAND_NAME} was originally founded in ${FOUNDING_YEAR} as the ${LEGACY_BRAND_NAME} and officially rebranded in October ${REBRAND_YEAR} during our Global Evolution Summit. The rebrand reflects our expansion from a regional forex school into a borderless FinTech trading institution serving 18,400+ learners across 38+ countries with AI-assisted trade journal telemetry and global proprietary trading firm sponsorships.`,
+    details: [
+      `2021–2024 (${LEGACY_BRAND_NAME} Era): Built four years of classroom risk-first pedagogy, multi-asset XAU/USD & Index labs, and our standardized 60-day R-multiple audit framework.`,
+      `Oct 18, ${REBRAND_YEAR} Global Rebrand Summit: Hosted 340 in-hall delegates and 2,900+ international stream attendees across 31 countries to unveil ${BRAND_NAME}.`,
+      "FinTech Stack Upgrade: Introduced AI-assisted behavioral leak detection, Monte Carlo risk-of-ruin engines, and MT5/cTrader automated drawdown compliance tracking.",
+      "68+ Verified Past Events: Full multi-year historical event dispatches and cohort benchmarks remain publicly documented in our Events Archive.",
+    ],
+    relatedLink: {
+      href: "/events/archive",
+      label: "Inspect 2021–2026 Rebrand & Past Events Archive",
+    },
+  },
+  {
+    category: "Prop-Firm Sponsorships",
+    question:
+      "How can proprietary trading firms sponsor cohorts, summits, or funded trader incubation?",
+    answer: `Global proprietary trading firms, regulated brokers, and trading fintechs partner with ${BRAND_NAME} through co-branded 8-week incubation cohorts, quarterly global hybrid summits, 30-day demo drawdown contests, and merit-based evaluation scholarships across 38+ countries.`,
+    details: [
+      "Non-Toxic, High-LTV Order Flow: Candidates train under strict 0.5%–1.0% position sizing and ≤ 1.5% daily drawdown caps — zero copy-trading signals or HFT abuse.",
+      "Audited 60-Day Talent Pipeline: Sponsoring prop firms can award evaluation vouchers strictly to PRO-401 graduates holding AI-verified 60-day MT5/cTrader trade ledgers.",
+      "Multi-Channel B2B Attribution: Includes main-stage hybrid keynotes, live UTC/EST Risk-Officer AMA broadcasts, co-branded risk calculators, and UTM-tracked portal placements.",
+    ],
+    relatedLink: {
+      href: "/events/sponsorships",
+      label: "Open Global Prop-Firm Sponsorship Prospectus",
+    },
+  },
+  {
     category: "Curriculum",
-    question: `What does the forex trading academy Kenya curriculum at ${BRAND_NAME} cover?`,
-    answer: `The ${BRAND_NAME} forex trading course in Kenya progresses across four structured academic terms over a 12-week core syllabus (MKT-101 through PRO-401), combining market structure, macro liquidity, risk management in trading, and proprietary trading firm preparation — strictly educational with zero trade signals.`,
+    question: `What does the global institutional trading curriculum at ${BRAND_NAME} cover?`,
+    answer: `The ${BRAND_NAME} international curriculum progresses across four graded academic terms over a 12-week core syllabus (MKT-101 through PRO-401), integrating interbank FX liquidity, smart money market structure, Monte Carlo risk governance, AI trade journal diagnostics, and funded prop-firm evaluation readiness.`,
     details: [
-      "Term 1 (MKT-101 · Market Foundations): FX liquidity windows, London–New York session overlaps in EAT, order execution mechanics, chart literacy, and demo desk setup.",
-      "Term 2 (STR-201 · Structure & Macro Lab): Multi-timeframe bias, central bank macro drivers, break-of-structure (BOS/CHoCH) playbooks, and supply-demand imbalances.",
-      "Term 3 (RSK-301 · Risk & Drawdown Control): Volatility-adjusted position sizing math, 1:2 to 1:3 R-multiples, hard daily loss caps, and graded trade journaling.",
-      "Term 4 (PRO-401 · Prop-Firm Readiness): Simulated trailing drawdown stress tests, consistency scorecards, 60-day journal audits, and a 1-on-1 faculty desk capstone review.",
-      "Syllabus allocation weighting: 40% Risk & Capital Preservation, 30% Market Structure & Macro, 20% Live Chart Execution Labs, and 10% Journaling, Ethics & Audits.",
+      "Term 1 (MKT-101 · Global Market Mechanics): Interbank FX liquidity, London–New York UTC/EST session overlaps, MT5/cTrader execution routing, and demo terminal certification.",
+      "Term 2 (STR-201 · Institutional Structure & Macro): Multi-timeframe order flow, G10 central bank rate catalysts (FOMC, ECB, BoE), liquidity sweeps, and 100-trade backtested playbooks.",
+      "Term 3 (RSK-301 · Quantitative Risk & AI Diagnostics): ATR volatility sizing, asymmetric 1:2–1:3 R-multiples, automated daily loss locks, and AI behavioral leak scoring.",
+      "Term 4 (PRO-401 · Prop-Firm Incubation): Simulated 1-step & 2-step evaluation stress tests, high-water-mark trailing drawdown drills, and 60-day sponsor-auditable ledger certification.",
     ],
     relatedLink: {
-      href: "/programs",
-      label: "Explore Structured Trading Programs",
+      href: "/classes#programs-portfolio",
+      label: "Explore Classes & Incubation Tracks",
     },
   },
   {
-    category: "Prop Firms",
+    category: "Evaluation Prep",
     question:
-      "How does the academy prepare candidates for proprietary trading firms (prop firms)?",
+      "How does The Trader's Guild train traders to pass 1-step and 2-step prop-firm challenges?",
     answer:
-      "Our Term 3 (RSK-301) and Term 4 (PRO-401) prop firm trading education tracks train candidates on strict daily and trailing drawdown limits, consistency rules, and 60-day audited digital trade journals so traders build the measurable discipline funded-account evaluations require.",
+      "Rather than teaching high-variance gambling tactics, Terms 3 and 4 engineer mathematical survival across 1-phase, 2-step, and instant-funding prop-firm evaluations using ≤ 1.5% simulated daily drawdown ceilings, Monte Carlo pacing models, and 60-day audited consistency scorecards.",
     details: [
-      "Simulated daily risk ceiling starts at ≤ 2.5% in Term 1, tightens to ≤ 2.0% in Terms 2–3, and reaches ≤ 1.5% in Term 4 Prop-Firm Readiness.",
-      "Graduates target an 85% Prop Readiness benchmark across rulebook discipline, risk compliance, and trade journal consistency.",
-      "Covers funded-account evaluation pitfalls including news-spike slippage on XAU/USD and NAS100, lot-size over-leveraging, and emotional revenge trading after consecutive losses.",
-      "Includes 100+ backtested historical chart drills and 30-day to 60-day simulated evaluation audits before attempting third-party prop-firm challenges.",
+      "Static vs. Trailing Drawdown Mastery: Hands-on simulations of balance-based static limits versus equity high-water-mark trailing drawdowns on $25K–$200K evaluation tiers.",
+      "News & Execution Governance: Pre-session protocols for red-folder US CPI, NFP, and FOMC spread widening plus MT5/cTrader daily equity-protector configuration.",
+      "85%+ Prop-Readiness Benchmark: PRO-401 cohorts achieve a 91%+ rulebook compliance benchmark prior to attempting third-party or sponsor-backed evaluations.",
     ],
     relatedLink: {
-      href: "/programs#prop-firm-programs",
-      label: "View Prop-Firm Readiness Track",
+      href: "/classes#prop-firm-evaluation-readiness",
+      label: "View PRO-401 Funded Readiness Track",
     },
   },
   {
-    category: "Partnerships",
+    category: "FinTech & AI Tools",
     question:
-      "Can investors, prop firms, or corporate clients partner with the academy?",
-    answer: `Yes. ${BRAND_NAME} operates a compliance-first institutional trading academy in East Africa with auditable learning rubrics, hybrid Nairobi campus workshops, and scalable online cohorts — allowing proprietary trading firms, fintech investors, and corporate training partners to engage with full transparency.`,
+      "What AI and quantitative trading technologies are integrated into the learning platform?",
+    answer: `${BRAND_NAME} embeds AI-assisted trade journal diagnostics, interactive position-sizing and expectancy simulators, and automated behavioral leak telemetry — helping traders eliminate hidden execution errors without ever issuing automated buy/sell signals.`,
     details: [
-      "Prop-Firm Cohort Sponsorships: Sponsor evaluation scholarships, co-host Nairobi drawdown briefings, and connect directly with graduates holding audited 60-day journals.",
-      "Investors & EdTech Partners: High-retention 4-term academic progression anchored in Nairobi with low-overhead nationwide digital delivery and Kenya Data Protection alignment.",
-      "Individual & Corporate Clients: Defined syllabi, graded risk rubrics, and transparent risk disclosures with zero signal-copying or fund-management conflicts.",
+      "AI Behavioral Leak Detection: Flags recurring execution drags such as post-loss revenge sizing, premature stop-loss movement, FOMO chasing, and off-session drift.",
+      "Quantitative Interactive Labs: Browser-native position-size calculators, R-multiple expectancy simulators, and drawdown stress models inside the Classes hub.",
+      "Platform-Agnostic Workflow: Aligned with MetaTrader 5 (MT5), cTrader, DXtrade, and TradingView bar-replay workflows.",
+    ],
+    relatedLink: {
+      href: "/classes",
+      label: "Launch Interactive Quantitative Labs",
+    },
+  },
+  {
+    category: "Global Access",
+    question:
+      "Which regions and timezones can join live cohorts, webinars, and hybrid summits?",
+    answer: `${BRAND_NAME} operates borderlessly across 38+ countries, with live faculty sessions, risk-desk AMAs, and accountability pods scheduled across Universal Coordinated Time (UTC), London (GMT/BST), New York (EST/EDT), Dubai (GST), and African/APAC session windows.`,
+    details: [
+      "Synchronized Session Overlaps: Core live execution labs run during the high-liquidity London Open (07:00–10:00 UTC) and London–New York Overlap (13:00–17:00 UTC).",
+      "On-Demand HD Studio Vault: Every live cohort clinic and guest prop-firm AMA is indexed in HD for asynchronous global study.",
+      "International Hybrid Summits: Combine physical convention hub seating with interactive low-latency global broadcasts.",
     ],
     relatedLink: {
       href: "/events",
-      label: "Explore Partner & Community Events",
-    },
-  },
-  {
-    category: "Workshops & Events",
-    question:
-      "How do I join trading workshops in Nairobi and live online webinars?",
-    answer:
-      "Create a free student account and verify your email with the 6-digit OTP code (or sign in with Google). Once signed in, you can browse upcoming East Africa Time (EAT) schedules, reserve in-person seats at our Nairobi venues, and join live interactive chart Q&A webinars.",
-    details: [
-      "Nairobi Campus & Regional Reach: In-person workshops hosted across Westlands, Kilimani, and Nairobi CBD, alongside online cohorts serving Mombasa, Kisumu, Nakuru, and East Africa.",
-      "Live Session Format: Hands-on London–New York session chart breakdowns followed by 60+ minutes of open-floor Q&A and peer accountability pods.",
-      "Cohort & Event Scale: Small-group classroom cohorts of 35–50 learners and larger Nairobi seminars hosting 60–200+ attendees.",
-    ],
-    relatedLink: {
-      href: "/events",
-      label: "Browse Nairobi Workshops & Events",
+      label: "Browse Global Events & Broadcast Schedule",
     },
   },
   {
     category: "Compliance",
-    question: `Does ${BRAND_NAME} provide trade signals or financial advice?`,
+    question: `Does ${BRAND_NAME} provide trade signals, copy-trading, or financial advice?`,
     answer:
-      "No. Every class, crash-course lesson, cohort program, and Nairobi workshop is strictly educational. We never issue buy/sell trade signals, run copy-trading groups, manage client capital, or promise trading profits. Leveraged financial trading carries a substantial risk of loss.",
+      "No. Every course, AI journal audit, global webinar, and hybrid summit is 100% educational. We never issue buy/sell trade signals, operate copy-trading rooms, custody client funds, or guarantee trading profits. Trading leveraged derivatives carries a high risk of capital loss.",
     details: [
-      "Zero Signals Policy: Students learn independent chart analysis, expectancy modeling, and calculator-verified risk math rather than following alerts.",
-      "Demo-First Mandate: All beginners and cohort learners practice execution and journal auditing on simulated demo terminals before ever risking live capital.",
-      "Full Legal Transparency: Public Terms of Service, Privacy Policy, and Risk Disclaimer govern every enrollment and event registration.",
+      "Zero-Signal Charter (Since 2021): Maintained continuously from our founding African School of Forex days through our global The Trader's Guild platform.",
+      "Demo-First Mandate: All foundational and intermediate cohorts execute strictly on simulated demo accounts until 60-day risk compliance is verified.",
+      "Global Regulatory Respect: Full Terms of Use, GDPR-aligned Privacy Policy, and Risk Disclaimer govern every learner and B2B sponsor engagement.",
     ],
     relatedLink: {
       href: "/disclaimer",
-      label: "Read Full Risk Disclaimer",
+      label: "Read Full Institutional Risk Disclaimer",
     },
   },
   {
     category: "Beginners",
     question:
-      "Is there a beginner forex trading course in Kenya if I have zero prior experience?",
+      "Can complete beginners start for free before applying to a multi-week global cohort?",
     answer:
-      "Yes. Complete beginners start with the free 5-module Trading Industry Crash Course (CRASH-101) — comprising 15 structured lessons and 145 minutes of foundational training — before advancing into Term 1 (MKT-101: Forex & Global Markets Foundations).",
+      "Yes. New entrants worldwide can register a free student portal account to unlock all 5 modules (15 structured lessons, 145 minutes) of the Trading Industry & Prop-Firm Crash Course (CRASH-101) plus interactive risk calculators before enrolling in Term 1 (MKT-101).",
     details: [
-      "CRASH-101 covers Basics of Trading, Proprietary Trading Firms, Funded Accounts, Trading Mechanics (pips, spreads, leverage, order types), and Essential Trading Tools.",
-      "Includes worked mathematical examples, self-check comprehension prompts, and digital study-record tracking inside the Classes hub.",
-      "Designed for university students, career switchers, and aspiring Kenyan retail traders seeking structured education without YouTube overwhelm.",
+      "CRASH-101 Syllabus: Covers Global Market Mechanics, How Prop Firms Operate, Funded Account Drawdown Math, Order Execution Mechanics, and Essential Desk Tools.",
+      "Cloud Study Record: Tracks lesson completions, self-check comprehension scores, and webinar reservations across up to 6 devices.",
+      "Instant Verification: Supports 6-digit email OTP verification and one-click Google authentication.",
     ],
     relatedLink: {
       href: "/classes",
-      label: "Start the Trading Industry Crash Course",
-    },
-  },
-  {
-    category: "Instruments & Sessions",
-    question:
-      "Which forex pairs, commodities, and indices are covered in the training?",
-    answer:
-      "The curriculum focuses on liquid global instruments suited to East Africa Time (EAT) trading hours, including major currency pairs (EUR/USD, GBP/USD, USD/JPY, AUD/USD), regional USD/KES context, Gold (XAU/USD), and US equity indices (NAS100, US30).",
-    details: [
-      "London & New York Overlap: Labs align with peak institutional liquidity windows in EAT so Kenyan students can practice clean, low-spread price action.",
-      "Instrument-Specific Risk Math: Learners practice computing exact pip values and point-based lot sizes separately for FX majors, XAU/USD volatility, and NAS100/US30 indices.",
-      "Multi-Timeframe Playbooks: Combines higher-timeframe directional bias with disciplined lower-timeframe execution triggers.",
-    ],
-    relatedLink: {
-      href: "/programs",
-      label: "See Program Instruments & Syllabi",
-    },
-  },
-  {
-    category: "Risk Management",
-    question:
-      "How is risk management in trading and position sizing taught at Renvik Labs?",
-    answer:
-      "Capital preservation is the centerpiece of our trading school in Nairobi, accounting for 40% of the core 12-week curriculum and 50% of the Prop-Firm Track. Every trade must begin with predefined stop-loss placement, fixed percentage risk, and an audited journal entry.",
-    details: [
-      "0.5% to 1.0% Per-Trade Risk Baseline: Students use ATR and percentage position-sizing formulas so no single loss compromises account survival.",
-      "Asymmetric Expectancy Modeling: Focuses on 1:2 to 1:3 R-multiple reward-to-risk structures evaluated over 50+ trade sample sizes.",
-      "Hard Daily Drawdown Caps: Trains traders to stop executing immediately once a ≤ 1.5%–2.0% simulated daily loss threshold is reached.",
-    ],
-    relatedLink: {
-      href: "/classes",
-      label: "Access Risk Labs & Lessons",
-    },
-  },
-  {
-    category: "Account & Access",
-    question:
-      "Is creating a Renvik Labs account free, and how does verification work?",
-    answer:
-      "Yes. Registering a student account is completely free and lets you inspect full program schedules, unlock all 15 lessons of the Trading Industry Crash Course (CRASH-101), track study progress, and register for Nairobi workshops and live webinars.",
-    details: [
-      "Email OTP Verification: Sign up with your email and enter the 6-digit verification code (valid for 10 minutes, with a 60-second resend cooldown).",
-      "Google Sign-In Support: One-click authentication via Google is supported alongside standard email and password accounts.",
-      "Support & Recovery: Account troubleshooting guides for verification codes and sign-in recovery are available anytime in the Help Center.",
-    ],
-    relatedLink: {
-      href: "/help",
-      label: "Visit Account Help Center",
-    },
-  },
-  {
-    category: "Assessment & Certification",
-    question:
-      "Do students receive graded rubrics, trade journal audits, or completion certificates?",
-    answer:
-      "Yes. Rather than passive video-watching, learners complete graded risk rubrics, 100+ backtested chart drills, weekly mentor desk reviews, and a 60-day audited digital trade journal to earn Foundation Certificate, Applied Risk Diploma, and Prop-Firm Readiness milestones.",
-    details: [
-      "Trackable Milestones: Progression across MKT-101 (Demo Desk Setup), STR-201 (Playbook Drafted), RSK-301 (Risk Audit Pass), and PRO-401 (Cohort Capstone).",
-      "1-on-1 Desk Debriefs: Faculty mentors audit stop-loss discipline, rule adherence, and journal completeness rather than cherry-picked screenshots.",
-      "Audit-Ready Outcomes: Graduating portfolios provide transparent proof of consistency for both personal growth and prop-firm partner evaluations.",
-    ],
-    relatedLink: {
-      href: "/programs",
-      label: "Review Academic Progression Tracks",
+      label: "Start Free CRASH-101 Modules",
     },
   },
 ] as const;
