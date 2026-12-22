@@ -18,6 +18,7 @@ import {
   type PublicContactChannel,
 } from "@/lib/contact-channels";
 import { BRAND_NAME, FOUNDING_YEAR } from "@/lib/brand";
+import { HELP_GUIDES } from "@/content/help";
 
 export const metadata: Metadata = {
   title: "Help & Support",
@@ -50,68 +51,6 @@ function ChannelIcon({
   return <Globe className={className} aria-hidden="true" />;
 }
 
-const HELP_GUIDES = [
-  {
-    id: "email-verification",
-    index: "01",
-    eyebrow: "Registration & OTP",
-    title: "Email Verification Codes",
-    body: `After signing up, check your inbox and spam folder for a 6-digit verification code from ${BRAND_NAME}. Codes expire after 10 minutes and you can request a fresh code after the 60-second cooldown timer resets.`,
-    tips: [
-      "Search your spam, junk, or promotions folder for the latest code if it does not arrive within a minute.",
-      "Always enter the most recent code — requesting a new OTP automatically invalidates the previous one.",
-    ],
-    cta: { href: "/auth#signup", label: "Go to Sign In / Register" },
-  },
-  {
-    id: "forgot-password",
-    index: "02",
-    eyebrow: "Account Recovery",
-    title: "Forgot Your Password?",
-    body: "If you originally registered with Google, return to the Sign In screen and choose \"Continue with Google\" for immediate access. For email and password account recovery, contact our support desk from your registered email address.",
-    tips: [
-      "Include your registered email address and approximate sign-up date so the desk can verify ownership quickly.",
-      "Never share your password or 6-digit OTP verification code with anyone — support will never ask for them.",
-    ],
-    cta: { href: "/auth", label: "Return to Sign In" },
-  },
-  {
-    id: "account-access",
-    index: "03",
-    eyebrow: "Multi-Device Portal",
-    title: "Google Sign-In & Session Access",
-    body: `Your ${BRAND_NAME} portal account synchronizes lesson completions, comprehension checks, and webinar reservations across up to 6 devices with encrypted session cookies.`,
-    tips: [
-      "Keep using the same authentication method (email/password or Google) you selected during registration.",
-      "If you hit a Terms update prompt, accept the latest version to resume full dashboard and course access.",
-    ],
-    cta: { href: "/dashboard", label: "Open Student Dashboard" },
-  },
-  {
-    id: "classes-progress",
-    index: "04",
-    eyebrow: "Curriculum & Labs",
-    title: "Course Progress & CRASH-101 Access",
-    body: "New learners can unlock all 5 modules (15 structured lessons) of the Trading Industry & Prop-Firm Crash Course (CRASH-101) along with interactive risk calculators immediately after verifying their free account.",
-    tips: [
-      "Progress is saved to your cloud study record each time you complete a lesson or self-check.",
-      "Live webinars and HD studio replays are organized in UTC inside the Classes hub.",
-    ],
-    cta: { href: "/classes", label: "Browse Classes & Labs" },
-  },
-  {
-    id: "educational-scope",
-    index: "05",
-    eyebrow: "Compliance & Policy",
-    title: "Educational Scope & Risk Disclaimer",
-    body: `${BRAND_NAME} is strictly an educational trading institution and prop-firm incubation partner. We never issue buy/sell trade signals, run copy-trading rooms, custody client funds, or offer personalized financial advice.`,
-    tips: [
-      "All foundational and intermediate cohorts train on simulated demo accounts before any evaluation attempts.",
-      "Review our Terms, Privacy Policy, and Risk Disclaimer for full governance details.",
-    ],
-    cta: { href: "/disclaimer", label: "Read Risk Disclaimer" },
-  },
-] as const;
 
 export default async function HelpPage() {
   const [session, contactChannels] = await Promise.all([
@@ -158,27 +97,41 @@ export default async function HelpPage() {
                 </em>
               </h1>
               <p
-                className="mt-4 mb-0 max-w-[58ch] text-[15.5px] leading-[1.68] sm:text-[16.5px]"
+                className="mt-5 mb-0 max-w-[62ch] text-[17.5px] leading-[1.78] sm:text-[19px]"
                 style={{ color: "var(--muted)" }}
               >
-                Guidance for registration, email verification codes, account
-                recovery, and accessing your classes — plus every official
-                channel to reach our desk directly.
+                Guidance for{" "}
+                <span className="font-semibold" style={{ color: "var(--text)" }}>
+                  registration
+                </span>
+                ,{" "}
+                <span className="font-medium" style={{ color: "var(--status)" }}>
+                  email verification codes
+                </span>
+                ,{" "}
+                <span className="font-medium" style={{ color: "var(--label)" }}>
+                  account recovery, and accessing your classes
+                </span>{" "}
+                — plus{" "}
+                <span className="font-medium" style={{ color: "var(--p1)" }}>
+                  every official channel
+                </span>{" "}
+                to reach our desk directly.
               </p>
             </div>
 
             {/* Quiet inline facts strip (borrowed from /events) */}
             <dl className="mt-8 mb-0 flex flex-wrap gap-x-10 gap-y-3">
               {[
-                { value: "6-digit", label: "Email OTP verification" },
-                { value: "10 min", label: "Verification code validity" },
-                { value: "60 sec", label: "OTP resend cooldown" },
-                { value: "6", label: "Synced devices per account" },
+                { value: "6-digit", label: "Email OTP verification", color: "var(--status)" },
+                { value: "10 min", label: "Verification code validity", color: "var(--label)" },
+                { value: "60 sec", label: "OTP resend cooldown", color: "var(--p1)" },
+                { value: "6", label: "Synced devices per account", color: "var(--p1)" },
               ].map((item) => (
                 <div key={item.label} className="flex items-baseline gap-2.5">
                   <dt
-                    className="font-editorial text-[22px] font-semibold tracking-[-0.02em]"
-                    style={{ color: "var(--text)" }}
+                    className="font-editorial text-[24px] font-semibold tracking-[-0.02em]"
+                    style={{ color: item.color }}
                   >
                     {item.value}
                   </dt>
@@ -237,13 +190,13 @@ export default async function HelpPage() {
                       </span>
                       <div>
                         <p
-                          className="m-0 text-[10.5px] font-bold tracking-[0.16em] uppercase"
+                          className="m-0 text-[10.5px] font-bold tracking-[0.18em] uppercase"
                           style={{ color: "var(--label)" }}
                         >
                           {guide.eyebrow}
                         </p>
                         <h3
-                          className="font-editorial mt-1.5 mb-0 text-[24px] leading-[1.15] font-semibold tracking-[-0.015em] sm:text-[28px]"
+                          className="font-editorial mt-1.5 mb-0 text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[28px]"
                           style={{ color: "var(--text)" }}
                         >
                           {guide.title}
@@ -329,7 +282,7 @@ export default async function HelpPage() {
                 {directContacts.length > 0 ? (
                   <div className={socialChannels.length > 0 ? "lg:col-span-6" : "lg:col-span-12"}>
                     <p
-                      className="m-0 pb-3 text-[11px] font-bold tracking-[0.16em] uppercase"
+                      className="m-0 pb-3 text-[11px] font-bold tracking-[0.18em] uppercase"
                       style={{
                         color: "var(--label)",
                         borderBottom: "1px solid var(--line)",
@@ -361,7 +314,7 @@ export default async function HelpPage() {
                                 </span>
                                 <div className="min-w-0">
                                   <span
-                                    className="font-heading block text-[15px] font-bold transition-colors group-hover:text-[var(--label)]"
+                                    className="font-editorial block text-[15px] font-semibold transition-colors group-hover:text-[var(--label)]"
                                     style={{ color: "var(--text)" }}
                                   >
                                     {item.label}
@@ -391,7 +344,7 @@ export default async function HelpPage() {
                 {socialChannels.length > 0 ? (
                   <div className={directContacts.length > 0 ? "lg:col-span-6" : "lg:col-span-12"}>
                     <p
-                      className="m-0 pb-3 text-[11px] font-bold tracking-[0.16em] uppercase"
+                      className="m-0 pb-3 text-[11px] font-bold tracking-[0.18em] uppercase"
                       style={{
                         color: "var(--label)",
                         borderBottom: "1px solid var(--line)",
@@ -425,7 +378,7 @@ export default async function HelpPage() {
                                 </span>
                                 <div className="min-w-0">
                                   <span
-                                    className="font-heading block text-[15px] font-bold transition-colors group-hover:text-[var(--label)]"
+                                    className="font-editorial block text-[15px] font-semibold transition-colors group-hover:text-[var(--label)]"
                                     style={{ color: "var(--text)" }}
                                   >
                                     {item.label}

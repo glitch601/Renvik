@@ -12,6 +12,7 @@ import {
 } from "@/lib/brand";
 import { FAQ_ITEMS, getFaqPlainTextAnswer } from "@/content/faq";
 import { SiteHeader } from "@/components/site-header";
+import { GuildGuideAgent } from "@/components/faq/guide-agent";
 import {
   InstitutionalFaqSection,
   SiteFooter,
@@ -94,6 +95,8 @@ export default async function FaqPage() {
             className="pb-10"
             style={{ borderBottom: "1px solid var(--line)" }}
           >
+            <div className="faq-hero-grid">
+            <div className="min-w-0">
             <p className="landing-eyebrow m-0">
               {BRAND_NAME} Global Knowledge Base &middot; Est. {FOUNDING_YEAR}
             </p>
@@ -113,27 +116,43 @@ export default async function FaqPage() {
                 </em>
               </h1>
               <p
-                className="mt-4 mb-0 max-w-[58ch] text-[15.5px] leading-[1.68] sm:text-[16.5px]"
+                className="mt-5 mb-0 max-w-[62ch] text-[17.5px] leading-[1.78] sm:text-[19px]"
                 style={{ color: "var(--muted)" }}
               >
-                Clear answers on our four-term curriculum, prop-firm
-                incubation pathways, AI trade journal telemetry, account
-                verification, and global rebrand from {LEGACY_BRAND_NAME}.
+                Clear answers on our{" "}
+                <span className="font-medium" style={{ color: "var(--p1)" }}>
+                  four-term curriculum, prop-firm incubation pathways
+                </span>
+                ,{" "}
+                <span className="font-medium" style={{ color: "var(--label)" }}>
+                  AI trade journal telemetry, account verification
+                </span>
+                , and global rebrand from{" "}
+                <span className="font-semibold" style={{ color: "var(--text)" }}>
+                  {LEGACY_BRAND_NAME}
+                </span>
+                .
+              </p>
+              <p
+                className="mt-4 mb-0 text-[14.5px] leading-[1.6]"
+                style={{ color: "var(--muted)" }}
+              >
+                Ask Guild Guide on the laptop, or search the guides below.
               </p>
             </div>
 
             {/* Quiet inline facts strip (borrowed from /events) */}
             <dl className="mt-8 mb-0 flex flex-wrap gap-x-10 gap-y-3">
               {[
-                { value: String(FAQ_ITEMS.length), label: "Institutional guides" },
-                { value: "4", label: "Graded academic terms" },
-                { value: "38+", label: "Countries served" },
-                { value: "100%", label: "Educational only" },
+                { value: String(FAQ_ITEMS.length), label: "Institutional guides", color: "var(--p1)" },
+                { value: "4", label: "Graded academic terms", color: "var(--status)" },
+                { value: "38+", label: "Countries served", color: "var(--label)" },
+                { value: "100%", label: "Educational only", color: "var(--p1)" },
               ].map((item) => (
                 <div key={item.label} className="flex items-baseline gap-2.5">
                   <dt
-                    className="font-editorial text-[22px] font-semibold tracking-[-0.02em]"
-                    style={{ color: "var(--text)" }}
+                    className="font-editorial text-[24px] font-semibold tracking-[-0.02em]"
+                    style={{ color: item.color }}
                   >
                     {item.value}
                   </dt>
@@ -146,6 +165,15 @@ export default async function FaqPage() {
                 </div>
               ))}
             </dl>
+            </div>
+
+            {/* Interactive Guild Guide assistant (FAQ + About + Help knowledge, ticket handoff) */}
+            <GuildGuideAgent
+              isSignedIn={isSignedIn}
+              userName={session?.user?.name ?? null}
+              userEmail={session?.user?.email ?? null}
+            />
+            </div>
           </header>
 
           {/* Main open-canvas overview + interactive FAQ explorer */}
@@ -170,12 +198,22 @@ export default async function FaqPage() {
                 </em>
               </h2>
               <p
-                className="mt-3 mb-0 text-[14.5px] leading-[1.68]"
+                className="mt-4 mb-0 text-[17.5px] leading-[1.78] sm:text-[18.5px]"
                 style={{ color: "var(--muted)" }}
               >
-                Need assistance with 6-digit email verification codes, password
-                recovery, or partnership inquiries? Our team responds through
-                our official channels listed below.
+                Need assistance with{" "}
+                <span className="font-medium" style={{ color: "var(--status)" }}>
+                  6-digit email verification codes
+                </span>
+                ,{" "}
+                <span className="font-medium" style={{ color: "var(--label)" }}>
+                  password recovery
+                </span>
+                , or{" "}
+                <span className="font-medium" style={{ color: "var(--p1)" }}>
+                  partnership inquiries
+                </span>
+                ? Our team responds through our official channels listed below.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

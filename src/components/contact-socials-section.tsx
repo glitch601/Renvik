@@ -59,7 +59,7 @@ export function PublicContactSocialsStrip({
     >
       <div className="max-w-[66ch]">
         <p
-          className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+          className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
           style={{ color: "var(--label)" }}
         >
           <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -67,7 +67,7 @@ export function PublicContactSocialsStrip({
         </p>
         <h2
           id={`${sectionId}-heading`}
-          className="font-heading mt-1.5 mb-0 text-[22px] font-extrabold tracking-[-0.02em] sm:text-[26px]"
+          className="font-editorial mt-1.5 mb-0 text-[22px] font-semibold tracking-[-0.02em] sm:text-[26px]"
           style={{ color: "var(--text)" }}
         >
           {title}
@@ -104,7 +104,7 @@ export function PublicContactSocialsStrip({
                   {isEmail ? "Email" : "Phone"}
                 </span>
                 <h3
-                  className="font-heading mt-3 mb-1 text-[16px] font-bold"
+                  className="font-editorial mt-3 mb-1 text-[16px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   {item.label}
@@ -164,7 +164,7 @@ export function PublicContactSocialsStrip({
                   {item.platform}
                 </span>
                 <h3
-                  className="font-heading mt-3 mb-1 text-[16px] font-bold"
+                  className="font-editorial mt-3 mb-1 text-[16px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   {item.label}

@@ -23,13 +23,13 @@ export function PortfolioFooter({
       <div className="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
         <div className="max-w-[64ch]">
           <p
-            className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+            className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
             style={{ color: "var(--label)" }}
           >
             Global Institutional Trading Community &bull; 38+ Countries
           </p>
           <h2
-            className="font-heading mt-2 mb-2 text-[22px] font-extrabold tracking-[-0.02em] sm:text-[26px]"
+            className="font-editorial mt-2 mb-2 text-[22px] font-semibold tracking-[-0.02em] sm:text-[26px]"
             style={{ color: "var(--text)" }}
           >
             {activePage === "events"

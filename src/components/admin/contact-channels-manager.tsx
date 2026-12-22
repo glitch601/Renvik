@@ -256,7 +256,7 @@ export function ContactChannelsManager({
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2
-              className="font-heading m-0 text-[17.5px] font-bold"
+              className="font-editorial m-0 text-[17.5px] font-semibold"
               style={{ color: "var(--text)" }}
             >
               {editingId
@@ -484,7 +484,7 @@ export function ContactChannelsManager({
       <div className="space-y-4 xl:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2
-            className="font-heading m-0 text-[17.5px] font-bold"
+            className="font-editorial m-0 text-[17.5px] font-semibold"
             style={{ color: "var(--text)" }}
           >
             Published Socials &amp; Contacts ({items.length})
@@ -580,7 +580,7 @@ export function ContactChannelsManager({
                     </div>
 
                     <h3
-                      className="font-heading mt-2 mb-0.5 text-[15.5px] font-bold"
+                      className="font-editorial mt-2 mb-0.5 text-[15.5px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {item.label}

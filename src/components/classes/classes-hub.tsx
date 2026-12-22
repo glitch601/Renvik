@@ -680,7 +680,7 @@ export function ClassesHub({
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  className="text-[11px] font-semibold tracking-[0.16em] uppercase"
+                  className="text-[11px] font-semibold tracking-[0.18em] uppercase"
                   style={{ color: "var(--label)" }}
                 >
                   {brandName} · Classes &amp; Webinar Studio
@@ -701,7 +701,7 @@ export function ClassesHub({
               </div>
 
               <h1
-                className="font-heading mt-2.5 mb-2.5 text-[26px] font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-[32px] xl:text-[34px]"
+                className="font-editorial mt-2.5 mb-2.5 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[32px] xl:text-[34px]"
                 style={{ color: "var(--text)" }}
               >
                 Basic Trading Crash Course &amp; Live Webinar Studio
@@ -914,7 +914,7 @@ export function ClassesHub({
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p
-                className="m-0 text-[11px] font-semibold tracking-[0.14em] uppercase"
+                className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 Course Tracker &amp; Study Record
@@ -958,7 +958,7 @@ export function ClassesHub({
             </div>
 
             <h2
-              className="font-heading mt-2 mb-1.5 text-[20px] font-extrabold tracking-[-0.015em]"
+              className="font-editorial mt-2 mb-1.5 text-[20px] font-semibold tracking-[-0.02em]"
               style={{ color: "var(--text)" }}
             >
               {isSignedIn
@@ -1154,7 +1154,7 @@ export function ClassesHub({
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p
-                className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+                className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 <Video className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1162,7 +1162,7 @@ export function ClassesHub({
               </p>
               <h2
                 id="webinar-studio-heading"
-                className="font-heading mt-1.5 mb-1 text-[23px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-1.5 mb-1 text-[23px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Interactive Trading Webinars &amp; Desk Briefings
@@ -1282,7 +1282,7 @@ export function ClassesHub({
 
                   <div className="flex flex-1 flex-col p-5">
                     <h3
-                      className="font-heading m-0 text-[16.5px] font-bold leading-[1.35]"
+                      className="font-editorial m-0 text-[16.5px] font-semibold leading-[1.35]"
                       style={{ color: "var(--text)" }}
                     >
                       {webinar.title}
@@ -1461,7 +1461,7 @@ export function ClassesHub({
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p
-                className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+                className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1469,7 +1469,7 @@ export function ClassesHub({
               </p>
               <h2
                 id="crash-course-heading"
-                className="font-heading mt-1.5 mb-1 text-[23px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-1.5 mb-1 text-[23px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Basic Trading Industry Crash Course
@@ -1597,7 +1597,7 @@ export function ClassesHub({
                       Module {category.moduleNumber}
                     </p>
                     <h3
-                      className="font-heading mt-0.5 mb-1.5 text-[15.5px] font-extrabold leading-[1.3] tracking-[-0.015em]"
+                      className="font-editorial mt-0.5 mb-1.5 text-[15.5px] font-semibold leading-[1.3] tracking-[-0.02em]"
                       style={{ color: "var(--text)" }}
                     >
                       {category.shortTitle}
@@ -1766,14 +1766,14 @@ export function ClassesHub({
             </div>
 
             <p
-              className="mt-4 mb-0 text-[11px] font-bold tracking-[0.16em] uppercase"
+              className="mt-4 mb-0 text-[11px] font-bold tracking-[0.18em] uppercase"
               style={{ color: "var(--status)" }}
             >
               Account Required to Unlock
             </p>
             <h2
               id="lock-modal-title"
-              className="font-heading mt-1.5 mb-2 text-[22px] font-extrabold tracking-[-0.02em]"
+              className="font-editorial mt-1.5 mb-2 text-[22px] font-semibold tracking-[-0.02em]"
               style={{ color: "var(--text)" }}
             >
               Open the Full Trading Crash Course

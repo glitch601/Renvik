@@ -53,6 +53,11 @@ export interface PublicManagedCourse {
   targetUrl: string;
   telegramUrl: string | null;
   isFeatured: boolean;
+  productKind: "COURSE" | "MENTORSHIP";
+  isPaid: boolean;
+  priceUsdCents: number;
+  priceKes: number | null;
+  billingInterval: "ONE_TIME" | "MONTHLY" | "QUARTERLY";
   sortOrder: number;
 }
 
@@ -221,6 +226,11 @@ export async function getClientHubContent(): Promise<{
           targetUrl: true,
           telegramUrl: true,
           isFeatured: true,
+          productKind: true,
+          isPaid: true,
+          priceUsdCents: true,
+          priceKes: true,
+          billingInterval: true,
           sortOrder: true,
         },
       }),
@@ -247,6 +257,11 @@ export async function getClientHubContent(): Promise<{
       events,
       courses: courses.map((course) => ({
         ...course,
+        productKind: course.productKind === "MENTORSHIP" ? "MENTORSHIP" : "COURSE",
+        billingInterval:
+          course.billingInterval === "MONTHLY" || course.billingInterval === "QUARTERLY"
+            ? course.billingInterval
+            : "ONE_TIME",
         outcomes: parseOutcomes(course.outcomes),
       })),
       contactChannels: contactRows.map((row) => ({
@@ -382,12 +397,22 @@ export async function getPublishedManagedCourses(): Promise<
         targetUrl: true,
         telegramUrl: true,
         isFeatured: true,
+        productKind: true,
+        isPaid: true,
+        priceUsdCents: true,
+        priceKes: true,
+        billingInterval: true,
         sortOrder: true,
       },
     });
 
     return courses.map((course) => ({
       ...course,
+      productKind: course.productKind === "MENTORSHIP" ? "MENTORSHIP" : "COURSE",
+      billingInterval:
+        course.billingInterval === "MONTHLY" || course.billingInterval === "QUARTERLY"
+          ? course.billingInterval
+          : "ONE_TIME",
       outcomes: parseOutcomes(course.outcomes),
     }));
   } catch {

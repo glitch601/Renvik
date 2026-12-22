@@ -7,6 +7,7 @@ import {
   BookOpen,
   Calendar,
   CheckCircle2,
+  CreditCard,
   Database,
   ExternalLink,
   Images,
@@ -36,6 +37,7 @@ import {
   ContactChannelsManager,
   type AdminContactChannel,
 } from "@/components/admin/contact-channels-manager";
+import { PaymentSettingsManager } from "@/components/admin/payment-settings-manager";
 import {
   PortalShell,
   type PortalNavGroup,
@@ -90,6 +92,11 @@ export interface AdminManagedCourse {
   telegramUrl: string | null;
   isFeatured: boolean;
   isPublished: boolean;
+  productKind: string;
+  isPaid: boolean;
+  priceUsdCents: number;
+  priceKes: number | null;
+  billingInterval: string;
   sortOrder: number;
 }
 
@@ -173,6 +180,9 @@ export interface AdminOverviewStats {
   totalEvents: number;
   publishedCourses: number;
   totalCourses: number;
+  completedPayments?: number;
+  awaitingVerificationPayments?: number;
+  totalRevenueUsdCents?: number;
   dbLatencyMs: number;
 }
 
@@ -194,6 +204,7 @@ type AdminSection =
   | "interactions"
   | "events"
   | "courses"
+  | "payments"
   | "contacts"
   | "telegram"
   | "users"
@@ -244,6 +255,11 @@ const EMPTY_COURSE_FORM = {
   telegramUrl: "",
   isFeatured: false,
   isPublished: true,
+  productKind: "COURSE" as "COURSE" | "MENTORSHIP",
+  isPaid: false,
+  priceUsd: "0",
+  priceKes: "",
+  billingInterval: "ONE_TIME" as "ONE_TIME" | "MONTHLY" | "QUARTERLY",
   sortOrder: 10,
 };
 
@@ -603,12 +619,33 @@ export function AdminConsole({
         : "/api/admin/courses";
       const method = editingCourseId ? "PATCH" : "POST";
 
+      const parsedUsd = Math.round((Number(courseForm.priceUsd) || 0) * 100);
+      const parsedKes = courseForm.priceKes.trim()
+        ? Math.round(Number(courseForm.priceKes) || 0)
+        : null;
+
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...courseForm,
+          title: courseForm.title,
+          code: courseForm.code,
+          category: courseForm.category,
+          level: courseForm.level,
+          duration: courseForm.duration,
+          format: courseForm.format,
+          summary: courseForm.summary,
+          outcomes: courseForm.outcomes,
+          imageUrl: courseForm.imageUrl,
+          targetUrl: courseForm.targetUrl,
           telegramUrl: courseForm.telegramUrl.trim() || null,
+          isFeatured: courseForm.isFeatured,
+          isPublished: courseForm.isPublished,
+          productKind: courseForm.productKind,
+          isPaid: courseForm.isPaid,
+          priceUsdCents: courseForm.isPaid ? Math.max(0, parsedUsd) : 0,
+          priceKes: courseForm.isPaid && parsedKes && parsedKes > 0 ? parsedKes : null,
+          billingInterval: courseForm.billingInterval,
           sortOrder: Number(courseForm.sortOrder) || 0,
         }),
       });
@@ -818,6 +855,17 @@ export function AdminConsole({
           badge: stats.publishedCourses,
         },
         {
+          id: "payments",
+          label: "Payments & Security",
+          description:
+            "Configure Stripe, PayPal, Paystack, M-Pesa, PesaLink, secrets & security checks",
+          icon: CreditCard,
+          badge:
+            (stats.awaitingVerificationPayments ?? 0) > 0
+              ? stats.awaitingVerificationPayments
+              : undefined,
+        },
+        {
           id: "contacts",
           label: "Socials & Contacts",
           description:
@@ -1002,13 +1050,13 @@ export function AdminConsole({
                 ].map((kpi) => (
                   <div key={kpi.label} className="glass-card p-5">
                     <p
-                      className="m-0 text-[11px] font-semibold tracking-[0.14em] uppercase"
+                      className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
                       style={{ color: "var(--muted)" }}
                     >
                       {kpi.label}
                     </p>
                     <p
-                      className="font-heading mt-2 mb-0 text-[30px] font-extrabold tracking-[-0.03em]"
+                      className="font-editorial mt-2 mb-0 text-[30px] font-semibold tracking-[-0.02em]"
                       style={{ color: kpi.accent }}
                     >
                       {kpi.value}
@@ -1035,7 +1083,7 @@ export function AdminConsole({
                     style={{ color: "var(--status)" }}
                   />
                   <h2
-                    className="font-heading mt-3 mb-1 text-[16px] font-bold"
+                    className="font-editorial mt-3 mb-1 text-[16px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Customize Events Page
@@ -1059,7 +1107,7 @@ export function AdminConsole({
                     style={{ color: "var(--label)" }}
                   />
                   <h2
-                    className="font-heading mt-3 mb-1 text-[16px] font-bold"
+                    className="font-editorial mt-3 mb-1 text-[16px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Socials, Emails &amp; Phones
@@ -1080,7 +1128,7 @@ export function AdminConsole({
                 >
                   <Wrench className="h-5 w-5 text-[#34D399]" />
                   <h2
-                    className="font-heading mt-3 mb-1 text-[16px] font-bold"
+                    className="font-editorial mt-3 mb-1 text-[16px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     System Maintenance
@@ -1100,7 +1148,7 @@ export function AdminConsole({
                 <section className="glass-card overflow-hidden p-5 xl:col-span-7">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <h2
-                      className="font-heading m-0 text-[16.5px] font-bold"
+                      className="font-editorial m-0 text-[16.5px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       Recent Registered Accounts
@@ -1191,7 +1239,7 @@ export function AdminConsole({
                 <section className="glass-card p-5 xl:col-span-5">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <h2
-                      className="font-heading m-0 text-[16.5px] font-bold"
+                      className="font-editorial m-0 text-[16.5px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       System Health &amp; Cleanup Status
@@ -1349,7 +1397,7 @@ export function AdminConsole({
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h2
-                        className="font-heading m-0 text-[17px] font-bold"
+                        className="font-editorial m-0 text-[17px] font-semibold"
                         style={{ color: "var(--text)" }}
                       >
                         Live Authenticated Device Sessions
@@ -1453,7 +1501,7 @@ export function AdminConsole({
               {interactionTab === "lessons" ? (
                 <section className="glass-card overflow-hidden p-5">
                   <h2
-                    className="font-heading mt-0 mb-3 text-[17px] font-bold"
+                    className="font-editorial mt-0 mb-3 text-[17px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Recent Student Lesson Activity
@@ -1544,7 +1592,7 @@ export function AdminConsole({
               {interactionTab === "enrollments" ? (
                 <section className="glass-card overflow-hidden p-5">
                   <h2
-                    className="font-heading mt-0 mb-3 text-[17px] font-bold"
+                    className="font-editorial mt-0 mb-3 text-[17px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Recent Course Enrollments
@@ -1624,7 +1672,7 @@ export function AdminConsole({
               {interactionTab === "webinars" ? (
                 <section className="glass-card overflow-hidden p-5">
                   <h2
-                    className="font-heading mt-0 mb-3 text-[17px] font-bold"
+                    className="font-editorial mt-0 mb-3 text-[17px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Recent Webinar Registrations
@@ -1711,7 +1759,7 @@ export function AdminConsole({
                 <div className="flex items-center justify-between">
                   <div>
                     <h2
-                      className="font-heading m-0 text-[17.5px] font-bold"
+                      className="font-editorial m-0 text-[17.5px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {editingEventId ? "Edit Event" : "Add New Event"}
@@ -1986,7 +2034,7 @@ export function AdminConsole({
               <div className="space-y-3.5 xl:col-span-7">
                 <div className="flex items-center justify-between">
                   <h2
-                    className="font-heading m-0 text-[17.5px] font-bold"
+                    className="font-editorial m-0 text-[17.5px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Configured Events ({events.length})
@@ -2098,7 +2146,7 @@ export function AdminConsole({
                             ) : null}
                           </div>
                           <h3
-                            className="font-heading mt-1.5 mb-0.5 text-[16px] font-bold"
+                            className="font-editorial mt-1.5 mb-0.5 text-[16px] font-semibold"
                             style={{ color: "var(--text)" }}
                           >
                             {ev.title}
@@ -2219,7 +2267,7 @@ export function AdminConsole({
               >
                 <div className="flex items-center justify-between">
                   <h2
-                    className="font-heading m-0 text-[17.5px] font-bold"
+                    className="font-editorial m-0 text-[17.5px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     {editingCourseId ? "Edit Course" : "Add Course to Catalog"}
@@ -2451,6 +2499,121 @@ export function AdminConsole({
                   />
                 </div>
 
+                {/* Pricing & Premium Mentorship Tier */}
+                <div
+                  className="space-y-3 rounded-xl p-3.5"
+                  style={{
+                    backgroundColor: "var(--input)",
+                    border: "1px solid var(--line)",
+                  }}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="text-[12px] font-bold" style={{ color: "var(--label)" }}>
+                      Offering Type &amp; Pricing
+                    </label>
+                    <label className="flex cursor-pointer items-center gap-2 text-[12.5px] font-semibold">
+                      <input
+                        type="checkbox"
+                        checked={courseForm.isPaid}
+                        onChange={(e) =>
+                          setCourseForm((prev) => ({
+                            ...prev,
+                            isPaid: e.target.checked,
+                          }))
+                        }
+                        className="h-4 w-4 accent-[var(--p2)]"
+                      />
+                      <span>Paid Offering</span>
+                    </label>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-[11.5px] font-semibold">
+                        Product Kind
+                      </label>
+                      <select
+                        value={courseForm.productKind}
+                        onChange={(e) =>
+                          setCourseForm((prev) => ({
+                            ...prev,
+                            productKind: e.target.value as "COURSE" | "MENTORSHIP",
+                          }))
+                        }
+                        className="field-input field-input-compact"
+                      >
+                        <option value="COURSE">Course / Track</option>
+                        <option value="MENTORSHIP">Premium Mentorship</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11.5px] font-semibold">
+                        Billing Cycle
+                      </label>
+                      <select
+                        value={courseForm.billingInterval}
+                        onChange={(e) =>
+                          setCourseForm((prev) => ({
+                            ...prev,
+                            billingInterval: e.target.value as
+                              | "ONE_TIME"
+                              | "MONTHLY"
+                              | "QUARTERLY",
+                          }))
+                        }
+                        className="field-input field-input-compact"
+                      >
+                        <option value="ONE_TIME">One-Time</option>
+                        <option value="MONTHLY">Monthly</option>
+                        <option value="QUARTERLY">Quarterly</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {courseForm.isPaid ? (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="mb-1 block text-[11.5px] font-semibold">
+                          Price (USD)
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          step="0.01"
+                          value={courseForm.priceUsd}
+                          onChange={(e) =>
+                            setCourseForm((prev) => ({
+                              ...prev,
+                              priceUsd: e.target.value,
+                            }))
+                          }
+                          placeholder="e.g. 49.00"
+                          className="field-input field-input-compact"
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-[11.5px] font-semibold">
+                          Fixed KES Override (Optional)
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          step="1"
+                          value={courseForm.priceKes}
+                          onChange={(e) =>
+                            setCourseForm((prev) => ({
+                              ...prev,
+                              priceKes: e.target.value,
+                            }))
+                          }
+                          placeholder="Auto from FX rate"
+                          className="field-input field-input-compact"
+                        />
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+
                 <div className="flex flex-wrap gap-4 pt-1 text-[13px]">
                   <label className="flex cursor-pointer items-center gap-2">
                     <input
@@ -2498,7 +2661,7 @@ export function AdminConsole({
 
               <div className="space-y-3.5 xl:col-span-7">
                 <h2
-                  className="font-heading m-0 text-[17.5px] font-bold"
+                  className="font-editorial m-0 text-[17.5px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   Published &amp; Draft Courses ({courses.length})
@@ -2541,9 +2704,28 @@ export function AdminConsole({
                           >
                             {course.isPublished ? "Published" : "Draft"}
                           </span>
+                          {course.isPaid && course.priceUsdCents > 0 ? (
+                            <span
+                              className="rounded-full px-2.5 py-0.5 text-[10.5px] font-bold"
+                              style={{
+                                backgroundColor: "rgba(168, 85, 247, 0.16)",
+                                color: "#C084FC",
+                              }}
+                            >
+                              {course.productKind === "MENTORSHIP" ? "Mentorship" : "Paid"} · $
+                              {(course.priceUsdCents / 100).toFixed(
+                                course.priceUsdCents % 100 === 0 ? 0 : 2,
+                              )}
+                              {course.billingInterval === "MONTHLY"
+                                ? "/mo"
+                                : course.billingInterval === "QUARTERLY"
+                                  ? "/qtr"
+                                  : ""}
+                            </span>
+                          ) : null}
                         </div>
                         <h3
-                          className="font-heading mt-2 mb-0.5 text-[16px] font-bold"
+                          className="font-editorial mt-2 mb-0.5 text-[16px] font-semibold"
                           style={{ color: "var(--text)" }}
                         >
                           {course.title}
@@ -2589,6 +2771,23 @@ export function AdminConsole({
                               telegramUrl: course.telegramUrl ?? "",
                               isFeatured: course.isFeatured,
                               isPublished: course.isPublished,
+                              productKind:
+                                course.productKind === "MENTORSHIP"
+                                  ? "MENTORSHIP"
+                                  : "COURSE",
+                              isPaid: Boolean(course.isPaid),
+                              priceUsd: course.priceUsdCents
+                                ? (course.priceUsdCents / 100).toFixed(2)
+                                : "0",
+                              priceKes:
+                                typeof course.priceKes === "number" && course.priceKes > 0
+                                  ? String(course.priceKes)
+                                  : "",
+                              billingInterval:
+                                course.billingInterval === "MONTHLY" ||
+                                course.billingInterval === "QUARTERLY"
+                                  ? course.billingInterval
+                                  : "ONE_TIME",
                               sortOrder: course.sortOrder,
                             });
                           }}
@@ -2616,6 +2815,13 @@ export function AdminConsole({
           ) : null}
 
           {/* =================================================================
+              SECTION 4B: PAYMENTS, SECRETS VAULT & SECURITY CHECKS
+          ================================================================= */}
+          {activeSection === "payments" ? (
+            <PaymentSettingsManager onNotify={showNotice} />
+          ) : null}
+
+          {/* =================================================================
               SECTION 5: TELEGRAM COMMUNITIES LINKS
           ================================================================= */}
           {activeSection === "telegram" ? (
@@ -2626,7 +2832,7 @@ export function AdminConsole({
               >
                 <div className="flex items-center justify-between">
                   <h2
-                    className="font-heading m-0 text-[17.5px] font-bold"
+                    className="font-editorial m-0 text-[17.5px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     {editingTelegramId
@@ -2833,7 +3039,7 @@ export function AdminConsole({
 
               <div className="space-y-3.5 xl:col-span-7">
                 <h2
-                  className="font-heading m-0 text-[17.5px] font-bold"
+                  className="font-editorial m-0 text-[17.5px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   Managed Telegram Channels ({communities.length})
@@ -2877,7 +3083,7 @@ export function AdminConsole({
                           </span>
                         </div>
                         <h3
-                          className="font-heading mt-2 mb-0.5 text-[16px] font-bold"
+                          className="font-editorial mt-2 mb-0.5 text-[16px] font-semibold"
                           style={{ color: "var(--text)" }}
                         >
                           {item.name}
@@ -2969,7 +3175,7 @@ export function AdminConsole({
               <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <div>
                   <h2
-                    className="font-heading m-0 text-[17.5px] font-bold"
+                    className="font-editorial m-0 text-[17.5px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Accounts &amp; Access Control ({filteredUsers.length})
@@ -3130,7 +3336,7 @@ export function AdminConsole({
                   />
                   <div>
                     <h2
-                      className="font-heading m-0 text-[17.5px] font-bold"
+                      className="font-editorial m-0 text-[17.5px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       Database &amp; Security Maintenance
@@ -3253,7 +3459,7 @@ export function AdminConsole({
                   />
                   <div>
                     <h2
-                      className="font-heading m-0 text-[17.5px] font-bold"
+                      className="font-editorial m-0 text-[17.5px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       Client Portal Copy &amp; Broadcast Settings

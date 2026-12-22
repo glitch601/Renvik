@@ -9,8 +9,11 @@ import {
   getFullWebinars,
   getPublicCourseCategories,
   getPublicWebinars,
+  type FullCourseCategory,
+  type PublicCourseCategory,
 } from "@/content/classes";
 import { getUserCourseProgress } from "@/lib/course-progress";
+import { getUserUnlockedItems } from "@/lib/payments/catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -47,9 +50,25 @@ export default async function CrashCourseModulePage({
   const learnerName = session?.user?.name || session?.user?.email || null;
   const learnerEmail = session?.user?.email || null;
 
-  const categories = isSignedIn
-    ? FULL_COURSE_CATEGORIES
-    : getPublicCourseCategories();
+  const unlocked = userId
+    ? await getUserUnlockedItems(userId)
+    : { moduleIds: new Set<string>(), courseIds: new Set<string>(), mentorshipIds: new Set<string>() };
+  const unlockedModuleIds = isAdmin
+    ? FULL_COURSE_CATEGORIES.filter((c) => c.isPaid).map((c) => c.id)
+    : Array.from(unlocked.moduleIds);
+  const unlockedModuleSet = new Set(unlockedModuleIds);
+
+  // Server-side paywall: never serialize paid full lesson content unless the user
+  // holds an active CourseEntitlement (or is an ADMIN).
+  const publicCats = getPublicCourseCategories();
+  const categories: readonly (FullCourseCategory | PublicCourseCategory)[] = isSignedIn
+    ? FULL_COURSE_CATEGORIES.map((cat) => {
+        if (!cat.isPaid || unlockedModuleSet.has(cat.id)) {
+          return cat;
+        }
+        return publicCats.find((p) => p.id === cat.id) ?? cat;
+      })
+    : publicCats;
 
   const matched = categories.find((c) => c.id === moduleId);
   if (!matched) {
@@ -80,6 +99,7 @@ export default async function CrashCourseModulePage({
         webinars={webinars}
         isSignedIn={isSignedIn}
         isAdmin={isAdmin}
+        unlockedModuleIds={unlockedModuleIds}
         learnerName={learnerName}
         learnerEmail={learnerEmail}
         initialProgress={progressResult?.snapshot ?? null}

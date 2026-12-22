@@ -277,7 +277,7 @@ export function ForexRecognitionBand() {
                   <div className="leading-tight">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className="font-heading text-[13px] font-extrabold tracking-[0.02em]"
+                        className="font-editorial text-[13px] font-semibold tracking-[0.02em]"
                         style={{ color: "var(--text)" }}
                       >
                         {fx.pair}
@@ -329,7 +329,7 @@ export function ForexRecognitionBand() {
                   >
                     {/* Firm Monogram Seal */}
                     <span
-                      className="font-heading flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[13px] font-extrabold tracking-[0.02em]"
+                      className="font-editorial flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[13px] font-semibold tracking-[0.02em]"
                       style={{
                         background: `linear-gradient(135deg, ${firm.accent}24, ${firm.accent}0E)`,
                         border: `1px solid ${firm.accent}45`,
@@ -342,7 +342,7 @@ export function ForexRecognitionBand() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className="font-heading truncate text-[13.5px] font-extrabold"
+                          className="font-editorial truncate text-[13.5px] font-semibold"
                           style={{ color: "var(--text)" }}
                         >
                           {firm.name}

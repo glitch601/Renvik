@@ -48,7 +48,7 @@ export function HeroKineticHeadline({
       <div className="min-h-[28px] flex-1">
         <p
           key={index}
-          className="text-carousel-enter font-heading m-0 text-[16px] font-bold sm:text-[18px]"
+          className="text-carousel-enter font-editorial m-0 text-[16px] font-semibold sm:text-[18px]"
           style={{ color: "var(--label)" }}
         >
           {active}
@@ -110,7 +110,7 @@ export function TextCarouselBanner({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <span
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -171,7 +171,7 @@ export function TextCarouselBanner({
           style={{ borderColor: "var(--label)" }}
         >
           <h2
-            className="font-heading m-0 text-[21px] leading-[1.24] font-extrabold tracking-[-0.02em] sm:text-[26px]"
+            className="font-editorial m-0 text-[21px] leading-[1.24] font-semibold tracking-[-0.02em] sm:text-[26px]"
             style={{ color: "var(--text)" }}
           >
             &ldquo;{slide.headline}&rdquo;

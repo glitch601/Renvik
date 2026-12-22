@@ -70,7 +70,7 @@ export function AdminLoginForm({ brandName }: { brandName: string }) {
 
       <div className="mb-2 flex justify-center">
         <span
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-bold tracking-[0.14em] uppercase"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-bold tracking-[0.18em] uppercase"
           style={{
             backgroundColor: "rgba(14, 165, 233, 0.14)",
             border: "1px solid var(--line)",
@@ -83,7 +83,7 @@ export function AdminLoginForm({ brandName }: { brandName: string }) {
       </div>
 
       <h1
-        className="font-heading mt-2 mb-0 text-center text-[22px] font-extrabold tracking-[-0.02em]"
+        className="font-editorial mt-2 mb-0 text-center text-[22px] font-semibold tracking-[-0.02em]"
         style={{ color: "var(--text)" }}
       >
         Administrator Sign In

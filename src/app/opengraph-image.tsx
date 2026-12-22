@@ -27,7 +27,7 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#091B1F",
+          backgroundColor: "#041522",
           backgroundImage:
             "radial-gradient(circle at 82% 18%, rgba(60,215,157,0.22), transparent 55%), radial-gradient(circle at 8% 92%, rgba(18,38,45,0.65), transparent 55%)",
           color: "#E8F1EE",

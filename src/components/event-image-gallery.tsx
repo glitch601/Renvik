@@ -60,7 +60,7 @@ export function EventImageGallery({
 
   return (
     <>
-      <div className={`group overflow-hidden bg-[#091B1F] ${className}`}>
+      <div className={`group overflow-hidden bg-[#041522] ${className}`}>
         <Image
           src={activeSrc}
           alt={
@@ -195,7 +195,7 @@ export function EventImageGallery({
                 <p className="m-0 text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#38BDF8]">
                   {badge} &bull; Photo {safeIndex + 1} of {photos.length}
                 </p>
-                <h3 className="font-heading m-0 truncate text-[15.5px] font-bold text-[#F1F5FF]">
+                <h3 className="font-editorial m-0 truncate text-[15.5px] font-semibold text-[#F1F5FF]">
                   {title}
                 </h3>
               </div>

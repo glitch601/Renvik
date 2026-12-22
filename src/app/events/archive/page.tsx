@@ -84,7 +84,7 @@ export default async function EventArchivePage() {
                       pastEv.isRebrandMilestone
                         ? {
                             backgroundColor: "#FBBF24",
-                            color: "#091B1F",
+                            color: "#041522",
                           }
                         : {
                             backgroundColor: "rgba(14, 165, 233, 0.85)",
@@ -128,7 +128,7 @@ export default async function EventArchivePage() {
               <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                 <div>
                   <h2
-                    className="font-heading m-0 text-[18.5px] font-extrabold leading-snug"
+                    className="font-editorial m-0 text-[18.5px] font-semibold leading-snug"
                     style={{ color: "var(--text)" }}
                   >
                     {pastEv.title}

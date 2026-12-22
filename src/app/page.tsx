@@ -3,6 +3,7 @@ import { getActiveContactChannels } from "@/lib/academy-content";
 import { SiteHeader } from "@/components/site-header";
 import { AcademyLanding } from "@/components/academy-landing";
 import { SiteFooter } from "@/components/seo-section";
+import { GuideLauncher } from "@/components/guide-launcher";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function HomePage() {
         contactChannels={contactChannels}
       />
       <SiteFooter contactChannels={contactChannels} />
+      <GuideLauncher />
     </div>
   );
 }

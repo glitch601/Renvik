@@ -110,7 +110,7 @@ export function HeroDynamicCopy({
 
       {/* Dynamic SEO & AI-Search Aligned Kinetic Headline */}
       <h1
-        className="font-heading mt-4 mb-0 font-extrabold tracking-[-0.03em]"
+        className="font-editorial mt-4 mb-0 font-semibold tracking-[-0.02em]"
         style={{
           fontSize: "clamp(30px, 3.55vw, 47px)",
           lineHeight: 1.08,
@@ -147,7 +147,7 @@ export function HeroDynamicCopy({
         <div className="min-h-[24px] flex-1">
           <p
             key={focusIndex}
-            className="text-carousel-enter font-heading m-0 text-[13.5px] font-bold sm:text-[14.5px]"
+            className="text-carousel-enter font-editorial m-0 text-[13.5px] font-semibold sm:text-[14.5px]"
             style={{ color: "var(--label)" }}
           >
             {activeFocus}
@@ -288,7 +288,7 @@ export function HeroDynamicCopy({
                 }}
               />
               <p
-                className="font-heading m-0 text-[18px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial m-0 text-[18px] font-semibold tracking-[-0.02em]"
                 style={{ color: isSpotlight ? "var(--label)" : "var(--text)" }}
               >
                 {stat.value}

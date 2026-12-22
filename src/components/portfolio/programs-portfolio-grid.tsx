@@ -25,14 +25,14 @@ export function ProgramsPortfolioGrid({
       {/* Editorial Section Header — No Filters */}
       <div className="max-w-[70ch]">
         <p
-          className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+          className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
           style={{ color: "var(--label)" }}
         >
           Featured Cohort Briefings &amp; Core Tracks
         </p>
         <h2
           id="programs-portfolio-heading"
-          className="font-heading mt-2 mb-2 text-[26px] leading-[1.15] font-extrabold tracking-[-0.025em] sm:text-[34px]"
+          className="font-editorial mt-2 mb-2 text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[34px]"
           style={{ color: "var(--text)" }}
         >
           Three Flagship Programs From First Chart to Prop-Firm Readiness
@@ -64,7 +64,7 @@ export function ProgramsPortfolioGrid({
             >
               {/* Photo Column */}
               <div
-                className={`relative min-h-[250px] w-full overflow-hidden rounded-[24px] bg-[#091B1F] sm:min-h-[310px] lg:col-span-6 lg:min-h-[380px] ${
+                className={`relative min-h-[250px] w-full overflow-hidden rounded-[24px] bg-[#041522] sm:min-h-[310px] lg:col-span-6 lg:min-h-[380px] ${
                   reverseOnDesktop ? "lg:order-2" : "lg:order-1"
                 }`}
                 style={{ border: "1px solid var(--line)" }}
@@ -136,7 +136,7 @@ export function ProgramsPortfolioGrid({
                 }`}
               >
                 {/* Article Dateline / Category */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-bold tracking-[0.14em] uppercase">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-bold tracking-[0.18em] uppercase">
                   <span style={{ color: "var(--label)" }}>
                     Feature {issueNumber} &bull; {prog.level}
                   </span>
@@ -144,7 +144,7 @@ export function ProgramsPortfolioGrid({
 
                 {/* Article Headline */}
                 <h3
-                  className="font-heading mt-2.5 mb-3 text-[22px] leading-[1.2] font-extrabold tracking-[-0.025em] sm:text-[26px]"
+                  className="font-editorial mt-2.5 mb-3 text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] sm:text-[26px]"
                   style={{ color: "var(--text)" }}
                 >
                   {prog.title}

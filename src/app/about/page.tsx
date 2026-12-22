@@ -146,25 +146,39 @@ export default async function AboutPage() {
             </h1>
 
             <p
-              className="mx-auto mt-5 mb-0 max-w-[62ch] text-[16.5px] leading-[1.7] sm:text-[18px]"
+              className="mx-auto mt-6 mb-0 max-w-[66ch] text-[17.5px] leading-[1.78] sm:text-[19px]"
               style={{ color: "var(--muted)" }}
             >
-              Founded in {FOUNDING_YEAR} as{" "}
-              <strong style={{ color: "var(--text)" }}>
+              Founded in{" "}
+              <span className="font-semibold" style={{ color: "var(--status)" }}>
+                {FOUNDING_YEAR}
+              </span>{" "}
+              as{" "}
+              <span className="font-semibold" style={{ color: "var(--text)" }}>
                 {LEGACY_BRAND_NAME}
-              </strong>{" "}
-              and rebranded in {REBRAND_YEAR} to{" "}
-              <strong style={{ color: "var(--text)" }}>{BRAND_NAME}</strong>, we
-              have mentored{" "}
-              <strong style={{ color: "var(--text)" }}>
+              </span>{" "}
+              and rebranded in{" "}
+              <span className="font-semibold" style={{ color: "var(--status)" }}>
+                {REBRAND_YEAR}
+              </span>{" "}
+              to{" "}
+              <span className="font-semibold" style={{ color: "var(--text)" }}>
+                {BRAND_NAME}
+              </span>
+              , we have mentored{" "}
+              <span className="font-medium" style={{ color: "var(--label)" }}>
                 100,000+ clients across Africa
-              </strong>{" "}
+              </span>{" "}
               and{" "}
-              <strong style={{ color: "var(--text)" }}>
+              <span className="font-medium" style={{ color: "var(--label)" }}>
                 100,000+ traders globally
-              </strong>{" "}
-              through personalised mentorship, institutional partnerships, and
-              structured market education.
+              </span>{" "}
+              through{" "}
+              <span className="font-medium" style={{ color: "var(--p1)" }}>
+                personalised mentorship, institutional partnerships, and
+                structured market education
+              </span>
+              .
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -205,7 +219,7 @@ export default async function AboutPage() {
                 <p
                   className="font-editorial mt-3 mb-0 font-semibold leading-none"
                   style={{
-                    color: "var(--text)",
+                    color: "var(--status)",
                     fontSize: "clamp(40px, 4vw, 56px)",
                   }}
                 >
@@ -247,7 +261,7 @@ export default async function AboutPage() {
                     )}
                     <div className="min-w-0">
                       <span
-                        className="font-heading block text-[14px] font-bold leading-tight"
+                        className="font-editorial block text-[14px] font-semibold leading-tight"
                         style={{ color: "var(--text)" }}
                       >
                         {platform.name}
@@ -327,14 +341,14 @@ export default async function AboutPage() {
                         className="absolute inset-0"
                         style={{
                           background:
-                            "linear-gradient(to top, rgba(9, 27, 31, 0.86) 0%, transparent 55%)",
+                            "linear-gradient(to top, rgba(4, 21, 34, 0.86) 0%, transparent 55%)",
                         }}
                       />
                       <figcaption className="absolute right-5 bottom-5 left-5">
-                        <span className="block text-[11px] font-bold tracking-[0.14em] uppercase text-[#4CE2AA]">
+                        <span className="block text-[11px] font-bold tracking-[0.18em] uppercase text-[#4CE2AA]">
                           {partner.name} &times; {BRAND_NAME}
                         </span>
-                        <span className="font-heading mt-1 block text-[15px] font-bold text-white">
+                        <span className="font-editorial mt-1 block text-[15px] font-semibold text-white">
                           {partner.imageCaption}
                         </span>
                       </figcaption>
@@ -407,26 +421,42 @@ export default async function AboutPage() {
               <p className="landing-eyebrow m-0">Our Mission &amp; Heritage</p>
               <h2
                 id="mission-heading"
-                className="font-editorial m-0 font-semibold leading-[1.1]"
+                className="font-editorial m-0 font-semibold leading-[1.06] tracking-[-0.02em]"
                 style={{
                   color: "var(--text)",
-                  fontSize: "clamp(30px, 3.4vw, 44px)",
+                  fontSize: "clamp(32px, 3.6vw, 48px)",
                 }}
               >
-                Practical mentorship built on risk discipline, not hype.
+                Practical mentorship built on{" "}
+                <em className="italic" style={{ color: "var(--label)" }}>
+                  risk discipline, not hype.
+                </em>
               </h2>
               <p
-                className="m-0 text-[16px] leading-[1.72]"
+                className="m-0 text-[17.5px] leading-[1.78] sm:text-[19px]"
                 style={{ color: "var(--muted)" }}
               >
-                What started in {FOUNDING_YEAR} as the{" "}
-                <strong style={{ color: "var(--text)" }}>
+                What started in{" "}
+                <span className="font-semibold" style={{ color: "var(--status)" }}>
+                  {FOUNDING_YEAR}
+                </span>{" "}
+                as{" "}
+                <span className="font-semibold" style={{ color: "var(--text)" }}>
                   {LEGACY_BRAND_NAME}
-                </strong>{" "}
+                </span>{" "}
                 has grown into{" "}
-                <strong style={{ color: "var(--text)" }}>{BRAND_NAME}</strong> —
-                guiding traders through structured market education, risk
-                management, and audited evaluation readiness.
+                <span className="font-semibold" style={{ color: "var(--text)" }}>
+                  {BRAND_NAME}
+                </span>{" "}
+                — guiding traders through{" "}
+                <span className="font-medium" style={{ color: "var(--p1)" }}>
+                  structured market education, risk management
+                </span>
+                , and{" "}
+                <span className="font-medium" style={{ color: "var(--label)" }}>
+                  audited evaluation readiness
+                </span>
+                .
               </p>
 
               <dl
@@ -436,7 +466,7 @@ export default async function AboutPage() {
                 <div className="pr-4">
                   <dd
                     className="font-editorial m-0 text-[30px] font-semibold leading-none sm:text-[36px]"
-                    style={{ color: "var(--text)" }}
+                    style={{ color: "var(--p1)" }}
                   >
                     100K+
                   </dd>
@@ -453,7 +483,7 @@ export default async function AboutPage() {
                 >
                   <dd
                     className="font-editorial m-0 text-[30px] font-semibold leading-none sm:text-[36px]"
-                    style={{ color: "var(--text)" }}
+                    style={{ color: "var(--label)" }}
                   >
                     100K+
                   </dd>
@@ -501,10 +531,10 @@ export default async function AboutPage() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(to top, rgba(9, 27, 31, 0.78) 0%, transparent 55%)",
+                      "linear-gradient(to top, rgba(4, 21, 34, 0.78) 0%, transparent 55%)",
                   }}
                 />
-                <p className="font-heading absolute right-5 bottom-4 left-5 m-0 text-[15px] font-bold text-white">
+                <p className="font-editorial absolute right-5 bottom-4 left-5 m-0 text-[15px] font-semibold text-white">
                   Zero Signals &middot; 100% Structured Trading Education
                 </p>
               </div>
@@ -538,11 +568,18 @@ export default async function AboutPage() {
                   </em>
                 </h2>
                 <p
-                  className="mt-3 mb-0 text-[15.5px] leading-[1.68]"
+                  className="mt-3 mb-0 text-[17.5px] leading-[1.78] sm:text-[19px]"
                   style={{ color: "var(--muted)" }}
                 >
-                  Three featured experiences from mentees who turned risk
-                  discipline into funded consistency.
+                  Three featured experiences from mentees who turned{" "}
+                  <span className="font-medium" style={{ color: "var(--p1)" }}>
+                    risk discipline
+                  </span>{" "}
+                  into{" "}
+                  <span className="font-medium" style={{ color: "var(--label)" }}>
+                    funded consistency
+                  </span>
+                  .
                 </p>
               </div>
 
@@ -575,13 +612,13 @@ export default async function AboutPage() {
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(to top, rgba(9, 27, 31, 0.84) 0%, transparent 58%)",
+                          "linear-gradient(to top, rgba(4, 21, 34, 0.84) 0%, transparent 58%)",
                       }}
                     />
                     <span
                       className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] uppercase"
                       style={{
-                        backgroundColor: "rgba(9, 27, 31, 0.84)",
+                        backgroundColor: "rgba(4, 21, 34, 0.84)",
                         color: "#3CD79D",
                         border: "1px solid rgba(60, 215, 157, 0.4)",
                       }}
@@ -631,7 +668,7 @@ export default async function AboutPage() {
                     >
                       <div>
                         <p
-                          className="font-heading m-0 text-[14.5px] font-bold"
+                          className="font-editorial m-0 text-[14.5px] font-semibold"
                           style={{ color: "var(--text)" }}
                         >
                           {article.name}
@@ -684,20 +721,30 @@ export default async function AboutPage() {
           >
             <p className="landing-eyebrow m-0">Join {BRAND_NAME}</p>
             <h2
-              className="font-editorial mx-auto mt-3 mb-0 max-w-[20ch] font-semibold leading-[1.08]"
+              className="font-editorial mx-auto mt-3 mb-0 max-w-[20ch] font-semibold leading-[1.06] tracking-[-0.02em]"
               style={{
                 color: "var(--text)",
-                fontSize: "clamp(28px, 3.6vw, 46px)",
+                fontSize: "clamp(30px, 3.8vw, 50px)",
               }}
             >
-              Ready to walk your trading journey with us?
+              Ready to walk your{" "}
+              <em className="italic" style={{ color: "var(--p1)" }}>
+                trading journey with us?
+              </em>
             </h2>
             <p
-              className="mx-auto mt-4 mb-0 max-w-[56ch] text-[15.5px] leading-[1.68]"
+              className="mx-auto mt-5 mb-0 max-w-[60ch] text-[17.5px] leading-[1.78] sm:text-[19px]"
               style={{ color: "var(--muted)" }}
             >
-              Create your free account to access structured lessons, risk labs,
-              live sessions, and FundedNext &amp; Deriv aligned mentorship.
+              Create your free account to access{" "}
+              <span className="font-medium" style={{ color: "var(--p1)" }}>
+                structured lessons, risk labs, live sessions
+              </span>
+              , and{" "}
+              <span className="font-medium" style={{ color: "var(--label)" }}>
+                FundedNext &amp; Deriv aligned mentorship
+              </span>
+              .
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
               <Link

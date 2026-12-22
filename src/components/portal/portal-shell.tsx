@@ -99,7 +99,7 @@ export function PortalShell<T extends string = string>({
               aria-hidden="true"
             />
             <span
-              className="text-[10.5px] font-bold tracking-[0.14em] uppercase"
+              className="text-[10.5px] font-bold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               {portalLabel}
@@ -125,7 +125,7 @@ export function PortalShell<T extends string = string>({
         {navGroups.map((group) => (
           <div key={group.group}>
             <p
-              className="m-0 mb-2 px-2.5 text-[10px] font-bold tracking-[0.16em] uppercase"
+              className="m-0 mb-2 px-2.5 text-[10px] font-bold tracking-[0.18em] uppercase"
               style={{ color: "var(--muted)" }}
             >
               {group.group}
@@ -340,7 +340,7 @@ export function PortalShell<T extends string = string>({
             </div>
             <div className="min-w-0">
               <h1
-                className="font-heading m-0 truncate text-[17px] font-extrabold tracking-[-0.02em] sm:text-[19px]"
+                className="font-editorial m-0 truncate text-[17px] font-semibold tracking-[-0.02em] sm:text-[19px]"
                 style={{ color: "var(--text)" }}
               >
                 {activeNavMeta.label}

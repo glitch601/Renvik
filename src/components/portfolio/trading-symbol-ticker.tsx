@@ -108,8 +108,8 @@ export function TradingSymbolTicker({
                 aria-hidden="true"
               />
               <span
-                className={`font-heading tracking-[0.03em] ${
-                  isProminent ? "font-extrabold" : "font-bold"
+                className={`font-editorial tracking-[0.03em] ${
+                  isProminent ? "font-semibold" : "font-semibold"
                 }`}
                 style={{ color: "var(--text)" }}
               >
@@ -161,7 +161,7 @@ export function TradingSymbolTicker({
                 className={`inline-flex shrink-0 items-center gap-2 uppercase ${
                   isProminent
                     ? "text-[12.5px] font-extrabold tracking-[0.09em]"
-                    : "text-[11px] font-semibold tracking-[0.14em]"
+                    : "text-[11px] font-semibold tracking-[0.18em]"
                 }`}
                 style={{ color: isProminent ? "var(--text)" : "var(--muted)" }}
               >

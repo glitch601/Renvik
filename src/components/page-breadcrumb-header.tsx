@@ -75,13 +75,16 @@ export function PageBreadcrumbHeader({
       <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[68ch]">
           <h1
-            className="font-heading m-0 text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px]"
-            style={{ color: "var(--text)" }}
+            className="font-editorial m-0 font-semibold leading-[1.06] tracking-[-0.02em]"
+            style={{
+              color: "var(--text)",
+              fontSize: "clamp(32px, 4vw, 50px)",
+            }}
           >
             {title}
           </h1>
           <p
-            className="mt-2.5 mb-0 text-[15px] leading-[1.6]"
+            className="mt-3.5 mb-0 text-[17.5px] leading-[1.76] sm:text-[18.5px]"
             style={{ color: "var(--muted)" }}
           >
             {description}

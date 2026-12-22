@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Send } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { getPublishedManagedCourses } from "@/lib/academy-content";
+import { getUserUnlockedItems } from "@/lib/payments/catalog";
 import { BRAND_NAME, CURRENT_TERMS_VERSION } from "@/lib/brand";
 import { SiteHeader } from "@/components/site-header";
 import { TermsGateModal } from "@/components/terms-gate-modal";
@@ -24,6 +25,13 @@ export default async function TracksPage() {
 
   const isSignedIn = Boolean(session?.user?.id);
   const isAdmin = session?.user?.role === "ADMIN";
+  const unlocked = session?.user?.id
+    ? await getUserUnlockedItems(session.user.id)
+    : {
+        moduleIds: new Set<string>(),
+        courseIds: new Set<string>(),
+        mentorshipIds: new Set<string>(),
+      };
 
   return (
     <div className="min-h-dvh">
@@ -103,7 +111,7 @@ export default async function TracksPage() {
                       {course.category}
                     </p>
                     <h2
-                      className="font-heading mt-1 mb-1.5 text-[17px] font-bold"
+                      className="font-editorial mt-1 mb-1.5 text-[17px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {course.title}
@@ -137,13 +145,62 @@ export default async function TracksPage() {
                     className="mt-4 flex flex-wrap gap-2 pt-4"
                     style={{ borderTop: "1px solid var(--line)" }}
                   >
-                    <Link
-                      href={isSignedIn ? course.targetUrl : "/auth#signup"}
-                      className="btn-primary h-9 flex-1 text-[12.5px] no-underline"
-                    >
-                      <span>{isSignedIn ? "Open Track" : "Enroll Free"}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                    {(() => {
+                      const isMentorship = course.productKind === "MENTORSHIP";
+                      const isUnlocked =
+                        isAdmin ||
+                        (isMentorship
+                          ? unlocked.mentorshipIds.has(course.id)
+                          : unlocked.courseIds.has(course.id));
+                      const priceUsd = (course.priceUsdCents / 100).toFixed(
+                        course.priceUsdCents % 100 === 0 ? 0 : 2,
+                      );
+                      const checkoutType = isMentorship
+                        ? "MENTORSHIP"
+                        : "MANAGED_COURSE";
+                      const intervalLabel =
+                        course.billingInterval === "MONTHLY"
+                          ? "/mo"
+                          : course.billingInterval === "QUARTERLY"
+                            ? "/qtr"
+                            : "";
+
+                      if (course.isPaid && course.priceUsdCents > 0 && !isUnlocked) {
+                        return (
+                          <Link
+                            href={
+                              isSignedIn
+                                ? `/checkout?type=${checkoutType}&id=${encodeURIComponent(course.id)}`
+                                : "/auth#signup"
+                            }
+                            className="btn-primary h-9 flex-1 text-[12.5px] no-underline"
+                          >
+                            <span>
+                              {isSignedIn
+                                ? `${isMentorship ? "Join Mentorship" : "Unlock"} ($${priceUsd}${intervalLabel})`
+                                : `Sign Up ($${priceUsd}${intervalLabel})`}
+                            </span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                        );
+                      }
+
+                      return (
+                        <Link
+                          href={isSignedIn ? course.targetUrl : "/auth#signup"}
+                          className="btn-primary h-9 flex-1 text-[12.5px] no-underline"
+                        >
+                          <span>
+                            {isSignedIn
+                              ? course.isPaid
+                                ? "Open Unlocked"
+                                : "Open Track"
+                              : "Enroll Free"}
+                          </span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      );
+                    })()}
                     {course.telegramUrl ? (
                       <a
                         href={course.telegramUrl}
@@ -164,7 +221,7 @@ export default async function TracksPage() {
         ) : (
           <div className="glass-card p-10 text-center">
             <h2
-              className="font-heading m-0 text-[19px] font-bold"
+              className="font-editorial m-0 text-[19px] font-semibold"
               style={{ color: "var(--text)" }}
             >
               No specialized tracks published yet

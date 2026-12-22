@@ -101,14 +101,14 @@ export function CrashCourseModulesPanel({
         <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
           <div className="min-w-0">
             <p
-              className="m-0 text-[11px] font-semibold tracking-[0.14em] uppercase"
+              className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               {CRASH_COURSE_META.code} · {CRASH_COURSE_META.totalModules} Module Folders ·{" "}
               {CRASH_COURSE_META.totalLessons} Lessons
             </p>
             <h3
-              className="font-heading mt-1 mb-0 text-[20px] font-bold leading-snug sm:text-[22px]"
+              className="font-editorial mt-1 mb-0 text-[20px] font-semibold leading-snug sm:text-[22px]"
               style={{ color: "var(--text)" }}
             >
               Basic Trading Industry Crash Course
@@ -345,7 +345,7 @@ export function CrashCourseModulesPanel({
                                 <div className="min-w-0">
                                   <div className="flex flex-wrap items-center gap-1.5">
                                     <h4
-                                      className="font-heading m-0 truncate text-[15px] font-extrabold leading-tight"
+                                      className="font-editorial m-0 truncate text-[15px] font-semibold leading-tight"
                                       style={{ color: "var(--text)" }}
                                     >
                                       {category.shortTitle}

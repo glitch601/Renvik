@@ -80,14 +80,14 @@ export function TermsGateModal({ termsVersion }: { termsVersion: string }) {
         </div>
 
         <p
-          className="mt-4 mb-0 text-center text-[11px] font-semibold tracking-[0.16em] uppercase"
+          className="mt-4 mb-0 text-center text-[11px] font-semibold tracking-[0.18em] uppercase"
           style={{ color: "var(--label)" }}
         >
           Action Required &middot; Version {termsVersion}
         </p>
         <h2
           id="terms-modal-title"
-          className="font-heading mt-2 mb-0 text-center text-[21px] font-extrabold tracking-[-0.02em]"
+          className="font-editorial mt-2 mb-0 text-center text-[21px] font-semibold tracking-[-0.02em]"
           style={{ color: "var(--text)" }}
         >
           Review Updated Terms

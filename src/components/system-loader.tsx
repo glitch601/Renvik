@@ -269,7 +269,7 @@ export function PageLoadingView() {
           <BrandLogo size="md" priority />
         </div>
         <p
-          className="font-heading mt-2.5 mb-0 text-[16px] font-bold tracking-[-0.015em]"
+          className="font-editorial mt-2.5 mb-0 text-[16px] font-semibold tracking-[-0.02em]"
           style={{ color: "var(--muted)" }}
         >
           Loading desk environment...

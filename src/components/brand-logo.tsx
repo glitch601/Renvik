@@ -96,7 +96,7 @@ export function BrandLogo({
     >
       <BrandMark size={cfg.markSize} priority={priority} />
       <span
-        className={`font-heading inline-flex items-baseline leading-none whitespace-nowrap ${cfg.textClass}`}
+        className={`font-editorial inline-flex items-baseline leading-none whitespace-nowrap ${cfg.textClass}`}
       >
         <span className="loader-tm-primary font-extrabold">{primary}</span>
         {secondary ? (

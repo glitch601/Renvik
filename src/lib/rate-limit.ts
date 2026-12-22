@@ -397,3 +397,102 @@ export async function consumeOtpVerifyRateLimit(
     retryAfterSeconds: 0,
   };
 }
+
+const SUPPORT_TICKET_HOURLY_LIMIT = 5;
+const SUPPORT_TICKET_WINDOW_SECONDS = 60 * 60;
+
+/** Caps support-ticket submissions per IP (5 per hour) to prevent spam. */
+export async function consumeSupportTicketLimit(
+  ip: string,
+): Promise<RateLimitResult> {
+  const key = `rl:support:ticket:${hashIdentifier(ip)}`;
+  const { count, ttl } = await incrementCounter(
+    key,
+    SUPPORT_TICKET_WINDOW_SECONDS,
+  );
+  if (count > SUPPORT_TICKET_HOURLY_LIMIT) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: ttl,
+      message:
+        "You have submitted several tickets recently. Please wait a while or email the support desk directly.",
+    };
+  }
+  return {
+    allowed: true,
+    remaining: SUPPORT_TICKET_HOURLY_LIMIT - count,
+    retryAfterSeconds: 0,
+  };
+}
+
+/** Caps checkout session creations per user+IP (12 per 10 minutes). */
+export async function consumeCheckoutRateLimit(
+  userId: string,
+  ip: string,
+): Promise<RateLimitResult> {
+  const key = `rl:pay:checkout:${hashIdentifier(`${userId}:${ip}`)}`;
+  const { count, ttl } = await incrementCounter(key, 10 * 60);
+  if (count > 12) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: ttl,
+      message: "Too many checkout attempts. Please wait a few minutes before trying again.",
+    };
+  }
+  return { allowed: true, remaining: 12 - count, retryAfterSeconds: 0 };
+}
+
+/** Caps manual receipt submissions per user+IP (10 per hour). */
+export async function consumeManualReceiptRateLimit(
+  userId: string,
+  ip: string,
+): Promise<RateLimitResult> {
+  const key = `rl:pay:manual:${hashIdentifier(`${userId}:${ip}`)}`;
+  const { count, ttl } = await incrementCounter(key, 60 * 60);
+  if (count > 10) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: ttl,
+      message: "Too many receipt submissions. Please wait before submitting again.",
+    };
+  }
+  return { allowed: true, remaining: 10 - count, retryAfterSeconds: 0 };
+}
+
+/** Caps payment verification polls per user+IP (30 per 5 minutes). */
+export async function consumePaymentVerifyRateLimit(
+  userId: string,
+  ip: string,
+): Promise<RateLimitResult> {
+  const key = `rl:pay:verify:${hashIdentifier(`${userId}:${ip}`)}`;
+  const { count, ttl } = await incrementCounter(key, 5 * 60);
+  if (count > 30) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: ttl,
+      message: "Too many verification checks. Please wait a moment.",
+    };
+  }
+  return { allowed: true, remaining: 30 - count, retryAfterSeconds: 0 };
+}
+
+/** Caps admin payment configuration mutations (25 per 10 minutes). */
+export async function consumeAdminPaymentConfigRateLimit(
+  adminId: string,
+): Promise<RateLimitResult> {
+  const key = `rl:admin:paycfg:${hashIdentifier(adminId)}`;
+  const { count, ttl } = await incrementCounter(key, 10 * 60);
+  if (count > 25) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: ttl,
+      message: "Too many payment configuration changes. Please pause briefly.",
+    };
+  }
+  return { allowed: true, remaining: 25 - count, retryAfterSeconds: 0 };
+}

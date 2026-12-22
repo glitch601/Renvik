@@ -24,13 +24,13 @@ export default async function TermsPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p
-                className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+                className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 Legal &middot; Version {CURRENT_TERMS_VERSION}
               </p>
               <h1
-                className="font-heading mt-2 mb-0 text-[28px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-2 mb-0 text-[28px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Terms of Use
@@ -46,55 +46,86 @@ export default async function TermsPage() {
             </div>
           </div>
 
-          <p className="mt-5 mb-0 text-[14.5px] leading-[1.65]" style={{ color: "var(--muted)" }}>
-            Welcome to {BRAND_NAME} (originally established in 2021 as the
-            African School of Forex). By creating an account or signing in, you
-            agree to these Terms of Use governing our global educational
-            classes, quantitative labs, hybrid summits, and study programs.
+          <p className="mt-5 mb-0 max-w-[68ch] text-[17.5px] leading-[1.78]" style={{ color: "var(--muted)" }}>
+            Welcome to{" "}
+            <span className="font-semibold" style={{ color: "var(--text)" }}>
+              {BRAND_NAME}
+            </span>{" "}
+            (originally established in{" "}
+            <span className="font-semibold" style={{ color: "var(--status)" }}>
+              2021
+            </span>{" "}
+            as the{" "}
+            <span className="font-semibold" style={{ color: "var(--text)" }}>
+              African School of Forex
+            </span>
+            ). By creating an account or signing in, you agree to these Terms of
+            Use governing our{" "}
+            <span className="font-medium" style={{ color: "var(--p1)" }}>
+              global educational classes, quantitative labs, hybrid summits, and
+              study programs
+            </span>
+            .
           </p>
 
           <div
-            className="mt-6 grid gap-5 pt-6 text-[14.5px] leading-[1.65] md:grid-cols-3"
+            className="mt-6 grid gap-5 pt-6 text-[15px] leading-[1.72] md:grid-cols-3"
             style={{ color: "var(--muted)", borderTop: "1px solid var(--line)" }}
           >
             <section
               className="rounded-2xl p-5"
               style={{ backgroundColor: "var(--input)", border: "1px solid var(--line)" }}
             >
-              <h2 className="font-heading mt-0 mb-2 text-[17px] font-bold" style={{ color: "var(--text)" }}>
-                1. Education Only
+              <h2 className="font-editorial mt-0 mb-2 text-[22px] font-semibold" style={{ color: "var(--p1)" }}>
+                <em className="italic">1. Education Only</em>
               </h2>
               <p className="m-0">
-                All materials, live sessions, and recordings are strictly for
-                educational purposes. {BRAND_NAME} does not provide financial
-                advice, personalized investment recommendations, trade signals, or
-                account management services.
+                All materials, live sessions, and recordings are strictly for{" "}
+                <span className="font-medium" style={{ color: "var(--p1)" }}>
+                  educational purposes
+                </span>
+                .{" "}
+                <span className="font-semibold" style={{ color: "var(--text)" }}>
+                  {BRAND_NAME}
+                </span>{" "}
+                does not provide financial advice, personalized investment
+                recommendations, trade signals, or account management services.
               </p>
             </section>
             <section
               className="rounded-2xl p-5"
               style={{ backgroundColor: "var(--input)", border: "1px solid var(--line)" }}
             >
-              <h2 className="font-heading mt-0 mb-2 text-[17px] font-bold" style={{ color: "var(--text)" }}>
-                2. Account Security
+              <h2 className="font-editorial mt-0 mb-2 text-[22px] font-semibold" style={{ color: "var(--label)" }}>
+                <em className="italic">2. Account Security</em>
               </h2>
               <p className="m-0">
                 You are responsible for keeping your login credentials private.
-                Accounts support up to 6 active device sessions; signing in on a
-                7th device automatically revokes the oldest session.
+                Accounts support up to{" "}
+                <span className="font-semibold" style={{ color: "var(--status)" }}>
+                  6 active device sessions
+                </span>
+                ; signing in on a{" "}
+                <span className="font-semibold" style={{ color: "var(--status)" }}>
+                  7th device
+                </span>{" "}
+                automatically revokes the oldest session.
               </p>
             </section>
             <section
               className="rounded-2xl p-5"
               style={{ backgroundColor: "var(--input)", border: "1px solid var(--line)" }}
             >
-              <h2 className="font-heading mt-0 mb-2 text-[17px] font-bold" style={{ color: "var(--text)" }}>
-                3. Updates to Terms
+              <h2 className="font-editorial mt-0 mb-2 text-[22px] font-semibold" style={{ color: "var(--status)" }}>
+                <em className="italic">3. Updates to Terms</em>
               </h2>
               <p className="m-0">
                 When these Terms are updated to a new version, you will be asked
-                to review and accept the updated version before continuing to use
-                your account.
+                to review and accept the{" "}
+                <span className="font-medium" style={{ color: "var(--label)" }}>
+                  updated version
+                </span>{" "}
+                before continuing to use your account.
               </p>
             </section>
           </div>

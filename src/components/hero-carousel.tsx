@@ -89,7 +89,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Trading education highlights"
-      className="hero-carousel-shell relative w-full overflow-hidden rounded-[28px] bg-[#091B1F]"
+      className="hero-carousel-shell relative w-full overflow-hidden rounded-[28px] bg-[#041522]"
       style={{ border: "1px solid var(--line)" }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -251,7 +251,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
           className="absolute right-0 bottom-0 left-0 z-30 p-6 sm:p-8"
         >
           <h2
-            className="font-heading m-0 max-w-[16ch] font-extrabold tracking-[-0.025em] text-[#F1F5FF]"
+            className="font-editorial m-0 max-w-[16ch] font-semibold tracking-[-0.02em] text-[#F1F5FF]"
             style={{
               fontSize: "clamp(28px, 3.2vw, 46px)",
               lineHeight: 1.06,

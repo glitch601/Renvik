@@ -224,13 +224,13 @@ export function OtpForm({
   return (
     <div>
       <p
-        className="m-0 text-center text-[11px] font-semibold tracking-[0.16em] uppercase"
+        className="m-0 text-center text-[11px] font-semibold tracking-[0.18em] uppercase"
         style={{ color: "var(--label)" }}
       >
         Verification
       </p>
       <h1
-        className="font-heading mt-2 mb-0 text-center text-[21px] font-extrabold tracking-[-0.02em]"
+        className="font-editorial mt-2 mb-0 text-center text-[21px] font-semibold tracking-[-0.02em]"
         style={{ color: "var(--text)" }}
       >
         Check Your Email

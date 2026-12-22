@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   Clock,
   Compass,
+  CreditCard,
   ExternalLink,
   FileText,
   GraduationCap,
@@ -49,6 +50,7 @@ import type {
 } from "@/lib/academy-content";
 import { EventImageGallery } from "@/components/event-image-gallery";
 import { PublicContactSocialsStrip } from "@/components/contact-socials-section";
+import { BillingReceiptsPanel } from "@/components/dashboard/billing-receipts-panel";
 import {
   PortalShell,
   type PortalNavGroup,
@@ -79,6 +81,7 @@ type StudentSection =
   | "courses"
   | "resources"
   | "certificate"
+  | "billing"
   | "events"
   | "telegram"
   | "contacts"
@@ -121,6 +124,7 @@ export function ClientDashboardHub({
   const validInitialSection: StudentSection =
     initialSection === "resources" ||
     initialSection === "certificate" ||
+    initialSection === "billing" ||
     initialSection === "courses" ||
     initialSection === "events" ||
     initialSection === "telegram" ||
@@ -186,6 +190,13 @@ export function ClientDashboardHub({
             "Track module mastery, performance & download your Award Certificate",
           icon: Award,
           badgeLabel: coursePercent >= 100 ? "Earned" : `${coursePercent}%`,
+        },
+        {
+          id: "billing",
+          label: "Billing & Receipts",
+          description:
+            "View unlocked paid courses, mentorship plans, and verified receipts",
+          icon: CreditCard,
         },
         {
           id: "events",
@@ -296,7 +307,7 @@ export function ClientDashboardHub({
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p
-              className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+              className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
@@ -304,7 +315,7 @@ export function ClientDashboardHub({
             </p>
             <h2
               id="dashboard-telegram-heading"
-              className="font-heading mt-1.5 mb-0 text-[22px] font-extrabold tracking-[-0.02em]"
+              className="font-editorial mt-1.5 mb-0 text-[22px] font-semibold tracking-[-0.02em]"
               style={{ color: "var(--text)" }}
             >
               Connect With Verified Community Channels
@@ -389,7 +400,7 @@ export function ClientDashboardHub({
                   </div>
 
                   <h3
-                    className="font-heading mt-3 mb-0.5 text-[16px] font-bold"
+                    className="font-editorial mt-3 mb-0.5 text-[16px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     {community.name}
@@ -475,7 +486,7 @@ export function ClientDashboardHub({
                 </span>
               </div>
               <h4
-                className="font-heading mt-1 mb-1 text-[17px] font-bold"
+                className="font-editorial mt-1 mb-1 text-[17px] font-semibold"
                 style={{ color: "var(--text)" }}
               >
                 <Link
@@ -586,14 +597,14 @@ export function ClientDashboardHub({
           <div className="flex flex-wrap items-end justify-between gap-2 pb-2">
             <div>
               <p
-                className="m-0 text-[11px] font-bold tracking-[0.16em] uppercase"
+                className="m-0 text-[11px] font-bold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 Free Core Curriculum · 5 Modules · 15 Lessons
               </p>
               <h2
                 id="portal-core-modules-heading"
-                className="font-heading mt-1 mb-0 text-[22px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-1 mb-0 text-[22px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Core Trading Crash Course
@@ -618,14 +629,14 @@ export function ClientDashboardHub({
           <div className="flex flex-wrap items-end justify-between gap-2 pb-2">
             <div>
               <p
-                className="m-0 text-[11px] font-bold tracking-[0.16em] uppercase"
+                className="m-0 text-[11px] font-bold tracking-[0.18em] uppercase"
                 style={{ color: "#C084FC" }}
               >
                 Optional Deep-Dives · ${ADVANCED_MODULE_PRICE_USD}.00 USD Per Module
               </p>
               <h2
                 id="portal-advanced-modules-heading"
-                className="font-heading mt-1 mb-0 text-[22px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-1 mb-0 text-[22px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Advanced Research &amp; Backtest Modules
@@ -642,7 +653,7 @@ export function ClientDashboardHub({
           <div className="flex flex-wrap items-end justify-between gap-2 pb-3 border-b" style={{ borderColor: "var(--line)" }}>
             <div>
               <p
-                className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+                className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -650,7 +661,7 @@ export function ClientDashboardHub({
               </p>
               <h3
                 id="managed-courses-heading"
-                className="font-heading mt-1 mb-0 text-[21px] font-extrabold"
+                className="font-editorial mt-1 mb-0 text-[21px] font-semibold"
                 style={{ color: "var(--text)" }}
               >
                 Additional Academy Courses Published by Admin
@@ -727,7 +738,7 @@ export function ClientDashboardHub({
                       {course.category}
                     </p>
                     <h4
-                      className="font-heading mt-1 mb-1.5 text-[18px] font-bold"
+                      className="font-editorial mt-1 mb-1.5 text-[18px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {course.title}
@@ -805,7 +816,7 @@ export function ClientDashboardHub({
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p
-              className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+              className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--status)" }}
             >
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
@@ -813,7 +824,7 @@ export function ClientDashboardHub({
             </p>
             <h2
               id="managed-events-heading"
-              className="font-heading mt-1 mb-0 text-[21px] font-extrabold"
+              className="font-editorial mt-1 mb-0 text-[21px] font-semibold"
               style={{ color: "var(--text)" }}
             >
               Live Workshops &amp; Meetups Published by Admin
@@ -862,7 +873,7 @@ export function ClientDashboardHub({
                       {ev.category} &bull; {ev.attendance}
                     </p>
                     <h4
-                      className="font-heading mt-1 mb-1.5 text-[17px] font-bold"
+                      className="font-editorial mt-1 mb-1.5 text-[17px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {ev.title}
@@ -1056,7 +1067,7 @@ export function ClientDashboardHub({
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <p
-                  className="m-0 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] uppercase"
+                  className="m-0 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
                   style={{ color: "var(--label)" }}
                 >
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1064,7 +1075,7 @@ export function ClientDashboardHub({
                 </p>
 
                 <h2
-                  className="font-heading mt-3 mb-0 font-extrabold tracking-[-0.03em]"
+                  className="font-editorial mt-3 mb-0 font-semibold tracking-[-0.02em]"
                   style={{
                     color: "var(--text)",
                     fontSize: "clamp(24px, 3vw, 38px)",
@@ -1158,7 +1169,7 @@ export function ClientDashboardHub({
                     className="cursor-pointer border-0 bg-transparent p-0 text-left"
                   >
                     <p
-                      className="font-heading m-0 text-[24px] font-extrabold"
+                      className="font-editorial m-0 text-[24px] font-semibold"
                       style={{ color: "var(--label)" }}
                     >
                       {FULL_COURSE_CATEGORIES.length + courses.length}
@@ -1177,7 +1188,7 @@ export function ClientDashboardHub({
                     className="cursor-pointer border-0 bg-transparent p-0 text-left"
                   >
                     <p
-                      className="font-heading m-0 text-[24px] font-extrabold"
+                      className="font-editorial m-0 text-[24px] font-semibold"
                       style={{ color: "var(--status)" }}
                     >
                       {events.length}
@@ -1197,14 +1208,14 @@ export function ClientDashboardHub({
           {/* Clean 3-Column Quick Access (no bordered card boxes) */}
           <section aria-labelledby="quick-paths-heading">
             <p
-              className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+              className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               Quick Access
             </p>
             <h2
               id="quick-paths-heading"
-              className="font-heading mt-1.5 mb-0 text-[22px] font-extrabold tracking-[-0.02em]"
+              className="font-editorial mt-1.5 mb-0 text-[22px] font-semibold tracking-[-0.02em]"
               style={{ color: "var(--text)" }}
             >
               Choose Your Direction in {brandName}
@@ -1218,7 +1229,7 @@ export function ClientDashboardHub({
                   aria-hidden="true"
                 />
                 <h3
-                  className="font-heading mt-3 mb-1.5 text-[17px] font-bold"
+                  className="font-editorial mt-3 mb-1.5 text-[17px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   Courses &amp; Advanced Modules
@@ -1248,7 +1259,7 @@ export function ClientDashboardHub({
                   aria-hidden="true"
                 />
                 <h3
-                  className="font-heading mt-3 mb-1.5 text-[17px] font-bold"
+                  className="font-editorial mt-3 mb-1.5 text-[17px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   Global Events &amp; Summits
@@ -1277,7 +1288,7 @@ export function ClientDashboardHub({
                   aria-hidden="true"
                 />
                 <h3
-                  className="font-heading mt-3 mb-1.5 text-[17px] font-bold"
+                  className="font-editorial mt-3 mb-1.5 text-[17px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   Telegram Communities
@@ -1318,7 +1329,7 @@ export function ClientDashboardHub({
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p
-                className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+                className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1326,7 +1337,7 @@ export function ClientDashboardHub({
               </p>
               <h2
                 id="portal-resources-heading"
-                className="font-heading mt-1.5 mb-0 text-[22px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-1.5 mb-0 text-[22px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Trading Notes, Charts &amp; Research Papers
@@ -1398,7 +1409,7 @@ export function ClientDashboardHub({
                     </span>
                   </div>
                   <h3
-                    className="font-heading mt-3 mb-1.5 text-[17px] font-bold"
+                    className="font-editorial mt-3 mb-1.5 text-[17px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     {res.title}
@@ -1460,7 +1471,7 @@ export function ClientDashboardHub({
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p
-                className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
+                className="m-0 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 <Award className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1468,7 +1479,7 @@ export function ClientDashboardHub({
               </p>
               <h2
                 id="portal-certificate-heading"
-                className="font-heading mt-1.5 mb-0 text-[22px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-1.5 mb-0 text-[22px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Course Progress &amp; Award Certificate
@@ -1526,7 +1537,7 @@ export function ClientDashboardHub({
               </p>
 
               <h3
-                className="font-heading mt-3 mb-2 text-[26px] font-extrabold tracking-[-0.02em] sm:text-[32px]"
+                className="font-editorial mt-3 mb-2 text-[26px] font-semibold tracking-[-0.02em] sm:text-[32px]"
                 style={{ color: "var(--text)" }}
               >
                 {displayName}
@@ -1603,7 +1614,7 @@ export function ClientDashboardHub({
                       </span>
                     </div>
                     <h4
-                      className="font-heading mt-2 mb-1 text-[16px] font-bold"
+                      className="font-editorial mt-2 mb-1 text-[16px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {cat.title}
@@ -1652,6 +1663,11 @@ export function ClientDashboardHub({
           </div>
         </section>
       ) : null}
+
+      {/* ====================================================================
+          SECTION: BILLING & RECEIPTS
+      ==================================================================== */}
+      {activeSection === "billing" ? <BillingReceiptsPanel /> : null}
 
       {/* ====================================================================
           SECTION 3: EVENTS & MEETUPS

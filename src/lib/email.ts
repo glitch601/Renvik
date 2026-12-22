@@ -599,3 +599,142 @@ export async function sendOtpEmail({
     ].join("\n"),
   );
 }
+
+export interface SendPaymentReceiptParams {
+  to: string;
+  name: string;
+  reference: string;
+  itemTitle: string;
+  amountFormatted: string;
+  provider: string;
+  receiptCode: string;
+  paidAt: string;
+}
+
+function buildPaymentReceiptHtml(params: SendPaymentReceiptParams): string {
+  const safeName = escapeHtml(params.name.trim() || "Trader");
+  const safeBrand = escapeHtml(BRAND_NAME);
+  const safeDomain = escapeHtml(BRAND_DOMAIN);
+  const safeSupport = escapeHtml(BRAND_EMAILS.support);
+  const safeRef = escapeHtml(params.reference);
+  const safeTitle = escapeHtml(params.itemTitle);
+  const safeAmount = escapeHtml(params.amountFormatted);
+  const safeProvider = escapeHtml(params.provider);
+  const safeReceipt = escapeHtml(params.receiptCode);
+  const safeDate = escapeHtml(
+    new Date(params.paidAt).toUTCString(),
+  );
+  const { primary, secondary } = getTrademarkWordmarkParts(BRAND_NAME);
+  const year = new Date().getUTCFullYear();
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Receipt ${safeRef}</title></head>
+<body style="margin:0;padding:0;background-color:#091B1F;color:#E8F1EE;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#091B1F;">
+    <tr>
+      <td align="center" style="padding:36px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:540px;width:100%;background-color:#12262D;border:1px solid #213E47;border-radius:12px;overflow:hidden;">
+          <tr><td style="height:3px;background-color:#22B582;background-image:linear-gradient(90deg,#22B582 0%,#3CD79D 50%,#22B582 100%);">&nbsp;</td></tr>
+          <tr>
+            <td style="padding:24px 32px 18px;border-bottom:1px solid #1C353D;">
+              <span style="font-size:15px;font-weight:800;letter-spacing:0.04em;color:#FFFFFF;">${escapeHtml(primary)}</span>
+              <span style="font-size:15px;font-weight:500;letter-spacing:0.04em;color:#E8F1EE;">&nbsp;${escapeHtml(secondary)}</span>
+              <sup style="font-size:8px;color:#A9C4BE;">&nbsp;TM</sup>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 32px;">
+              <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#3CD79D;">Payment Verified</p>
+              <h1 style="margin:0 0 12px;font-size:22px;font-weight:800;color:#E8F1EE;">Your receipt from ${safeBrand}</h1>
+              <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#A9C4BE;">Hi <strong style="color:#E8F1EE;">${safeName}</strong>, thank you for your purchase. Your access has been unlocked and recorded on your account.</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#091B1F;border:1px solid #2A5B52;border-radius:10px;padding:16px 20px;">
+                <tr><td style="padding:6px 0;font-size:13px;color:#84A3A0;">Item</td><td align="right" style="padding:6px 0;font-size:13px;font-weight:600;color:#E8F1EE;">${safeTitle}</td></tr>
+                <tr><td style="padding:6px 0;font-size:13px;color:#84A3A0;">Amount Paid</td><td align="right" style="padding:6px 0;font-size:14px;font-weight:700;color:#3CD79D;">${safeAmount}</td></tr>
+                <tr><td style="padding:6px 0;font-size:13px;color:#84A3A0;">Reference</td><td align="right" style="padding:6px 0;font-size:13px;font-family:monospace;color:#E8F1EE;">${safeRef}</td></tr>
+                <tr><td style="padding:6px 0;font-size:13px;color:#84A3A0;">Provider</td><td align="right" style="padding:6px 0;font-size:13px;color:#E8F1EE;">${safeProvider}</td></tr>
+                <tr><td style="padding:6px 0;font-size:13px;color:#84A3A0;">Receipt Code</td><td align="right" style="padding:6px 0;font-size:13px;font-family:monospace;color:#E8F1EE;">${safeReceipt}</td></tr>
+                <tr><td style="padding:6px 0;font-size:13px;color:#84A3A0;">Verified At</td><td align="right" style="padding:6px 0;font-size:12px;color:#A9C4BE;">${safeDate}</td></tr>
+              </table>
+              <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#84A3A0;">Keep this email for your records. Questions about billing? Reply or write to <a href="mailto:${safeSupport}" style="color:#3CD79D;text-decoration:none;">${safeSupport}</a>.</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 32px;background-color:#0B1E23;border-top:1px solid #1C353D;font-size:11px;color:#688885;">
+              ${safeBrand} &middot; ${safeDomain} &middot; Trading education only, not financial advice. &copy; ${year} ${safeBrand}.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+export async function sendPaymentReceiptEmail(
+  params: SendPaymentReceiptParams,
+): Promise<void> {
+  const provider = resolveEmailProvider();
+  if (provider === "console") {
+    console.info(
+      `[payments/receipt] DEV MODE receipt for ${params.to} | ${params.reference} | ${params.amountFormatted}`,
+    );
+    return;
+  }
+
+  const fromIdentity = resolveFromIdentity(provider);
+  const replyTo = env("EMAIL_REPLY_TO") || BRAND_EMAILS.support;
+  const subject = `Receipt ${params.reference} — ${BRAND_NAME}`;
+  const html = buildPaymentReceiptHtml(params);
+  const text = [
+    `${BRAND_TRADEMARK_UPPER}™ — PAYMENT RECEIPT`,
+    "",
+    `Hi ${params.name || "Trader"},`,
+    `Your payment has been verified and your access is unlocked.`,
+    "",
+    `Item: ${params.itemTitle}`,
+    `Amount Paid: ${params.amountFormatted}`,
+    `Reference: ${params.reference}`,
+    `Provider: ${params.provider}`,
+    `Receipt Code: ${params.receiptCode}`,
+    `Verified At: ${new Date(params.paidAt).toUTCString()}`,
+    "",
+    `Billing support: ${BRAND_EMAILS.support}`,
+  ].join("\n");
+
+  const headers: Record<string, string> = {
+    "Auto-Submitted": "auto-generated",
+    "X-Auto-Response-Suppress": "All",
+    "X-Entity-Ref-ID": crypto.randomUUID(),
+  };
+
+  if (provider === "resend") {
+    const apiKey = env("RESEND_API_KEY");
+    if (!apiKey) return;
+    const resend = new Resend(apiKey);
+    await resend.emails.send({
+      from: fromIdentity.header,
+      to: params.to,
+      subject,
+      html,
+      text,
+      headers,
+      ...(replyTo ? { replyTo } : {}),
+    });
+    return;
+  }
+
+  const { transporter } = await getSmtpTransporter();
+  await transporter.sendMail({
+    from: fromIdentity.name
+      ? { name: fromIdentity.name, address: fromIdentity.address }
+      : fromIdentity.address,
+    to: params.to,
+    subject,
+    html,
+    text,
+    headers,
+    ...(replyTo ? { replyTo } : {}),
+  });
+}

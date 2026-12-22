@@ -171,7 +171,7 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
             <div className="flex flex-col justify-between gap-6 px-1 py-2 lg:col-span-5">
               <div>
                 <p
-                  className="m-0 inline-flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.16em] uppercase"
+                  className="m-0 inline-flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.18em] uppercase"
                   style={{ color: "var(--label)" }}
                 >
                   <span
@@ -183,20 +183,37 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
                 </p>
 
                 <h1
-                  className="font-heading mt-4 m-0 text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[42px] xl:text-[46px]"
-                  style={{ color: "var(--text)" }}
+                  className="font-editorial mt-4 m-0 font-semibold leading-[1.05] tracking-[-0.02em]"
+                  style={{
+                    color: "var(--text)",
+                    fontSize: "clamp(34px, 4.2vw, 54px)",
+                  }}
                 >
-                  Learn at your own pace
+                  Learn at your{" "}
+                  <em className="italic" style={{ color: "var(--p1)" }}>
+                    own pace.
+                  </em>
                 </h1>
 
                 <p
-                  className="mt-3.5 mb-0 max-w-[48ch] text-[16px] leading-[1.65]"
+                  className="mt-4 mb-0 max-w-[48ch] text-[17.5px] leading-[1.78] sm:text-[18.5px]"
                   style={{ color: "var(--muted)" }}
                 >
-                  Build a strong foundation through structured learning
-                  programmes covering market structure, liquidity, risk
-                  management and trading strategies—with live webinars,
-                  practical trading sessions and guided mentorship.
+                  Build a strong foundation through{" "}
+                  <span className="font-semibold" style={{ color: "var(--text)" }}>
+                    structured learning programmes
+                  </span>{" "}
+                  covering{" "}
+                  <span className="font-medium" style={{ color: "var(--p1)" }}>
+                    market structure, liquidity, risk management and trading
+                    strategies
+                  </span>
+                  —with{" "}
+                  <span className="font-medium" style={{ color: "var(--label)" }}>
+                    live webinars, practical trading sessions and guided
+                    mentorship
+                  </span>
+                  .
                 </p>
 
                 {/* Highlight labels (blended, no card borders) */}
@@ -306,7 +323,7 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(9, 27, 31, 0.55) 0%, transparent 24%, transparent 88%, rgba(9, 27, 31, 0.35) 100%)",
+                    "linear-gradient(90deg, rgba(4, 21, 34, 0.55) 0%, transparent 24%, transparent 88%, rgba(4, 21, 34, 0.35) 100%)",
                 }}
               />
               <div
@@ -314,7 +331,7 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(to top, rgba(9, 27, 31, 0.62) 0%, rgba(9, 27, 31, 0.08) 32%, transparent 60%)",
+                    "linear-gradient(to top, rgba(4, 21, 34, 0.62) 0%, rgba(4, 21, 34, 0.08) 32%, transparent 60%)",
                 }}
               />
               {/* Subtle bottom-left desk label */}
@@ -322,7 +339,7 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
                 <span
                   className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11.5px] font-medium text-[#E8F1EE] backdrop-blur-md"
                   style={{
-                    backgroundColor: "rgba(9, 27, 31, 0.72)",
+                    backgroundColor: "rgba(4, 21, 34, 0.72)",
                   }}
                 >
                   <span
@@ -384,7 +401,7 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
                     </div>
 
                     <h3
-                      className="font-heading mt-5 mb-2 text-[22px] font-bold tracking-[-0.015em]"
+                      className="font-editorial mt-5 mb-2 text-[22px] font-semibold tracking-[-0.02em]"
                       style={{ color: "var(--text)" }}
                     >
                       {item.label}
@@ -450,14 +467,14 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p
-                className="m-0 text-[11.5px] font-bold tracking-[0.16em] uppercase"
+                className="m-0 text-[11.5px] font-bold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 Structured Curriculum · {CRASH_COURSE_META.totalModules} Modules · {CRASH_COURSE_META.totalLessons} Lessons
               </p>
               <h2
                 id="modules-index-heading"
-                className="font-heading mt-1.5 mb-0 text-[26px] font-extrabold tracking-[-0.025em] sm:text-[32px]"
+                className="font-editorial mt-1.5 mb-0 text-[26px] font-semibold tracking-[-0.02em] sm:text-[32px]"
                 style={{ color: "var(--text)" }}
               >
                 Crash Course Modules
@@ -549,7 +566,7 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
 
                     {/* Title */}
                     <h3
-                      className="font-heading mt-1.5 mb-2 text-[19px] font-extrabold leading-[1.25] tracking-[-0.015em]"
+                      className="font-editorial mt-1.5 mb-2 text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]"
                       style={{ color: "var(--text)" }}
                     >
                       <Link
@@ -685,7 +702,7 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
             <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-[58ch]">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-bold tracking-[0.14em] uppercase"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-bold tracking-[0.18em] uppercase"
                   style={{
                     backgroundColor: "rgba(252, 211, 77, 0.14)",
                     border: "1px solid rgba(252, 211, 77, 0.30)",
@@ -698,7 +715,7 @@ export default async function ClassesPage({ searchParams }: ClassesPageProps) {
 
                 <h2
                   id="prop-firm-programs-heading"
-                  className="font-heading mt-4 mb-2.5 text-[24px] leading-[1.18] font-extrabold tracking-[-0.025em] sm:text-[32px]"
+                  className="font-editorial mt-4 mb-2.5 text-[24px] leading-[1.18] font-semibold tracking-[-0.02em] sm:text-[32px]"
                   style={{ color: "var(--text)" }}
                 >
                   Mentorship &amp; Professional Development

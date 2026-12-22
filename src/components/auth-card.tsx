@@ -382,14 +382,14 @@ export function AuthCard({
             <BrandLogo size="xs" />
           </div>
           <p
-            className="m-0 text-center text-[10.5px] font-semibold tracking-[0.16em] uppercase"
+            className="m-0 text-center text-[10.5px] font-semibold tracking-[0.18em] uppercase"
             style={{ color: "var(--label)" }}
           >
             {isSignUp ? "Registration" : "Authentication"}
           </p>
 
           <h1
-            className="font-heading mt-1 mb-0 text-center text-[19px] font-extrabold tracking-[-0.02em] sm:text-[20px]"
+            className="font-editorial mt-1 mb-0 text-center text-[19px] font-semibold tracking-[-0.02em] sm:text-[20px]"
             style={{ color: "var(--text)" }}
           >
             {isSignUp ? "Create Your Account" : "Sign In to Your Account"}

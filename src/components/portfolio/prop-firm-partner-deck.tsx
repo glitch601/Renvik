@@ -131,7 +131,7 @@ export function PropFirmPartnerDeck({
 
           <h2
             id={`${sectionId}-heading`}
-            className="font-heading mt-4 mb-3 max-w-[28ch] text-[26px] leading-[1.15] font-extrabold tracking-[-0.025em] sm:text-[36px]"
+            className="font-editorial mt-4 mb-3 max-w-[28ch] text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[36px]"
             style={{ color: "var(--text)" }}
           >
             {title}
@@ -155,7 +155,7 @@ export function PropFirmPartnerDeck({
                 }}
               >
                 <p
-                  className="font-heading m-0 text-[28px] font-extrabold tracking-[-0.03em]"
+                  className="font-editorial m-0 text-[28px] font-semibold tracking-[-0.02em]"
                   style={{ color: "var(--label)" }}
                 >
                   {m.value}
@@ -209,7 +209,7 @@ export function PropFirmPartnerDeck({
                   )}
                 </div>
                 <h3
-                  className="font-heading m-0 text-[16px] font-bold"
+                  className="font-editorial m-0 text-[16px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   {pt.title}
@@ -233,13 +233,13 @@ export function PropFirmPartnerDeck({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p
-                className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+                className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 Advertising &amp; Brand Activation Formats
               </p>
               <h3
-                className="font-heading mt-1 mb-0 text-[22px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-1 mb-0 text-[22px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Built for Prop-Firm Interactions &amp; Conversion
@@ -308,7 +308,7 @@ export function PropFirmPartnerDeck({
               </div>
 
               <h4
-                className="font-heading mt-3 mb-1 text-[19px] font-extrabold"
+                className="font-editorial mt-3 mb-1 text-[19px] font-semibold"
                 style={{ color: "var(--text)" }}
               >
                 {selectedTier.name}
@@ -372,14 +372,14 @@ export function PropFirmPartnerDeck({
               aria-hidden="true"
             />
             <p
-              className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+              className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               Direct Commercial Desk
             </p>
           </div>
           <h3
-            className="font-heading mt-1.5 mb-2 text-[21px] font-extrabold tracking-[-0.02em]"
+            className="font-editorial mt-1.5 mb-2 text-[21px] font-semibold tracking-[-0.02em]"
             style={{ color: "var(--text)" }}
           >
             Request Media Kit &amp; Book an Activation

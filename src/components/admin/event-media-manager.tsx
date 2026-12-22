@@ -239,7 +239,7 @@ export function EventMediaManager({
 
       {/* Live Cover / Gallery Preview */}
       <div
-        className="relative h-[156px] w-full overflow-hidden rounded-xl bg-[#091B1F]"
+        className="relative h-[156px] w-full overflow-hidden rounded-xl bg-[#041522]"
         style={{ border: "1px solid var(--line)" }}
       >
         <Image
@@ -338,7 +338,7 @@ export function EventMediaManager({
           <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-[#38BDF8]">
             {badge || "Upcoming Event"} &bull; {category}
           </span>
-          <p className="font-heading m-0 truncate text-[14.5px] font-bold text-[#F1F5FF]">
+          <p className="font-editorial m-0 truncate text-[14.5px] font-semibold text-[#F1F5FF]">
             {title || "Event Title Preview"}
           </p>
         </div>
@@ -495,7 +495,7 @@ export function EventMediaManager({
             return (
               <div
                 key={`${photoUrl}-${idx}`}
-                className="group relative overflow-hidden rounded-lg bg-[#091B1F]"
+                className="group relative overflow-hidden rounded-lg bg-[#041522]"
                 style={{
                   border: isSelected
                     ? "2px solid var(--label)"

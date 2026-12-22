@@ -44,7 +44,7 @@ export function AcademicProgressionCarousel({
                   {stage.code}
                 </span>
                 <span
-                  className="font-heading font-bold"
+                  className="font-editorial font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   {stage.title}

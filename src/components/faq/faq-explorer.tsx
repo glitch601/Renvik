@@ -215,13 +215,13 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
                     </span>
                     <div className="space-y-1.5">
                       <span
-                        className="block text-[10.5px] font-bold tracking-[0.16em] uppercase"
+                        className="block text-[10.5px] font-bold tracking-[0.18em] uppercase"
                         style={{ color: "var(--label)" }}
                       >
                         {item.category}
                       </span>
                       <span
-                        className="font-heading block text-[16px] leading-[1.35] font-bold tracking-[-0.01em] transition-colors group-hover:text-[var(--label)] sm:text-[18px]"
+                        className="font-editorial block text-[16px] leading-[1.35] font-semibold tracking-[-0.01em] transition-colors group-hover:text-[var(--label)] sm:text-[18px]"
                         style={{ color: "var(--text)" }}
                       >
                         {item.question}

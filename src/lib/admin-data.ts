@@ -25,6 +25,9 @@ export async function getAdminManagementSnapshot() {
     recentWebinars,
     activeSessionsList,
     settingsRow,
+    completedPaymentsCount,
+    awaitingVerificationCount,
+    revenueAgg,
   ] = await Promise.all([
     prisma.user.count(),
     prisma.user.count({ where: { emailVerified: { not: null } } }),
@@ -102,6 +105,14 @@ export async function getAdminManagementSnapshot() {
       },
     }),
     prisma.systemSetting.findUnique({ where: { key: "global" } }),
+    prisma.paymentTransaction.count({ where: { status: "COMPLETED" } }).catch(() => 0),
+    prisma.paymentTransaction.count({ where: { status: "AWAITING_VERIFICATION" } }).catch(() => 0),
+    prisma.paymentTransaction
+      .aggregate({
+        where: { status: "COMPLETED" },
+        _sum: { usdEquivalentCents: true },
+      })
+      .catch(() => ({ _sum: { usdEquivalentCents: 0 } })),
   ]);
 
   const dbLatencyMs = Math.max(1, Date.now() - startedAt);
@@ -125,6 +136,9 @@ export async function getAdminManagementSnapshot() {
       totalEvents: events.length,
       publishedCourses: courses.filter((c) => c.isPublished).length,
       totalCourses: courses.length,
+      completedPayments: completedPaymentsCount,
+      awaitingVerificationPayments: awaitingVerificationCount,
+      totalRevenueUsdCents: revenueAgg._sum.usdEquivalentCents ?? 0,
       dbLatencyMs,
     },
     communities,

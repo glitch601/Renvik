@@ -63,13 +63,13 @@ export function RiskDisciplineCurveChart() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p
-            className="m-0 text-[10.5px] font-semibold tracking-[0.14em] uppercase"
+            className="m-0 text-[10.5px] font-semibold tracking-[0.18em] uppercase"
             style={{ color: "var(--label)" }}
           >
             Academic Risk Model
           </p>
           <p
-            className="font-heading mt-0.5 mb-0 text-[14.5px] font-bold"
+            className="font-editorial mt-0.5 mb-0 text-[14.5px] font-semibold"
             style={{ color: "var(--text)" }}
           >
             Structured Curriculum vs. Unstructured Trading
@@ -312,7 +312,7 @@ export function CurriculumDonutChart() {
         </svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
           <span
-            className="font-heading text-[22px] font-extrabold leading-none"
+            className="font-editorial text-[22px] font-semibold leading-none"
             style={{ color: "var(--text)" }}
           >
             40%
@@ -329,13 +329,13 @@ export function CurriculumDonutChart() {
       <div className="min-w-0 flex-1 space-y-3">
         <div>
           <p
-            className="m-0 text-[11px] font-semibold tracking-[0.14em] uppercase"
+            className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
             style={{ color: "var(--label)" }}
           >
             Syllabus Composition
           </p>
           <h3
-            className="font-heading mt-1 mb-0 text-[18px] font-bold"
+            className="font-editorial mt-1 mb-0 text-[18px] font-semibold"
             style={{ color: "var(--text)" }}
           >
             How Academic Hours Are Allocated
@@ -354,7 +354,7 @@ export function CurriculumDonutChart() {
                   />
                   {item.label}
                 </span>
-                <span className="font-heading font-bold" style={{ color: "var(--text)" }}>
+                <span className="font-editorial font-semibold" style={{ color: "var(--text)" }}>
                   {item.percent}%
                 </span>
               </div>
@@ -547,13 +547,13 @@ export function CohortReadinessChart() {
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <p
-              className="m-0 text-[10.5px] font-semibold tracking-[0.14em] uppercase"
+              className="m-0 text-[10.5px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               Auditable Academic Benchmarks
             </p>
             <h3
-              className="font-heading mt-1 mb-0 text-[18px] font-bold leading-snug sm:text-[19px]"
+              className="font-editorial mt-1 mb-0 text-[18px] font-semibold leading-snug sm:text-[19px]"
               style={{ color: "var(--text)" }}
             >
               Cohort Readiness Trajectory (Prop-Firm Rubric)
@@ -588,7 +588,7 @@ export function CohortReadinessChart() {
               T4 Composite
             </span>
             <span
-              className="font-heading mt-0.5 block text-[16px] font-extrabold leading-tight tabular-nums"
+              className="font-editorial mt-0.5 block text-[16px] font-semibold leading-tight tabular-nums"
               style={{ color: "var(--text)" }}
             >
               {finalComposite.toFixed(1)}%
@@ -609,7 +609,7 @@ export function CohortReadinessChart() {
               Eval Threshold
             </span>
             <span
-              className="font-heading mt-0.5 block text-[16px] font-extrabold leading-tight tabular-nums"
+              className="font-editorial mt-0.5 block text-[16px] font-semibold leading-tight tabular-nums"
               style={{ color: "#10B981" }}
             >
               ≥ {PROP_READINESS_THRESHOLD}%
@@ -630,7 +630,7 @@ export function CohortReadinessChart() {
               Risk Ceiling
             </span>
             <span
-              className="font-heading mt-0.5 block text-[16px] font-extrabold leading-tight tabular-nums"
+              className="font-editorial mt-0.5 block text-[16px] font-semibold leading-tight tabular-nums"
               style={{ color: "var(--label)" }}
             >
               ≤ 2.0%/d
@@ -1139,7 +1139,7 @@ export function CohortReadinessChart() {
                 {activeTerm.code}
               </span>
               <span
-                className="font-heading truncate text-[13.5px] font-bold"
+                className="font-editorial truncate text-[13.5px] font-semibold"
                 style={{ color: "var(--text)" }}
               >
                 {activeTerm.term} · {activeTerm.title}
@@ -1173,7 +1173,7 @@ export function CohortReadinessChart() {
                       {series.shortLabel}
                     </span>
                     <span
-                      className="font-heading font-bold tabular-nums"
+                      className="font-editorial font-semibold tabular-nums"
                       style={{
                         color:
                           gapToEval >= 0 ? "#10B981" : "var(--text)",

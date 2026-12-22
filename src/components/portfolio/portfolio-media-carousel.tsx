@@ -63,7 +63,7 @@ export function PortfolioMediaCarousel({
     <section
       aria-roledescription="carousel"
       aria-label={ariaLabel}
-      className="relative overflow-hidden rounded-[28px] bg-[#091B1F]"
+      className="relative overflow-hidden rounded-[28px] bg-[#041522]"
       style={{ border: "1px solid var(--line)" }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -131,7 +131,7 @@ export function PortfolioMediaCarousel({
         <div className="absolute top-4 right-4 left-4 z-30 flex flex-wrap items-center justify-between gap-3 sm:top-6 sm:right-6 sm:left-6">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className="rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] uppercase text-[#F1F5FF]"
+              className="rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] uppercase text-[#F1F5FF]"
               style={{
                 backgroundColor: "rgba(14, 165, 233, 0.26)",
                 border: "1px solid rgba(56, 189, 248, 0.45)",
@@ -234,7 +234,7 @@ export function PortfolioMediaCarousel({
           </div>
 
           <h2
-            className="font-heading m-0 max-w-[26ch] font-extrabold tracking-[-0.02em] text-[#F1F5FF]"
+            className="font-editorial m-0 max-w-[26ch] font-semibold tracking-[-0.02em] text-[#F1F5FF]"
             style={{
               fontSize: compact
                 ? "clamp(20px, 2vw, 28px)"

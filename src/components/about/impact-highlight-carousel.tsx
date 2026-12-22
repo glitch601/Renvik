@@ -132,7 +132,7 @@ export function ImpactHighlightCarousel({
           }}
         >
           <span
-            className="text-[11px] font-bold tracking-[0.14em] uppercase"
+            className="text-[11px] font-bold tracking-[0.18em] uppercase"
             style={{ color: "var(--status)" }}
           >
             {active.badge}
@@ -226,7 +226,7 @@ export function ImpactHighlightCarousel({
               </span>
               <span className="min-w-0">
                 <span
-                  className="font-heading block text-[15.5px] font-bold"
+                  className="font-editorial block text-[15.5px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   {item.metricValue}

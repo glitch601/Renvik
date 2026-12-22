@@ -254,13 +254,13 @@ export function HostedEventsCarousel({
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p
-              className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+              className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               Events Hosted
             </p>
             <h2
-              className="font-heading mt-1 mb-0 text-[22px] font-bold tracking-[-0.02em] sm:text-[26px]"
+              className="font-editorial mt-1 mb-0 text-[22px] font-semibold tracking-[-0.02em] sm:text-[26px]"
               style={{ color: "var(--text)" }}
             >
               Moments from past summits &amp; clinics
@@ -307,7 +307,7 @@ export function HostedEventsCarousel({
               }}
             >
               {/* Left Full-Bleed Image Stage */}
-              <div className="relative flex-1 overflow-hidden bg-[#091B1F]">
+              <div className="relative flex-1 overflow-hidden bg-[#041522]">
                 <Image
                   key={isCurrent ? `${slide.id}-${stepState.cycle}` : slide.id}
                   src={slide.imageUrl}
@@ -378,13 +378,13 @@ export function HostedEventsCarousel({
                     <div
                       className="mb-3.5 rounded-2xl px-4 py-3 sm:mb-4"
                       style={{
-                        backgroundColor: "rgba(9, 27, 31, 0.72)",
+                        backgroundColor: "rgba(4, 21, 34, 0.72)",
                         border: "1px solid rgba(255, 255, 255, 0.16)",
                         backdropFilter: "blur(10px)",
                         WebkitBackdropFilter: "blur(10px)",
                       }}
                     >
-                      <p className="font-heading m-0 line-clamp-1 text-[14.5px] font-bold text-[#FFFFFF] sm:text-[16px]">
+                      <p className="font-editorial m-0 line-clamp-1 text-[14.5px] font-semibold text-[#FFFFFF] sm:text-[16px]">
                         {slide.title}
                       </p>
                       <p className="mt-1 mb-0 line-clamp-2 text-[12px] leading-[1.5] text-[#D6E5DF]/90 sm:text-[12.5px]">
@@ -396,7 +396,7 @@ export function HostedEventsCarousel({
                   <div className="mb-3.5 grid grid-cols-3 gap-3 sm:mb-4">
                     {slide.stats.map((stat) => (
                       <div key={stat.label} className="min-w-0">
-                        <p className="font-heading m-0 truncate text-[19px] leading-tight font-extrabold tracking-[-0.02em] text-[#FFFFFF] sm:text-[24px] lg:text-[28px]">
+                        <p className="font-editorial m-0 truncate text-[19px] leading-tight font-semibold tracking-[-0.02em] text-[#FFFFFF] sm:text-[24px] lg:text-[28px]">
                           {stat.value}
                         </p>
                         <p className="mt-0.5 mb-0 truncate text-[10px] font-medium text-[#D6E5DF]/85 sm:text-[11.5px]">
@@ -459,7 +459,7 @@ export function HostedEventsCarousel({
 
                 {/* Bottom Bold Vertical Title */}
                 <span
-                  className="font-heading text-[24px] leading-none font-extrabold tracking-[-0.02em] text-[#FFFFFF] sm:text-[32px] lg:text-[38px]"
+                  className="font-editorial text-[24px] leading-none font-semibold tracking-[-0.02em] text-[#FFFFFF] sm:text-[32px] lg:text-[38px]"
                   style={{
                     writingMode: "vertical-rl",
                     transform: "rotate(180deg)",

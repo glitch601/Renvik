@@ -76,7 +76,7 @@ export default async function UpcomingEventsPage() {
                       {ev.category} &bull; {ev.attendance}
                     </p>
                     <h2
-                      className="font-heading mt-1 mb-2 text-[17.5px] font-bold"
+                      className="font-editorial mt-1 mb-2 text-[17.5px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {ev.title}
@@ -139,7 +139,7 @@ export default async function UpcomingEventsPage() {
         ) : (
           <div className="glass-card p-10 text-center">
             <h2
-              className="font-heading m-0 text-[19px] font-bold"
+              className="font-editorial m-0 text-[19px] font-semibold"
               style={{ color: "var(--text)" }}
             >
               No upcoming events posted yet

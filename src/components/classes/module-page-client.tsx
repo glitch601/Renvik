@@ -74,6 +74,7 @@ interface ModulePageClientProps {
   webinars: readonly AcademyWebinar[];
   isSignedIn: boolean;
   isAdmin?: boolean;
+  unlockedModuleIds?: readonly string[];
   learnerName: string | null;
   learnerEmail?: string | null;
   initialProgress: CourseProgressSnapshot | null;
@@ -87,6 +88,7 @@ export function ModulePageClient({
   webinars,
   isSignedIn,
   isAdmin = false,
+  unlockedModuleIds = [],
   learnerName,
   learnerEmail,
   initialProgress,
@@ -103,7 +105,10 @@ export function ModulePageClient({
   const [showStudyRecord, setShowStudyRecord] = useState(false);
   const [revealedAnswers, setRevealedAnswers] = useState<Record<string, boolean>>({});
   const [toastMessage, setToastMessage] = useState("");
-  const [unlockNoticeModule, setUnlockNoticeModule] = useState<CourseCategoryId | null>(null);
+  const unlockedSet = useMemo(
+    () => new Set(unlockedModuleIds),
+    [unlockedModuleIds],
+  );
 
   const activeCategory = useMemo(
     () => categories.find((c) => c.id === activeModuleId) ?? categories[0],
@@ -131,7 +136,6 @@ export function ModulePageClient({
       lessonId: initialLessonId,
     });
     setActiveLessonId(initialLessonId);
-    setUnlockNoticeModule(null);
   }
 
   useEffect(() => {
@@ -555,7 +559,7 @@ export function ModulePageClient({
               </span>
             </div>
             <h2
-              className="font-heading mt-1.5 mb-0 text-[20px] font-extrabold tracking-[-0.02em] sm:text-[22px]"
+              className="font-editorial mt-1.5 mb-0 text-[20px] font-semibold tracking-[-0.02em] sm:text-[22px]"
               style={{ color: "var(--text)" }}
             >
               {activeCategory.title}
@@ -658,69 +662,85 @@ export function ModulePageClient({
 
         {/* Paid Advanced Module Fee Banner ($2 USD / module) */}
         {activeCategory.isPaid ? (
-          <section
-            className="glass-card p-5 sm:p-6"
-            style={{
-              borderColor: "rgba(168, 85, 247, 0.4)",
-              background:
-                "linear-gradient(135deg, rgba(168, 85, 247, 0.10), rgba(14, 165, 233, 0.06))",
-            }}
-          >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
+          unlockedSet.has(activeCategory.id) ? (
+            <section
+              className="glass-card p-4 sm:p-5"
+              style={{
+                borderColor: "rgba(16, 185, 129, 0.4)",
+                background: "rgba(16, 185, 129, 0.08)",
+              }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <p
-                  className="m-0 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
-                  style={{ color: "#C084FC" }}
+                  className="m-0 inline-flex items-center gap-2 text-[13px] font-bold"
+                  style={{ color: "#10B981" }}
                 >
-                  <LockOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                  Advanced Topic · ${activeCategory.priceUsd}.00 USD One-Time
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  Advanced Module Unlocked — Full research-backed content active on your account.
                 </p>
-                <h3
-                  className="font-heading mt-1 mb-1 text-[17px] font-bold"
-                  style={{ color: "var(--text)" }}
+                <Link
+                  href="/dashboard?section=billing"
+                  className="text-[12px] font-semibold underline"
+                  style={{ color: "var(--label)" }}
                 >
-                  Unlock Research-Backed Deep Dive (${activeCategory.priceUsd} USD / Module)
-                </h3>
-                <p
-                  className="m-0 text-[13px] leading-[1.55]"
-                  style={{ color: "var(--muted)" }}
-                >
-                  Covers peer-reviewed studies, historical backtest audits, and
-                  institutional drawdown math. The 5 core crash course modules
-                  and completion certificate remain completely free.
-                </p>
+                  View Receipt
+                </Link>
               </div>
-              <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!isSignedIn) {
-                      handleRequestAuth("signup");
-                      return;
-                    }
-                    setUnlockNoticeModule(activeCategory.id);
-                    setToastMessage(
-                      `Module unlock ($${activeCategory.priceUsd} USD) noted — complete checkout when billing is enabled.`,
-                    );
-                  }}
-                  className="btn-primary h-10 px-5 text-[13px] whitespace-nowrap"
-                >
-                  {isSignedIn
-                    ? `Unlock for $${activeCategory.priceUsd}.00 USD`
-                    : `Sign Up to Enroll ($${activeCategory.priceUsd} USD)`}
-                </button>
-                {unlockNoticeModule === activeCategory.id ? (
+            </section>
+          ) : (
+            <section
+              className="glass-card p-5 sm:p-6"
+              style={{
+                borderColor: "rgba(168, 85, 247, 0.4)",
+                background:
+                  "linear-gradient(135deg, rgba(168, 85, 247, 0.10), rgba(14, 165, 233, 0.06))",
+              }}
+            >
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
                   <p
-                    className="m-0 max-w-[260px] text-right text-[11.5px]"
-                    style={{ color: "var(--label)" }}
+                    className="m-0 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
+                    style={{ color: "#C084FC" }}
                   >
-                    Demo preview unlocked for review. Live billing (card/M-Pesa)
-                    can be connected in Admin settings.
+                    <LockOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    Advanced Topic · ${activeCategory.priceUsd}.00 USD One-Time
                   </p>
-                ) : null}
+                  <h3
+                    className="font-editorial mt-1 mb-1 text-[17px] font-semibold"
+                    style={{ color: "var(--text)" }}
+                  >
+                    Unlock Research-Backed Deep Dive (${activeCategory.priceUsd} USD / Module)
+                  </h3>
+                  <p
+                    className="m-0 text-[13px] leading-[1.55]"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    Pay securely with Stripe, PayPal, Card, PesaLink, or M-Pesa.
+                    The 5 core crash course modules and completion certificate
+                    remain completely free.
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+                  {isSignedIn ? (
+                    <Link
+                      href={`/checkout?type=CRASH_COURSE_MODULE&id=${encodeURIComponent(activeCategory.id)}`}
+                      className="btn-primary h-10 px-5 text-[13px] no-underline whitespace-nowrap"
+                    >
+                      Unlock for ${activeCategory.priceUsd}.00 USD
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleRequestAuth("signup")}
+                      className="btn-primary h-10 px-5 text-[13px] whitespace-nowrap"
+                    >
+                      Sign Up to Unlock (${activeCategory.priceUsd} USD)
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )
         ) : null}
 
         {/* Active View: Module Overview OR Lesson Reader */}
@@ -762,7 +782,7 @@ export function ModulePageClient({
                           </span>
                         </div>
                         <h3
-                          className="font-heading mt-2 mb-1.5 text-[15.5px] font-bold leading-[1.35]"
+                          className="font-editorial mt-2 mb-1.5 text-[15.5px] font-semibold leading-[1.35]"
                           style={{ color: "var(--text)" }}
                         >
                           {lesson.title}
@@ -817,7 +837,7 @@ export function ModulePageClient({
             </div>
 
             <h2
-              className="font-heading mt-3 mb-4 text-[24px] font-extrabold tracking-[-0.02em] sm:text-[28px]"
+              className="font-editorial mt-3 mb-4 text-[24px] font-semibold tracking-[-0.02em] sm:text-[28px]"
               style={{ color: "var(--text)" }}
             >
               {activeLesson.title}
@@ -832,7 +852,7 @@ export function ModulePageClient({
               }}
             >
               <p
-                className="m-0 text-[11px] font-bold tracking-[0.14em] uppercase"
+                className="m-0 text-[11px] font-bold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 What You Will Learn
@@ -850,7 +870,7 @@ export function ModulePageClient({
                 {fullLesson.sections.map((section) => (
                   <section key={section.heading}>
                     <h3
-                      className="font-heading m-0 mb-2 text-[18px] font-bold"
+                      className="font-editorial m-0 mb-2 text-[18px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {section.heading}
@@ -880,14 +900,14 @@ export function ModulePageClient({
                   }}
                 >
                   <p
-                    className="m-0 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
+                    className="m-0 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
                     style={{ color: "var(--label)" }}
                   >
                     <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
                     Example · {fullLesson.practicalExample.label}
                   </p>
                   <h4
-                    className="font-heading mt-1.5 mb-1.5 text-[16px] font-bold"
+                    className="font-editorial mt-1.5 mb-1.5 text-[16px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     {fullLesson.practicalExample.title}
@@ -909,7 +929,7 @@ export function ModulePageClient({
                   }}
                 >
                   <h4
-                    className="font-heading m-0 mb-2.5 text-[15px] font-bold"
+                    className="font-editorial m-0 mb-2.5 text-[15px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Key Takeaways
@@ -941,7 +961,7 @@ export function ModulePageClient({
                   }}
                 >
                   <p
-                    className="m-0 text-[11px] font-bold tracking-[0.14em] uppercase"
+                    className="m-0 text-[11px] font-bold tracking-[0.18em] uppercase"
                     style={{ color: "var(--status)" }}
                   >
                     Quick Self-Check
@@ -1050,6 +1070,49 @@ export function ModulePageClient({
                   </div>
                 </div>
               </div>
+            ) : isSignedIn && activeCategory.isPaid && !unlockedSet.has(activeCategory.id) ? (
+              /* Signed-in but paid module locked */
+              <div className="space-y-4">
+                <p
+                  className="m-0 text-[14.5px] leading-[1.7]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  {activeLesson.briefIntro}
+                </p>
+                <div
+                  className="rounded-2xl p-6 text-center"
+                  style={{
+                    backgroundColor: "rgba(168, 85, 247, 0.08)",
+                    border: "1px dashed rgba(168, 85, 247, 0.45)",
+                  }}
+                >
+                  <Lock
+                    className="mx-auto h-7 w-7"
+                    style={{ color: "#C084FC" }}
+                    aria-hidden="true"
+                  />
+                  <h3
+                    className="font-editorial mt-3 mb-1.5 text-[17px] font-semibold"
+                    style={{ color: "var(--text)" }}
+                  >
+                    Unlock Module {activeCategory.moduleNumber} (${activeCategory.priceUsd}.00 USD)
+                  </h3>
+                  <p
+                    className="mx-auto mt-0 mb-5 max-w-[46ch] text-[13.5px]"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    Complete secure checkout using Stripe, PayPal, Card,
+                    PesaLink, or M-Pesa to unlock all full lessons in this
+                    advanced module.
+                  </p>
+                  <Link
+                    href={`/checkout?type=CRASH_COURSE_MODULE&id=${encodeURIComponent(activeCategory.id)}`}
+                    className="btn-primary h-10 px-6 text-[13.5px] no-underline"
+                  >
+                    Proceed to Secure Checkout (${activeCategory.priceUsd}.00 USD)
+                  </Link>
+                </div>
+              </div>
             ) : (
               /* Signed-out Read-Only Preview + Enroll CTA -> Portal */
               <div className="space-y-4">
@@ -1072,7 +1135,7 @@ export function ModulePageClient({
                     aria-hidden="true"
                   />
                   <h3
-                    className="font-heading mt-3 mb-1.5 text-[17px] font-bold"
+                    className="font-editorial mt-3 mb-1.5 text-[17px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     Sign Up or Sign In to Unlock Full Lessons &amp; Resources

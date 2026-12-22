@@ -104,12 +104,18 @@ export default async function StudentStoriesPage() {
               </em>
             </h1>
             <p
-              className="m-0 max-w-[64ch] text-[16px] leading-[1.7]"
+              className="m-0 max-w-[66ch] text-[17.5px] leading-[1.78] sm:text-[19px]"
               style={{ color: "var(--muted)" }}
             >
-              Full articles and verified reflections from students across Africa
-              and worldwide sharing what changed when they committed to risk
-              discipline, journaling, and structured mentorship.
+              Full articles and verified reflections from students across{" "}
+              <span className="font-medium" style={{ color: "var(--label)" }}>
+                Africa and worldwide
+              </span>{" "}
+              sharing what changed when they committed to{" "}
+              <span className="font-medium" style={{ color: "var(--p1)" }}>
+                risk discipline, journaling, and structured mentorship
+              </span>
+              .
             </p>
           </div>
 

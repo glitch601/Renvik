@@ -24,13 +24,13 @@ export default async function DisclaimerPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p
-                className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+                className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
                 style={{ color: "var(--label)" }}
               >
                 Risk Notice
               </p>
               <h1
-                className="font-heading mt-2 mb-0 text-[28px] font-extrabold tracking-[-0.02em]"
+                className="font-editorial mt-2 mb-0 text-[28px] font-semibold tracking-[-0.02em]"
                 style={{ color: "var(--text)" }}
               >
                 Risk Disclaimer
@@ -54,26 +54,40 @@ export default async function DisclaimerPage() {
               className="rounded-2xl p-5"
               style={{ backgroundColor: "var(--input)", border: "1px solid var(--line)" }}
             >
-              <h2 className="font-heading mt-0 mb-2 text-[16px] font-bold" style={{ color: "var(--text)" }}>
-                High Risk of Loss
+              <h2 className="font-editorial mt-0 mb-2 text-[22px] font-semibold" style={{ color: "var(--status)" }}>
+                <em className="italic">High Risk of Loss</em>
               </h2>
-              <p className="m-0">
-                Trading foreign exchange (forex), CFDs, and other leveraged
-                financial instruments carries a high level of risk and may not be
-                suitable for every individual. You can lose some or all of your
-                invested capital. Never trade money you cannot afford to lose.
+              <p className="m-0 text-[15px] leading-[1.72]">
+                Trading{" "}
+                <span className="font-medium" style={{ color: "var(--text)" }}>
+                  foreign exchange (forex), CFDs, and other leveraged financial
+                  instruments
+                </span>{" "}
+                carries a{" "}
+                <span className="font-semibold" style={{ color: "var(--status)" }}>
+                  high level of risk
+                </span>{" "}
+                and may not be suitable for every individual. You can lose some
+                or all of your invested capital. Never trade money you cannot
+                afford to lose.
               </p>
             </div>
             <div
               className="rounded-2xl p-5"
               style={{ backgroundColor: "var(--input)", border: "1px solid var(--line)" }}
             >
-              <h2 className="font-heading mt-0 mb-2 text-[16px] font-bold" style={{ color: "var(--text)" }}>
-                Educational Platform Only
+              <h2 className="font-editorial mt-0 mb-2 text-[22px] font-semibold" style={{ color: "var(--p1)" }}>
+                <em className="italic">Educational Platform Only</em>
               </h2>
-              <p className="m-0">
-                {BRAND_NAME} is an international educational platform only.
-                Nothing presented in our classes, webinars, global hybrid
+              <p className="m-0 text-[15px] leading-[1.72]">
+                <span className="font-semibold" style={{ color: "var(--text)" }}>
+                  {BRAND_NAME}
+                </span>{" "}
+                is an{" "}
+                <span className="font-medium" style={{ color: "var(--p1)" }}>
+                  international educational platform only
+                </span>
+                . Nothing presented in our classes, webinars, global hybrid
                 summits, AI journal audits, or study programs constitutes
                 financial, investment, legal, or tax advice, nor a
                 recommendation to buy or sell any financial instrument.
@@ -83,13 +97,19 @@ export default async function DisclaimerPage() {
               className="rounded-2xl p-5"
               style={{ backgroundColor: "var(--input)", border: "1px solid var(--line)" }}
             >
-              <h2 className="font-heading mt-0 mb-2 text-[16px] font-bold" style={{ color: "var(--text)" }}>
-                Illustrative Benchmarks
+              <h2 className="font-editorial mt-0 mb-2 text-[22px] font-semibold" style={{ color: "var(--label)" }}>
+                <em className="italic">Illustrative Benchmarks</em>
               </h2>
-              <p className="m-0">
-                Any charts, equity curves, or member stories displayed on this
-                site are illustrative only. Past performance is not indicative of
-                future results, and individual outcomes are not typical.
+              <p className="m-0 text-[15px] leading-[1.72]">
+                Any{" "}
+                <span className="font-medium" style={{ color: "var(--label)" }}>
+                  charts, equity curves, or member stories
+                </span>{" "}
+                displayed on this site are illustrative only.{" "}
+                <span className="font-medium" style={{ color: "var(--text)" }}>
+                  Past performance is not indicative of future results
+                </span>
+                , and individual outcomes are not typical.
               </p>
             </div>
           </div>

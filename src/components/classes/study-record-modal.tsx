@@ -96,7 +96,7 @@ export function StudyRecordModal({
         >
           <div>
             <p
-              className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase"
+              className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function StudyRecordModal({
             </p>
             <h2
               id="study-record-title"
-              className="font-heading mt-1.5 mb-0 text-[20px] font-extrabold tracking-[-0.02em]"
+              className="font-editorial mt-1.5 mb-0 text-[20px] font-semibold tracking-[-0.02em]"
               style={{ color: "var(--text)" }}
             >
               {learnerName} — Crash Course Study Log
@@ -161,7 +161,7 @@ export function StudyRecordModal({
                   {item.label}
                 </p>
                 <p
-                  className="font-heading mt-1 mb-0 text-[19px] font-extrabold"
+                  className="font-editorial mt-1 mb-0 text-[19px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   {item.value}
@@ -179,7 +179,7 @@ export function StudyRecordModal({
           {/* Milestones earned */}
           <div>
             <h3
-              className="font-heading m-0 mb-3 flex items-center gap-1.5 text-[14.5px] font-bold"
+              className="font-editorial m-0 mb-3 flex items-center gap-1.5 text-[14.5px] font-semibold"
               style={{ color: "var(--text)" }}
             >
               <Award className="h-4 w-4" style={{ color: "var(--status)" }} aria-hidden="true" />
@@ -238,7 +238,7 @@ export function StudyRecordModal({
           {/* Lesson-by-lesson audit table */}
           <div>
             <h3
-              className="font-heading m-0 mb-3 flex items-center gap-1.5 text-[14.5px] font-bold"
+              className="font-editorial m-0 mb-3 flex items-center gap-1.5 text-[14.5px] font-semibold"
               style={{ color: "var(--text)" }}
             >
               <Calendar className="h-4 w-4" style={{ color: "var(--label)" }} aria-hidden="true" />
@@ -328,7 +328,7 @@ export function StudyRecordModal({
           {reservedWebinars.length > 0 ? (
             <div>
               <h3
-                className="font-heading m-0 mb-2.5 flex items-center gap-1.5 text-[14.5px] font-bold"
+                className="font-editorial m-0 mb-2.5 flex items-center gap-1.5 text-[14.5px] font-semibold"
                 style={{ color: "var(--text)" }}
               >
                 <Video className="h-4 w-4" style={{ color: "var(--label)" }} aria-hidden="true" />

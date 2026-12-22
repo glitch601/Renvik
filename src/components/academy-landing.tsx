@@ -3,6 +3,9 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
+  Building2,
+  Globe2,
   HelpCircle,
   LifeBuoy,
   MapPin,
@@ -245,7 +248,7 @@ export function AcademyLanding({
       <section
         id="overview"
         aria-labelledby="hero-heading"
-        className="relative overflow-hidden"
+        className="relative flex min-h-[82dvh] items-center overflow-hidden"
         style={{ borderBottom: "1px solid var(--line)" }}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -261,7 +264,7 @@ export function AcademyLanding({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(125deg, rgba(19, 34, 53, 0.96) 0%, rgba(24, 43, 66, 0.88) 64%, rgba(43, 70, 102, 0.68) 100%)",
+                "linear-gradient(125deg, rgba(5, 22, 36, 0.96) 0%, rgba(6, 32, 48, 0.88) 64%, rgba(9, 78, 98, 0.68) 100%)",
             }}
           />
           <HeroCandlestickBackdrop />
@@ -269,54 +272,229 @@ export function AcademyLanding({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(19, 34, 53, 0.30) 0%, transparent 35%, rgba(19, 34, 53, 0.92) 100%)",
+                "linear-gradient(180deg, rgba(5, 22, 36, 0.30) 0%, transparent 35%, rgba(5, 22, 36, 0.92) 100%)",
             }}
           />
         </div>
 
-        <div className="relative mx-auto w-full max-w-[1400px] px-5 pt-20 pb-20 sm:px-8 lg:px-12 lg:pt-28 lg:pb-24">
-          <p className="landing-eyebrow m-0" style={{ color: "var(--label)" }}>
-            Education. Access. Opportunity.
-          </p>
+        <div className="relative w-full px-5 pt-20 pb-20 sm:px-8 lg:px-14 lg:pt-24 lg:pb-24 xl:px-20">
+          <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-12">
+            {/* Left: Editorial Headline, Ambassador Pills, Description & CTAs */}
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <p
+                  className="landing-eyebrow m-0 text-[12px]"
+                  style={{ color: "var(--label)" }}
+                >
+                  Education. Access. Opportunity.
+                </p>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold tracking-[0.06em] uppercase"
+                  style={{
+                    backgroundColor: "rgba(251, 191, 36, 0.14)",
+                    border: "1px solid rgba(251, 191, 36, 0.36)",
+                    color: "#FBBF24",
+                  }}
+                >
+                  <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  Official Brand Ambassador · FundedNext &amp; Deriv
+                </span>
+              </div>
 
-          <h1
-            id="hero-heading"
-            className="font-editorial mt-5 mb-0 max-w-[18ch] font-semibold tracking-[-0.02em] text-[#F4F9F7]"
-            style={{
-              fontSize: "clamp(42px, 5.4vw, 80px)",
-              lineHeight: 1.0,
-            }}
-          >
-            Where traders meet capital.{" "}
-            <em className="italic" style={{ color: "#34D399" }}>
-              And opportunities without borders.
-            </em>
-          </h1>
+              <h1
+                id="hero-heading"
+                className="font-editorial mt-6 mb-0 max-w-[16ch] font-semibold tracking-[-0.02em] text-[#F8FAFC]"
+                style={{
+                  fontSize: "clamp(52px, 6.2vw, 94px)",
+                  lineHeight: 0.98,
+                }}
+              >
+                The craft of trading.{" "}
+                <em className="italic" style={{ color: "#34D399" }}>
+                  Passed on.
+                </em>
+              </h1>
 
-          <p className="mt-6 mb-0 max-w-[58ch] text-[16px] leading-[1.7] text-[#CBD5E1]">
-            We connect traders to education, mentorship, funding opportunities
-            and industry partnerships, creating pathways to participate and
-            grow in the global financial markets.
-          </p>
+              <p className="mt-7 mb-0 max-w-[58ch] text-[18.5px] leading-[1.72] text-[#CBD5E1] sm:text-[21px]">
+                <span className="font-semibold text-[#F8FAFC]">
+                  Trader&apos;s Guild
+                </span>{" "}
+                develops the next generation of traders through{" "}
+                <span className="font-medium text-[#34D399]">
+                  personalised mentorship
+                </span>
+                ,{" "}
+                <span className="font-medium text-[#7DD3FC]">
+                  professional trading education
+                </span>{" "}
+                and access to the wider trading ecosystem.
+              </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#who-we-are"
-              className="btn-primary h-11 px-5 text-[14px] no-underline"
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <a
+                  href="#who-we-are"
+                  className="btn-primary h-12 px-7 text-[15px] no-underline"
+                >
+                  <span>Explore the Guild</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="#what-we-do"
+                  className="btn-secondary h-12 px-7 text-[15px] text-[#F8FAFC] no-underline hover:border-[#7DD3FC] hover:text-[#7DD3FC]"
+                  style={{
+                    borderColor: "rgba(125, 211, 252, 0.42)",
+                    backgroundColor: "rgba(5, 22, 36, 0.72)",
+                  }}
+                >
+                  Discover Opportunities
+                </a>
+              </div>
+
+              {/* Clean Agenda & Credibility Strip */}
+              <div
+                className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 pt-6 text-[13.5px] font-medium text-[#CBD5E1]"
+                style={{ borderTop: "1px solid rgba(148, 179, 214, 0.22)" }}
+              >
+                <span>
+                  <strong className="font-semibold text-[#FBBF24]">
+                    Est. {FOUNDING_YEAR}
+                  </strong>{" "}
+                  · 68+ Events Hosted
+                </span>
+                <span>
+                  <strong className="font-semibold text-[#34D399]">
+                    1-on-1
+                  </strong>{" "}
+                  Structured Mentorship
+                </span>
+                <span>
+                  <strong className="font-semibold text-[#7DD3FC]">
+                    Verified Bridge
+                  </strong>{" "}
+                  to Prop Firms &amp; Brokers
+                </span>
+              </div>
+            </div>
+
+            {/* Right: Official Brand Ambassadors & Institutional Bridge Card */}
+            <aside
+              aria-label="Official brand ambassador partnerships"
+              className="lg:col-span-5 lg:w-full lg:max-w-[490px] lg:justify-self-end"
             >
-              <span>Explore the Guild</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href="#what-we-do"
-              className="btn-secondary h-11 px-5 text-[14px] text-[#F8FAFC] no-underline hover:border-[#7DD3FC] hover:text-[#7DD3FC]"
-              style={{
-                borderColor: "rgba(125, 211, 252, 0.38)",
-                backgroundColor: "rgba(19, 34, 53, 0.65)",
-              }}
-            >
-              Discover Opportunities
-            </a>
+              <div
+                className="p-6 sm:p-8"
+                style={{
+                  backgroundColor: "rgba(15, 29, 46, 0.72)",
+                  border: "1px solid rgba(148, 179, 214, 0.24)",
+                  backdropFilter: "blur(14px)",
+                  WebkitBackdropFilter: "blur(14px)",
+                }}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
+                    style={{ color: "#FBBF24" }}
+                  >
+                    <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+                    Official Brand Ambassadors
+                  </span>
+                  <span
+                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold"
+                    style={{ color: "#34D399" }}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full bg-[#34D399]"
+                      aria-hidden="true"
+                    />
+                    Verified Partners
+                  </span>
+                </div>
+
+                <p className="mt-3 mb-0 text-[13.5px] leading-[1.6] text-[#CBD5E1]">
+                  Bridging disciplined traders with trusted global institutions
+                  for capital access and regulated market execution.
+                </p>
+
+                <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
+                  {/* FundedNext Ambassador Badge */}
+                  <div
+                    className="flex items-center justify-between gap-4 p-4"
+                    style={{
+                      backgroundColor: "rgba(5, 22, 36, 0.78)",
+                      border: "1px solid rgba(251, 191, 36, 0.30)",
+                    }}
+                  >
+                    <div className="min-w-0">
+                      <p className="m-0 text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#FBBF24]">
+                        Prop-Firm Partner
+                      </p>
+                      <p className="font-editorial mt-1 mb-0 text-[18px] font-semibold text-[#F8FAFC]">
+                        FundedNext
+                      </p>
+                      <p className="mt-0.5 mb-0 text-[12px] text-[#CBD5E1]">
+                        Third-Party Funding &amp; Evaluation Pathways
+                      </p>
+                    </div>
+                    <span
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center"
+                      style={{
+                        backgroundColor: "rgba(251, 191, 36, 0.14)",
+                        color: "#FBBF24",
+                      }}
+                    >
+                      <Building2 className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                  </div>
+
+                  {/* Deriv Ambassador Badge */}
+                  <div
+                    className="flex items-center justify-between gap-4 p-4"
+                    style={{
+                      backgroundColor: "rgba(5, 22, 36, 0.78)",
+                      border: "1px solid rgba(52, 211, 153, 0.30)",
+                    }}
+                  >
+                    <div className="min-w-0">
+                      <p className="m-0 text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#34D399]">
+                        Global Broker Partner
+                      </p>
+                      <p className="font-editorial mt-1 mb-0 text-[18px] font-semibold text-[#F8FAFC]">
+                        Deriv
+                      </p>
+                      <p className="mt-0.5 mb-0 text-[12px] text-[#CBD5E1]">
+                        Regulated Multi-Asset Market Access
+                      </p>
+                    </div>
+                    <span
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center"
+                      style={{
+                        backgroundColor: "rgba(52, 211, 153, 0.14)",
+                        color: "#34D399",
+                      }}
+                    >
+                      <Globe2 className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+
+                <div
+                  className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 text-[12.5px]"
+                  style={{ borderTop: "1px solid rgba(148, 179, 214, 0.18)" }}
+                >
+                  <span className="text-[#CBD5E1]">
+                    Est. {FOUNDING_YEAR} · Nairobi &amp; Cape Town Hubs
+                  </span>
+                  <Link
+                    href="/about#official-partners"
+                    className="inline-flex items-center gap-1 font-semibold no-underline hover:underline"
+                    style={{ color: "#7DD3FC" }}
+                  >
+                    <span>Partner credentials</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -334,112 +512,203 @@ export function AcademyLanding({
           className="scroll-mt-16"
           style={{ borderBottom: "1px solid var(--line)" }}
         >
-          <div className="w-full px-4 py-20 sm:px-6 lg:px-8 lg:py-24 xl:px-10">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-              {/* 2. Who We Are */}
-              <div className="lg:col-span-6">
-                <p className="landing-eyebrow m-0">Who we are</p>
-                <h2
-                  id="who-we-are-heading"
-                  className="font-editorial mt-3 mb-0 text-[34px] font-semibold leading-[1.06] tracking-[-0.02em] sm:text-[46px]"
-                  style={{ color: "var(--text)" }}
-                >
-                  Built on Experience.{" "}
-                  <em className="italic" style={{ color: "var(--label)" }}>
-                    Driven by Opportunity.
-                  </em>
-                </h2>
-                <div
-                  className="mt-5 space-y-4 text-[15px] leading-[1.72]"
-                  style={{ color: "var(--muted)" }}
-                >
-                  <p className="m-0">
-                    {BRAND_NAME} builds on a foundation established in{" "}
-                    {FOUNDING_YEAR} as {LEGACY_BRAND_NAME}. What began as a
-                    trading education initiative has evolved into a broader
-                    organisation focused on trader development, funding
-                    opportunities, community building and financial industry
-                    engagement.
-                  </p>
-                  <p className="m-0">
-                    In {REBRAND_YEAR}, we brought this experience together under
-                    one identity: {BRAND_NAME}.
-                  </p>
-                  <p className="m-0">
-                    Today, we work to bridge the gap between traders, financial
-                    markets and capital through education, strategic
-                    partnerships, mentorship and community development.
-                  </p>
-                </div>
-              </div>
-
-              {/* 3. Our Mission */}
-              <div
-                id="mission"
-                className="scroll-mt-16 lg:col-span-6 lg:border-l lg:pl-12"
-                style={{ borderColor: "var(--line)" }}
-              >
-                <p className="landing-eyebrow m-0">Our mission</p>
-                <h2
-                  className="font-editorial mt-3 mb-0 text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] sm:text-[38px]"
-                  style={{ color: "var(--text)" }}
-                >
-                  Making Financial Markets and Funding Opportunities More
-                  Accessible.
-                </h2>
-                <div
-                  className="mt-5 space-y-4 text-[15px] leading-[1.72]"
-                  style={{ color: "var(--muted)" }}
-                >
-                  <p className="m-0">
-                    We believe access to financial markets should be supported by
-                    knowledge, opportunity and meaningful industry connections.
-                  </p>
-                  <p className="m-0">
-                    Our mission is to connect aspiring and experienced traders
-                    with quality education, practical mentorship, funding
-                    opportunities and established industry participants. Through
-                    collaboration and community development, we aim to create
-                    pathways that help traders develop their skills, explore
-                    access to capital and participate more confidently in the
-                    global financial markets.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 4. Our Core Values */}
-            <div id="core-values" className="mt-16 scroll-mt-16">
-              <p className="landing-eyebrow m-0">Our core values</p>
-              <div className="arch-grid mt-6 grid md:grid-cols-3">
-                {CORE_VALUES.map((item, idx) => (
-                  <div
-                    key={item.title}
-                    className={`arch-cell arch-cell-hover p-7 sm:p-8 ${
-                      idx > 0 ? "border-t md:border-t-0 md:border-l" : ""
-                    }`}
+          <div className="w-full px-5 py-20 sm:px-8 lg:px-14 lg:py-24 xl:px-20">
+            <div className="w-full space-y-16">
+              {/* 2. Who We Are (Row 1 — Text left, blended community photo right) */}
+              <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+                <div className="max-w-[900px] lg:col-span-7">
+                  <p className="landing-eyebrow m-0">Who we are</p>
+                  <h2
+                    id="who-we-are-heading"
+                    className="font-editorial mt-3 mb-0 font-semibold leading-[1.04] tracking-[-0.02em]"
+                    style={{
+                      color: "var(--text)",
+                      fontSize: "clamp(36px, 4.2vw, 58px)",
+                    }}
                   >
-                    <h3
-                      className="font-editorial m-0 text-[24px] font-semibold"
-                      style={{ color: idx === 1 ? "var(--status)" : "var(--p1)" }}
-                    >
-                      {item.title}
-                    </h3>
-                    <p
-                      className="mt-3 mb-0 text-[14.5px] leading-[1.68]"
-                      style={{ color: "var(--muted)" }}
-                    >
-                      {item.body}
+                    Built on Experience.{" "}
+                    <em className="italic" style={{ color: "var(--p1)" }}>
+                      Driven by Opportunity.
+                    </em>
+                  </h2>
+                  <div
+                    className="mt-6 space-y-4 text-[17.5px] leading-[1.78] sm:text-[19px]"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    <p className="m-0">
+                      <span className="font-semibold" style={{ color: "var(--text)" }}>
+                        {BRAND_NAME}
+                      </span>{" "}
+                      builds on a foundation established in{" "}
+                      <span className="font-semibold" style={{ color: "var(--status)" }}>
+                        {FOUNDING_YEAR}
+                      </span>{" "}
+                      as{" "}
+                      <span className="font-semibold" style={{ color: "var(--text)" }}>
+                        {LEGACY_BRAND_NAME}
+                      </span>
+                      . What began as a trading education initiative has evolved
+                      into a broader organisation focused on{" "}
+                      <span className="font-medium" style={{ color: "var(--p1)" }}>
+                        trader development, funding opportunities, community
+                        building and financial industry engagement
+                      </span>
+                      .
+                    </p>
+                    <p className="m-0">
+                      In{" "}
+                      <span className="font-semibold" style={{ color: "var(--status)" }}>
+                        {REBRAND_YEAR}
+                      </span>
+                      , we brought this experience together under one identity:{" "}
+                      <span className="font-semibold" style={{ color: "var(--text)" }}>
+                        {BRAND_NAME}
+                      </span>
+                      .
+                    </p>
+                    <p className="m-0">
+                      Today, we work to{" "}
+                      <span className="font-medium" style={{ color: "var(--label)" }}>
+                        bridge the gap between traders, financial markets and
+                        capital
+                      </span>{" "}
+                      through education, strategic partnerships, mentorship and
+                      community development.
                     </p>
                   </div>
-                ))}
+                </div>
+
+                {/* Rounded Real Photo — 90% visibility with subtle linear-gradient blend */}
+                <div className="relative h-[300px] w-full overflow-hidden rounded-3xl sm:h-[360px] lg:col-span-5 lg:h-[420px]">
+                  <Image
+                    src="/images/events/growing-community.jpg"
+                    alt="Trader's Guild community delegates and experienced market participants gathered at a live educational summit"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-center opacity-90"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(5, 22, 36, 0.08) 0%, rgba(5, 22, 36, 0.14) 60%, rgba(5, 22, 36, 0.68) 100%)",
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* 3. Our Mission (Row 2 — Blended mentorship photo left, text right with inset margin) */}
+              <div
+                id="mission"
+                className="grid scroll-mt-16 items-center gap-10 pt-14 lg:grid-cols-12 lg:gap-14"
+                style={{ borderTop: "1px solid var(--line)" }}
+              >
+                {/* Rounded Real Photo — 90% visibility with subtle linear-gradient blend */}
+                <div className="relative order-2 h-[300px] w-full overflow-hidden rounded-3xl sm:h-[360px] lg:order-1 lg:col-span-5 lg:h-[420px]">
+                  <Image
+                    src="/images/programs/mentorship-roundtable.jpg"
+                    alt="Traders engaged in practical mentorship and market analysis around a roundtable"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-center opacity-90"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(5, 22, 36, 0.08) 0%, rgba(5, 22, 36, 0.14) 60%, rgba(5, 22, 36, 0.68) 100%)",
+                    }}
+                  />
+                </div>
+
+                <div className="order-1 max-w-[900px] lg:order-2 lg:col-span-7 lg:pl-14 xl:pl-24">
+                  <p className="landing-eyebrow m-0">Our mission</p>
+                  <h2
+                    className="font-editorial mt-3 mb-0 font-semibold leading-[1.06] tracking-[-0.02em]"
+                    style={{
+                      color: "var(--text)",
+                      fontSize: "clamp(34px, 3.8vw, 52px)",
+                    }}
+                  >
+                    Making Financial Markets and Funding Opportunities{" "}
+                    <em className="italic" style={{ color: "var(--label)" }}>
+                      More Accessible.
+                    </em>
+                  </h2>
+                  <div
+                    className="mt-6 space-y-4 text-[17.5px] leading-[1.78] sm:text-[19px]"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    <p className="m-0">
+                      We believe access to financial markets should be supported
+                      by{" "}
+                      <span className="font-medium" style={{ color: "var(--text)" }}>
+                        knowledge, opportunity and{" "}
+                      </span>
+                      <span className="font-medium" style={{ color: "var(--label)" }}>
+                        meaningful industry connections
+                      </span>
+                      .
+                    </p>
+                    <p className="m-0">
+                      Our mission is to connect aspiring and experienced traders
+                      with{" "}
+                      <span className="font-medium" style={{ color: "var(--p1)" }}>
+                        quality education, practical mentorship, funding
+                        opportunities
+                      </span>{" "}
+                      and{" "}
+                      <span className="font-medium" style={{ color: "var(--status)" }}>
+                        established industry participants
+                      </span>
+                      . Through collaboration and community development, we aim
+                      to create pathways that help traders develop their skills,{" "}
+                      <span className="font-medium" style={{ color: "var(--label)" }}>
+                        explore access to capital and participate more
+                        confidently
+                      </span>{" "}
+                      in the global financial markets.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* 4. Our Core Values (Row 3 — Borderless, blended with background) */}
+              <div
+                id="core-values"
+                className="scroll-mt-16 pt-14"
+                style={{ borderTop: "1px solid var(--line)" }}
+              >
+                <p className="landing-eyebrow m-0">Our core values</p>
+                <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-12">
+                  {CORE_VALUES.map((item, idx) => (
+                    <div key={item.title}>
+                      <h3
+                        className="font-editorial m-0 text-[28px] font-semibold leading-[1.12] tracking-[-0.02em]"
+                        style={{
+                          color: idx === 1 ? "var(--status)" : "var(--p1)",
+                        }}
+                      >
+                        <em className="italic">{item.title}</em>
+                      </h3>
+                      <p
+                        className="mt-3 mb-0 text-[15.5px] leading-[1.72]"
+                        style={{ color: "var(--muted)" }}
+                      >
+                        {item.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* ============================================================
-            5. WHAT WE DO — 3D Showcase Carousel + Support Strip
+            5. WHAT WE DO (TEXT & SLOGAN)
         ============================================================ */}
         <section
           id="what-we-do"
@@ -447,41 +716,87 @@ export function AcademyLanding({
           className="scroll-mt-16"
           style={{ borderBottom: "1px solid var(--line)" }}
         >
-          <div className="w-full px-4 py-20 sm:px-6 lg:px-8 lg:py-24 xl:px-10">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-[56ch]">
-                <p className="landing-eyebrow m-0">What we do</p>
-                <h2
-                  id="what-we-do-heading"
-                  className="font-editorial mt-3 mb-0 text-[34px] font-semibold leading-[1.08] tracking-[-0.015em] sm:text-[44px]"
-                  style={{ color: "var(--text)" }}
-                >
-                  Bridging traders with{" "}
-                  <em className="italic" style={{ color: "var(--label)" }}>
-                    verified markets &amp; capital.
-                  </em>
-                </h2>
-              </div>
-              <p
-                className="m-0 max-w-[54ch] text-[14.5px] leading-[1.65]"
-                style={{ color: "var(--muted)" }}
+          <div className="w-full px-5 py-20 sm:px-8 lg:px-14 lg:py-24 xl:px-20">
+            <div className="mx-auto max-w-[900px]">
+              <p className="landing-eyebrow m-0">What we do</p>
+              <h2
+                id="what-we-do-heading"
+                className="font-editorial mt-3 mb-0 font-semibold leading-[1.06] tracking-[-0.02em]"
+                style={{
+                  color: "var(--text)",
+                  fontSize: "clamp(36px, 4.2vw, 56px)",
+                }}
               >
-                From structured education and mentorship to bridging traders
-                with trusted third-party proprietary trading firms and regulated
-                brokerages—explore how we support your growth.
-              </p>
-            </div>
+                Bridging traders with{" "}
+                <em className="italic" style={{ color: "var(--label)" }}>
+                  verified markets &amp; capital.
+                </em>
+              </h2>
 
-            <div className="mt-10">
-              <HostedEventsCarousel
-                items={WHAT_WE_DO_SLIDES}
-                ariaLabel="What The Trader's Guild does"
-                showHeader={false}
-              />
+              <div className="mt-6 space-y-5">
+                <p
+                  className="m-0 text-[17.5px] leading-[1.78] sm:text-[19px]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  From{" "}
+                  <span className="font-medium" style={{ color: "var(--p1)" }}>
+                    structured education and mentorship
+                  </span>{" "}
+                  to{" "}
+                  <span className="font-medium" style={{ color: "var(--label)" }}>
+                    bridging traders with trusted third-party proprietary trading
+                    firms and regulated brokerages
+                  </span>
+                  —explore how we support your growth.
+                </p>
+
+                <div
+                  className="pt-5"
+                  style={{ borderTop: "1px solid var(--line)" }}
+                >
+                  <p
+                    className="font-editorial m-0 text-[24px] font-semibold sm:text-[26px]"
+                    style={{ color: "var(--status)" }}
+                  >
+                    <em className="italic">Craft Over Hype</em>
+                  </p>
+                  <p
+                    className="mt-2 mb-0 text-[16.5px] leading-[1.72] sm:text-[18px]"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    Trading isn&apos;t about shortcuts or following signals.
+                    It&apos;s about building{" "}
+                    <span className="font-medium" style={{ color: "var(--text)" }}>
+                      real skills through practice, discipline, and continuous
+                      improvement
+                    </span>
+                    .{" "}
+                    <span className="font-semibold" style={{ color: "var(--p1)" }}>
+                      Learn the craft. Own your trades.
+                    </span>
+                  </p>
+                </div>
+              </div>
             </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            5B. WHAT WE DO — 3D SHOWCASE CAROUSEL + SUPPORT STRIP
+        ============================================================ */}
+        <section
+          aria-label="Trader's Guild programmes and opportunities showcase"
+          style={{ borderBottom: "1px solid var(--line)" }}
+        >
+          <div className="w-full px-5 py-20 sm:px-8 lg:px-14 lg:py-24 xl:px-20">
+            <HostedEventsCarousel
+              items={WHAT_WE_DO_SLIDES}
+              ariaLabel="What The Trader's Guild does"
+              showHeader={false}
+            />
 
             <div
-              className="mt-6 flex flex-col items-start justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center"
+              className="mt-10 flex flex-col items-start justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center"
               style={{
                 border: "1px solid var(--line)",
                 backgroundColor: "var(--card)",
@@ -527,14 +842,17 @@ export function AcademyLanding({
           className="scroll-mt-16"
           style={{ borderBottom: "1px solid var(--line)" }}
         >
-          <div className="w-full px-4 py-20 sm:px-6 lg:px-8 lg:py-24 xl:px-10">
+          <div className="w-full px-5 py-20 sm:px-8 lg:px-14 lg:py-24 xl:px-20">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-6">
                 <p className="landing-eyebrow m-0">Our track record</p>
                 <h2
                   id="track-record-heading"
-                  className="font-editorial mt-3 mb-0 text-[34px] font-semibold leading-[1.08] tracking-[-0.015em] sm:text-[44px]"
-                  style={{ color: "var(--text)" }}
+                  className="font-editorial mt-3 mb-0 font-semibold leading-[1.05] tracking-[-0.02em]"
+                  style={{
+                    color: "var(--text)",
+                    fontSize: "clamp(36px, 4vw, 54px)",
+                  }}
                 >
                   Experience That Connects.{" "}
                   <em className="italic" style={{ color: "var(--label)" }}>
@@ -543,19 +861,28 @@ export function AcademyLanding({
                 </h2>
               </div>
               <div
-                className="space-y-3 text-[14.5px] leading-[1.7] lg:col-span-6"
+                className="space-y-4 text-[17.5px] leading-[1.78] sm:text-[19px] lg:col-span-6"
                 style={{ color: "var(--muted)" }}
               >
                 <p className="m-0">
-                  Since {FOUNDING_YEAR}, our journey has been shaped by
-                  consistent engagement in trading education, mentorship,
-                  industry partnerships and community development.
+                  Since{" "}
+                  <span className="font-semibold" style={{ color: "var(--status)" }}>
+                    {FOUNDING_YEAR}
+                  </span>
+                  , our journey has been shaped by consistent engagement in{" "}
+                  <span className="font-medium" style={{ color: "var(--p1)" }}>
+                    trading education, mentorship, industry partnerships and
+                    community development
+                  </span>
+                  .
                 </p>
                 <p className="m-0">
-                  From educational initiatives and large-scale trading events to
-                  physical community hubs and industry collaborations, our
-                  experience continues to shape how we connect traders with the
-                  wider financial ecosystem.
+                  From educational initiatives and large-scale trading events to{" "}
+                  <span className="font-medium" style={{ color: "var(--label)" }}>
+                    physical community hubs and industry collaborations
+                  </span>
+                  , our experience continues to shape how we connect traders
+                  with the wider financial ecosystem.
                 </p>
               </div>
             </div>
@@ -578,7 +905,7 @@ export function AcademyLanding({
                     {stat.value}
                   </dd>
                   <dt
-                    className="mt-2 text-[11px] font-semibold tracking-[0.14em] uppercase"
+                    className="mt-2 text-[11px] font-semibold tracking-[0.18em] uppercase"
                     style={{ color: "var(--muted)" }}
                   >
                     {stat.label}
@@ -598,14 +925,17 @@ export function AcademyLanding({
           className="scroll-mt-16"
           style={{ borderBottom: "1px solid var(--line)" }}
         >
-          <div className="w-full px-4 py-20 sm:px-6 lg:px-8 lg:py-24 xl:px-10">
+          <div className="w-full px-5 py-20 sm:px-8 lg:px-14 lg:py-24 xl:px-20">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
                 <p className="landing-eyebrow m-0">Industry partnerships</p>
                 <h2
                   id="partnerships-heading"
-                  className="font-editorial mt-3 mb-0 text-[34px] font-semibold leading-[1.08] tracking-[-0.015em] sm:text-[44px]"
-                  style={{ color: "var(--text)" }}
+                  className="font-editorial mt-3 mb-0 font-semibold leading-[1.05] tracking-[-0.02em]"
+                  style={{
+                    color: "var(--text)",
+                    fontSize: "clamp(36px, 4vw, 54px)",
+                  }}
                 >
                   Connecting Capital,{" "}
                   <em className="italic" style={{ color: "var(--label)" }}>
@@ -614,27 +944,34 @@ export function AcademyLanding({
                 </h2>
               </div>
               <div
-                className="space-y-4 text-[15px] leading-[1.7] lg:col-span-7"
+                className="space-y-4 text-[17.5px] leading-[1.78] sm:text-[19px] lg:col-span-7"
                 style={{ color: "var(--muted)" }}
               >
                 <p className="m-0">
-                  We collaborate with verified brokers, proprietary trading
-                  firms and financial industry organisations to build meaningful
-                  relationships between traders and the institutions shaping the
-                  financial markets.
+                  We collaborate with{" "}
+                  <span className="font-medium" style={{ color: "var(--status)" }}>
+                    verified brokers, proprietary trading firms and financial
+                    industry organisations
+                  </span>{" "}
+                  to build meaningful relationships between traders and the
+                  institutions shaping the financial markets.
                 </p>
                 <p className="m-0">
-                  Through strategic partnerships, community engagement,
-                  educational initiatives and industry events, we create
-                  opportunities for collaboration and long-term growth.
+                  Through{" "}
+                  <span className="font-medium" style={{ color: "var(--p1)" }}>
+                    strategic partnerships, community engagement, educational
+                    initiatives and industry events
+                  </span>
+                  , we create opportunities for collaboration and long-term
+                  growth.
                 </p>
                 <Link
                   href="/about#official-partners"
-                  className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold no-underline hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[15px] font-semibold no-underline hover:underline"
                   style={{ color: "var(--label)" }}
                 >
                   <span>Explore verified industry partnerships</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -654,8 +991,11 @@ export function AcademyLanding({
             <div id="approach" className="mt-16 scroll-mt-16">
               <p className="landing-eyebrow m-0">Our approach</p>
               <h3
-                className="font-editorial mt-2 mb-0 text-[30px] font-semibold leading-[1.12] sm:text-[38px]"
-                style={{ color: "var(--text)" }}
+                className="font-editorial mt-2 mb-0 font-semibold leading-[1.08] tracking-[-0.02em]"
+                style={{
+                  color: "var(--text)",
+                  fontSize: "clamp(32px, 3.6vw, 48px)",
+                }}
               >
                 Education. Access.{" "}
                 <em className="italic" style={{ color: "var(--label)" }}>
@@ -678,13 +1018,13 @@ export function AcademyLanding({
                       {item.step}
                     </span>
                     <h4
-                      className="font-editorial mt-3 mb-0 text-[26px] font-semibold"
+                      className="font-editorial mt-3 mb-0 text-[28px] font-semibold"
                       style={{ color: idx === 2 ? "var(--status)" : "var(--p1)" }}
                     >
-                      {item.title}
+                      <em className="italic">{item.title}</em>
                     </h4>
                     <p
-                      className="mt-3 mb-0 text-[14.5px] leading-[1.68]"
+                      className="mt-3 mb-0 text-[16px] leading-[1.72]"
                       style={{ color: "var(--muted)" }}
                     >
                       {item.body}
@@ -705,14 +1045,17 @@ export function AcademyLanding({
           className="scroll-mt-16"
           style={{ borderBottom: "1px solid var(--line)" }}
         >
-          <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+          <div className="w-full px-5 py-20 sm:px-8 lg:px-14 lg:py-24 xl:px-20">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
                 <p className="landing-eyebrow m-0">Our physical presence</p>
                 <h2
                   id="physical-presence-heading"
-                  className="font-editorial mt-3 mb-0 text-[34px] font-semibold leading-[1.08] tracking-[-0.015em] sm:text-[44px]"
-                  style={{ color: "var(--text)" }}
+                  className="font-editorial mt-3 mb-0 font-semibold leading-[1.05] tracking-[-0.02em]"
+                  style={{
+                    color: "var(--text)",
+                    fontSize: "clamp(36px, 4vw, 54px)",
+                  }}
                 >
                   Beyond Digital.{" "}
                   <em className="italic" style={{ color: "var(--label)" }}>
@@ -721,18 +1064,27 @@ export function AcademyLanding({
                 </h2>
               </div>
               <div
-                className="space-y-4 text-[15px] leading-[1.7] lg:col-span-7"
+                className="space-y-4 text-[17.5px] leading-[1.78] sm:text-[19px] lg:col-span-7"
                 style={{ color: "var(--muted)" }}
               >
                 <p className="m-0">
-                  {BRAND_NAME} maintains physical hubs in Kenya and South
-                  Africa, providing spaces for trader engagement, mentorship,
+                  <span className="font-semibold" style={{ color: "var(--text)" }}>
+                    {BRAND_NAME}
+                  </span>{" "}
+                  maintains physical hubs in{" "}
+                  <span className="font-medium" style={{ color: "var(--p1)" }}>
+                    Kenya and South Africa
+                  </span>
+                  , providing spaces for trader engagement, mentorship,
                   networking and educational activities.
                 </p>
                 <p className="m-0">
-                  Our physical locations bring traders and industry
-                  professionals together through in-person learning,
-                  collaboration and community development.
+                  Our physical locations bring{" "}
+                  <span className="font-medium" style={{ color: "var(--label)" }}>
+                    traders and industry professionals together
+                  </span>{" "}
+                  through in-person learning, collaboration and community
+                  development.
                 </p>
               </div>
             </div>
@@ -746,7 +1098,7 @@ export function AcademyLanding({
                   }`}
                 >
                   <p
-                    className="m-0 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] uppercase"
+                    className="m-0 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
                     style={{ color: idx === 0 ? "var(--p1)" : "var(--status)" }}
                   >
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -788,14 +1140,17 @@ export function AcademyLanding({
           className="scroll-mt-16"
           style={{ borderBottom: "1px solid var(--line)" }}
         >
-          <div className="w-full px-4 py-20 sm:px-6 lg:px-8 lg:py-24 xl:px-10">
+          <div className="w-full px-5 py-20 sm:px-8 lg:px-14 lg:py-24 xl:px-20">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-[58ch]">
+              <div className="max-w-[66ch]">
                 <p className="landing-eyebrow m-0">Events &amp; experiences</p>
                 <h2
                   id="events-heading"
-                  className="font-editorial mt-3 mb-0 text-[34px] font-semibold leading-[1.08] tracking-[-0.015em] sm:text-[44px]"
-                  style={{ color: "var(--text)" }}
+                  className="font-editorial mt-3 mb-0 font-semibold leading-[1.05] tracking-[-0.02em]"
+                  style={{
+                    color: "var(--text)",
+                    fontSize: "clamp(36px, 4vw, 54px)",
+                  }}
                 >
                   Where the Trading Community{" "}
                   <em className="italic" style={{ color: "var(--label)" }}>
@@ -803,13 +1158,20 @@ export function AcademyLanding({
                   </em>
                 </h2>
                 <p
-                  className="mt-4 mb-0 text-[15px] leading-[1.68]"
+                  className="mt-5 mb-0 text-[17.5px] leading-[1.78] sm:text-[19px]"
                   style={{ color: "var(--muted)" }}
                 >
-                  We bring the financial markets community together through
-                  educational events, trading seminars, workshops and industry
-                  experiences—creating opportunities to learn, connect with
-                  industry professionals, and explore funding pathways.
+                  We bring the financial markets community together through{" "}
+                  <span className="font-medium" style={{ color: "var(--p1)" }}>
+                    educational events, trading seminars, workshops and industry
+                    experiences
+                  </span>
+                  —creating opportunities to learn,{" "}
+                  <span className="font-medium" style={{ color: "var(--label)" }}>
+                    connect with industry professionals, and explore funding
+                    pathways
+                  </span>
+                  .
                 </p>
               </div>
 
@@ -841,12 +1203,12 @@ export function AcademyLanding({
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(9, 27, 31, 0.94) 0%, rgba(9, 27, 31, 0.45) 55%, rgba(9, 27, 31, 0.14) 100%)",
+                        "linear-gradient(to top, rgba(4, 21, 34, 0.94) 0%, rgba(4, 21, 34, 0.45) 55%, rgba(4, 21, 34, 0.14) 100%)",
                     }}
                   />
                   <figcaption className="absolute right-6 bottom-6 left-6">
                     <span
-                      className="text-[10.5px] font-bold tracking-[0.16em] uppercase"
+                      className="text-[10.5px] font-bold tracking-[0.18em] uppercase"
                       style={{ color: "#3CD79D" }}
                     >
                       {photo.tag}
@@ -881,26 +1243,42 @@ export function AcademyLanding({
           aria-labelledby="cta-heading"
           className="scroll-mt-16"
         >
-          <div className="flex w-full flex-col items-start justify-between gap-8 px-4 py-20 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-24 xl:px-10">
-            <div className="max-w-[58ch]">
+          <div className="flex w-full flex-col items-start justify-between gap-8 px-5 py-20 sm:px-8 lg:flex-row lg:items-center lg:px-14 lg:py-24 xl:px-20">
+            <div className="max-w-[66ch]">
               <p className="landing-eyebrow m-0">
                 Education. Access. Opportunity.
               </p>
               <h2
                 id="cta-heading"
-                className="font-editorial mt-3 mb-0 text-[38px] font-semibold leading-[1.06] tracking-[-0.02em] sm:text-[50px]"
-                style={{ color: "var(--text)" }}
+                className="font-editorial mt-3 mb-0 font-semibold leading-[1.05] tracking-[-0.02em]"
+                style={{
+                  color: "var(--text)",
+                  fontSize: "clamp(36px, 4.2vw, 56px)",
+                }}
               >
-                Your Next Opportunity Starts Here.
+                Your Next Opportunity{" "}
+                <em className="italic" style={{ color: "var(--p1)" }}>
+                  Starts Here.
+                </em>
               </h2>
               <p
-                className="mt-4 mb-0 text-[15px] leading-[1.68]"
+                className="mt-5 mb-0 text-[17.5px] leading-[1.78] sm:text-[19px]"
                 style={{ color: "var(--muted)" }}
               >
-                Whether you are developing your trading skills, exploring
-                funding opportunities or looking to connect with the financial
-                industry, {BRAND_NAME} provides a community built around
-                education, access and opportunity.
+                Whether you are{" "}
+                <span className="font-medium" style={{ color: "var(--p1)" }}>
+                  developing your trading skills
+                </span>
+                ,{" "}
+                <span className="font-medium" style={{ color: "var(--label)" }}>
+                  exploring funding opportunities
+                </span>{" "}
+                or looking to connect with the financial industry,{" "}
+                <span className="font-semibold" style={{ color: "var(--text)" }}>
+                  {BRAND_NAME}
+                </span>{" "}
+                provides a community built around education, access and
+                opportunity.
               </p>
             </div>
 

@@ -25,14 +25,14 @@ export function EventsPortfolioGrid({
       {/* Editorial Section Header — No Filters */}
       <div className="max-w-[70ch]">
         <p
-          className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+          className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
           style={{ color: "var(--label)" }}
         >
           Global Event Formats &amp; Sponsor Activations
         </p>
         <h2
           id="events-portfolio-heading"
-          className="font-heading mt-2 mb-2 text-[26px] leading-[1.15] font-extrabold tracking-[-0.025em] sm:text-[34px]"
+          className="font-editorial mt-2 mb-2 text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[34px]"
           style={{ color: "var(--text)" }}
         >
           Inside Our Three Signature International Event Formats
@@ -62,7 +62,7 @@ export function EventsPortfolioGrid({
             >
               {/* Photo Column */}
               <div
-                className={`relative min-h-[250px] w-full overflow-hidden rounded-[24px] bg-[#091B1F] sm:min-h-[310px] lg:col-span-6 lg:min-h-[380px] ${
+                className={`relative min-h-[250px] w-full overflow-hidden rounded-[24px] bg-[#041522] sm:min-h-[310px] lg:col-span-6 lg:min-h-[380px] ${
                   reverseOnDesktop ? "lg:order-2" : "lg:order-1"
                 }`}
                 style={{ border: "1px solid var(--line)" }}
@@ -134,7 +134,7 @@ export function EventsPortfolioGrid({
                 }`}
               >
                 {/* Article Dateline / Category */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-bold tracking-[0.14em] uppercase">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-bold tracking-[0.18em] uppercase">
                   <span style={{ color: "var(--label)" }}>
                     Event {issueNumber} &bull; {ev.category}
                   </span>
@@ -142,7 +142,7 @@ export function EventsPortfolioGrid({
 
                 {/* Article Headline */}
                 <h3
-                  className="font-heading mt-2.5 mb-3 text-[22px] leading-[1.2] font-extrabold tracking-[-0.025em] sm:text-[26px]"
+                  className="font-editorial mt-2.5 mb-3 text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] sm:text-[26px]"
                   style={{ color: "var(--text)" }}
                 >
                   {ev.title}

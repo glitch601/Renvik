@@ -231,7 +231,7 @@ export function WebinarsStudioClient({
 
               <div className="flex flex-1 flex-col p-5">
                 <h2
-                  className="font-heading m-0 text-[17px] font-bold leading-[1.35]"
+                  className="font-editorial m-0 text-[17px] font-semibold leading-[1.35]"
                   style={{ color: "var(--text)" }}
                 >
                   {webinar.title}
@@ -416,7 +416,7 @@ export function WebinarsStudioClient({
 
             <h2
               id="webinar-lock-title"
-              className="font-heading m-0 text-[21px] font-extrabold"
+              className="font-editorial m-0 text-[21px] font-semibold"
               style={{ color: "var(--text)" }}
             >
               Sign in to reserve your seat

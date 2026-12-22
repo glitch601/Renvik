@@ -199,7 +199,7 @@ export default async function CrashCoursePage() {
                   </div>
 
                   <h2
-                    className="font-heading mt-4 mb-2 text-[20px] font-bold tracking-[-0.015em]"
+                    className="font-editorial mt-4 mb-2 text-[20px] font-semibold tracking-[-0.02em]"
                     style={{ color: "var(--text)" }}
                   >
                     {cat.title}

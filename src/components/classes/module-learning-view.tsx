@@ -488,14 +488,14 @@ export function ModuleLearningView({
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p
-                  className="m-0 flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.14em] uppercase"
+                  className="m-0 flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.18em] uppercase"
                   style={{ color: "var(--label)" }}
                 >
                   <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   All {categories.length} Modules
                 </p>
                 <h2
-                  className="font-heading mt-0.5 mb-0 text-[15.5px] font-extrabold"
+                  className="font-editorial mt-0.5 mb-0 text-[15.5px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   Choose a Module
@@ -978,7 +978,7 @@ export function ModuleLearningView({
 
               {/* Tutorial Page Title */}
               <h1
-                className="font-heading mt-3 mb-0 text-[25px] font-extrabold leading-[1.2] tracking-[-0.025em] sm:text-[31px]"
+                className="font-editorial mt-3 mb-0 text-[25px] font-semibold leading-[1.2] tracking-[-0.02em] sm:text-[31px]"
                 style={{ color: "var(--text)" }}
               >
                 {activeLesson.title}
@@ -999,7 +999,7 @@ export function ModuleLearningView({
                 }}
               >
                 <p
-                  className="m-0 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
+                  className="m-0 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
                   style={{ color: "#10B981" }}
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1028,7 +1028,7 @@ export function ModuleLearningView({
                       }
                     >
                       <h2
-                        className="font-heading m-0 mb-2.5 text-[20px] font-extrabold tracking-[-0.015em]"
+                        className="font-editorial m-0 mb-2.5 text-[20px] font-semibold tracking-[-0.02em]"
                         style={{ color: "var(--text)" }}
                       >
                         {section.heading}
@@ -1070,14 +1070,14 @@ export function ModuleLearningView({
                     }}
                   >
                     <p
-                      className="m-0 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
+                      className="m-0 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
                       style={{ color: "var(--label)" }}
                     >
                       <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
                       Example · {fullLesson.practicalExample.label}
                     </p>
                     <h3
-                      className="font-heading mt-1.5 mb-3 text-[17px] font-extrabold"
+                      className="font-editorial mt-1.5 mb-3 text-[17px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {fullLesson.practicalExample.title}
@@ -1112,7 +1112,7 @@ export function ModuleLearningView({
                     }}
                   >
                     <p
-                      className="m-0 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
+                      className="m-0 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
                       style={{ color: "var(--status)" }}
                     >
                       <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1146,14 +1146,14 @@ export function ModuleLearningView({
                     }}
                   >
                     <p
-                      className="m-0 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
+                      className="m-0 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
                       style={{ color: "var(--label)" }}
                     >
                       <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
                       Test Yourself With Exercises
                     </p>
                     <h3
-                      className="font-heading mt-1.5 mb-2 text-[17.5px] font-extrabold"
+                      className="font-editorial mt-1.5 mb-2 text-[17.5px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       Quick Knowledge Check
@@ -1229,7 +1229,7 @@ export function ModuleLearningView({
                                   : "var(--card)",
                               color:
                                 currentSelfRating === "review"
-                                  ? "#091B1F"
+                                  ? "#041522"
                                   : "var(--text)",
                               border: `1px solid ${
                                 currentSelfRating === "review"
@@ -1340,7 +1340,7 @@ export function ModuleLearningView({
                 <div className="mt-7 space-y-6">
                   <section>
                     <h2
-                      className="font-heading m-0 mb-2 text-[18px] font-bold"
+                      className="font-editorial m-0 mb-2 text-[18px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       Topic Brief Intro (Read-Only Preview)
@@ -1372,7 +1372,7 @@ export function ModuleLearningView({
                       <Lock className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h3
-                      className="font-heading mt-3 mb-1.5 text-[18px] font-extrabold"
+                      className="font-editorial mt-3 mb-1.5 text-[18px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       Sign In to Unlock the Full Tutorial &amp; Interactive Sandbox
@@ -1429,7 +1429,7 @@ export function ModuleLearningView({
               </div>
 
               <h1
-                className="font-heading mt-3 mb-2 text-[26px] font-extrabold leading-[1.2] tracking-[-0.025em] sm:text-[32px]"
+                className="font-editorial mt-3 mb-2 text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] sm:text-[32px]"
                 style={{ color: "var(--text)" }}
               >
                 {activeCategory.title}
@@ -1534,7 +1534,7 @@ export function ModuleLearningView({
               {/* Structured Lesson Directory Inside Module */}
               <div className="mt-7">
                 <h2
-                  className="font-heading m-0 mb-3.5 text-[18px] font-extrabold"
+                  className="font-editorial m-0 mb-3.5 text-[18px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   Lessons in This Module
@@ -1595,7 +1595,7 @@ export function ModuleLearningView({
                               </span>
                             </div>
                             <h3
-                              className="font-heading mt-1 mb-1 text-[16px] font-bold"
+                              className="font-editorial mt-1 mb-1 text-[16px] font-semibold"
                               style={{ color: "var(--text)" }}
                             >
                               {lesson.title}

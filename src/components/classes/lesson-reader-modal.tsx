@@ -142,7 +142,7 @@ export function LessonReaderModal({
             </div>
             <h2
               id="lesson-modal-title"
-              className="font-heading mt-2 mb-0 text-[20px] font-extrabold tracking-[-0.02em] sm:text-[22px]"
+              className="font-editorial mt-2 mb-0 text-[20px] font-semibold tracking-[-0.02em] sm:text-[22px]"
               style={{ color: "var(--text)" }}
             >
               {lesson.title}
@@ -190,7 +190,7 @@ export function LessonReaderModal({
               {full.sections.map((section) => (
                 <section key={section.heading} className="space-y-2.5">
                   <h3
-                    className="font-heading m-0 text-[16.5px] font-bold"
+                    className="font-editorial m-0 text-[16.5px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     {section.heading}
@@ -227,14 +227,14 @@ export function LessonReaderModal({
                 }}
               >
                 <p
-                  className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase"
+                  className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
                   style={{ color: "var(--label)" }}
                 >
                   <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
                   {full.practicalExample.label}
                 </p>
                 <h4
-                  className="font-heading mt-1.5 mb-1.5 text-[15.5px] font-bold"
+                  className="font-editorial mt-1.5 mb-1.5 text-[15.5px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   {full.practicalExample.title}
@@ -256,7 +256,7 @@ export function LessonReaderModal({
                 }}
               >
                 <p
-                  className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase"
+                  className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
                   style={{ color: "#10B981" }}
                 >
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -291,7 +291,7 @@ export function LessonReaderModal({
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p
-                      className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase"
+                      className="m-0 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase"
                       style={{ color: "var(--status)" }}
                     >
                       <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -334,7 +334,7 @@ export function LessonReaderModal({
             <div className="mt-6 space-y-5">
               <div>
                 <p
-                  className="m-0 text-[11px] font-semibold tracking-[0.14em] uppercase"
+                  className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
                   style={{ color: "var(--muted)" }}
                 >
                   Topic Brief Intro (Read-Only)
@@ -366,7 +366,7 @@ export function LessonReaderModal({
                   <Lock className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3
-                  className="font-heading mt-3 mb-1.5 text-[17px] font-bold"
+                  className="font-editorial mt-3 mb-1.5 text-[17px] font-semibold"
                   style={{ color: "var(--text)" }}
                 >
                   Sign In to Unlock Full Lesson &amp; Progress Tracking

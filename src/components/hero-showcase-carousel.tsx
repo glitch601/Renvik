@@ -44,7 +44,7 @@ export function HeroShowcaseCarousel({
     <section
       aria-roledescription="carousel"
       aria-label={`${BRAND_NAME} multi-asset execution charts, global rebrand summit, prop-firm desk progression, and alumni milestones`}
-      className="group relative h-[400px] w-full overflow-hidden rounded-[28px] bg-[#091B1F] shadow-xl sm:h-[480px] lg:h-[540px] 2xl:h-[600px]"
+      className="group relative h-[400px] w-full overflow-hidden rounded-[28px] bg-[#041522] shadow-xl sm:h-[480px] lg:h-[540px] 2xl:h-[600px]"
       style={{ border: "1px solid var(--line)" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -177,7 +177,7 @@ export function HeroShowcaseCarousel({
                 >
                   {slide.kicker}
                 </p>
-                <p className="font-heading mt-1 mb-0 text-[15px] font-bold leading-snug tracking-[-0.01em] text-[#F1F5FF] sm:text-[16.5px]">
+                <p className="font-editorial mt-1 mb-0 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#F1F5FF] sm:text-[16.5px]">
                   {slide.title}
                 </p>
                 <p className="mt-1 mb-0 text-[12px] leading-[1.45] text-[#E2E8F0]/85 sm:text-[12.5px]">

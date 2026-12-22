@@ -170,7 +170,7 @@ function BasicsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             Contract Exposure
           </p>
-          <p className="font-heading mt-1 mb-0 text-[17px] font-extrabold" style={{ color: "var(--text)" }}>
+          <p className="font-editorial mt-1 mb-0 text-[17px] font-semibold" style={{ color: "var(--text)" }}>
             {units.toLocaleString()} units
           </p>
         </div>
@@ -178,7 +178,7 @@ function BasicsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             Value Per Pip
           </p>
-          <p className="font-heading mt-1 mb-0 text-[17px] font-extrabold" style={{ color: "var(--label)" }}>
+          <p className="font-editorial mt-1 mb-0 text-[17px] font-semibold" style={{ color: "var(--label)" }}>
             ${pipValue.toFixed(2)} / pip
           </p>
         </div>
@@ -186,7 +186,7 @@ function BasicsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             Planned Stop-Loss Risk
           </p>
-          <p className="font-heading mt-1 mb-0 text-[17px] font-extrabold" style={{ color: "#10B981" }}>
+          <p className="font-editorial mt-1 mb-0 text-[17px] font-semibold" style={{ color: "#10B981" }}>
             ${dollarRisk.toFixed(2)}
           </p>
         </div>
@@ -267,7 +267,7 @@ function PropFirmsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             Phase 1 Target
           </p>
-          <p className="font-heading mt-1 mb-0 text-[16px] font-extrabold" style={{ color: "var(--text)" }}>
+          <p className="font-editorial mt-1 mb-0 text-[16px] font-semibold" style={{ color: "var(--text)" }}>
             {phase1Pct}% (${phase1Dollars.toLocaleString()})
           </p>
           <p className="m-0 text-[11px]" style={{ color: "var(--muted)" }}>
@@ -278,7 +278,7 @@ function PropFirmsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             Daily Loss Limit
           </p>
-          <p className="font-heading mt-1 mb-0 text-[16px] font-extrabold" style={{ color: "var(--status)" }}>
+          <p className="font-editorial mt-1 mb-0 text-[16px] font-semibold" style={{ color: "var(--status)" }}>
             {dailyLossPct}% (${((accountSize * dailyLossPct) / 100).toLocaleString()})
           </p>
           <p className="m-0 text-[11px]" style={{ color: "var(--muted)" }}>
@@ -289,7 +289,7 @@ function PropFirmsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             Max Overall DD
           </p>
-          <p className="font-heading mt-1 mb-0 text-[16px] font-extrabold" style={{ color: "var(--label)" }}>
+          <p className="font-editorial mt-1 mb-0 text-[16px] font-semibold" style={{ color: "var(--label)" }}>
             {overallDdPct}% (${((accountSize * overallDdPct) / 100).toLocaleString()})
           </p>
           <p className="m-0 text-[11px]" style={{ color: "var(--muted)" }}>
@@ -300,7 +300,7 @@ function PropFirmsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             30% Consistency Cap
           </p>
-          <p className="font-heading mt-1 mb-0 text-[16px] font-extrabold" style={{ color: "#10B981" }}>
+          <p className="font-editorial mt-1 mb-0 text-[16px] font-semibold" style={{ color: "#10B981" }}>
             ${consistencyMaxDay.toLocaleString()}
           </p>
           <p className="m-0 text-[11px]" style={{ color: "var(--muted)" }}>
@@ -422,7 +422,7 @@ function FundedAccountsLab() {
             <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
               True Risk Capital
             </p>
-            <p className="font-heading mt-1 mb-0 text-[17px] font-extrabold" style={{ color: "var(--text)" }}>
+            <p className="font-editorial mt-1 mb-0 text-[17px] font-semibold" style={{ color: "var(--text)" }}>
               ${trueRiskCapital.toLocaleString()}
             </p>
           </div>
@@ -430,7 +430,7 @@ function FundedAccountsLab() {
             <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
               Dollar Risk / Trade
             </p>
-            <p className="font-heading mt-1 mb-0 text-[17px] font-extrabold" style={{ color: "var(--label)" }}>
+            <p className="font-editorial mt-1 mb-0 text-[17px] font-semibold" style={{ color: "var(--label)" }}>
               ${riskDollars.toLocaleString()}
             </p>
           </div>
@@ -438,7 +438,7 @@ function FundedAccountsLab() {
             <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
               Losses to Hard Breach
             </p>
-            <p className="font-heading mt-1 mb-0 text-[17px] font-extrabold" style={{ color: healthColor }}>
+            <p className="font-editorial mt-1 mb-0 text-[17px] font-semibold" style={{ color: healthColor }}>
               {lossesToBreach} consecutive
             </p>
           </div>
@@ -575,7 +575,7 @@ function MechanicsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             EUR/USD Lot Size (1R = ${riskDollars})
           </p>
-          <p className="font-heading mt-1 mb-0 text-[17px] font-extrabold" style={{ color: "var(--label)" }}>
+          <p className="font-editorial mt-1 mb-0 text-[17px] font-semibold" style={{ color: "var(--label)" }}>
             {lotSize.toFixed(2)} lots
           </p>
         </div>
@@ -584,7 +584,7 @@ function MechanicsLab() {
             Expectancy Per Trade
           </p>
           <p
-            className="font-heading mt-1 mb-0 text-[17px] font-extrabold"
+            className="font-editorial mt-1 mb-0 text-[17px] font-semibold"
             style={{ color: expectancyR >= 0 ? "#10B981" : "#EF4444" }}
           >
             {expectancyR >= 0 ? "+" : ""}
@@ -596,7 +596,7 @@ function MechanicsLab() {
             50-Trade Sample Projection
           </p>
           <p
-            className="font-heading mt-1 mb-0 text-[17px] font-extrabold"
+            className="font-editorial mt-1 mb-0 text-[17px] font-semibold"
             style={{ color: projected50R >= 0 ? "#10B981" : "#EF4444" }}
           >
             {projected50R >= 0 ? "+" : ""}
@@ -683,7 +683,7 @@ function ToolsLab() {
           <p className="m-0 text-[11px] font-semibold uppercase" style={{ color: "var(--muted)" }}>
             Process Compliance Score
           </p>
-          <p className="font-heading mt-0.5 mb-0 text-[16px] font-extrabold" style={{ color: gradeColor }}>
+          <p className="font-editorial mt-0.5 mb-0 text-[16px] font-semibold" style={{ color: gradeColor }}>
             {score}% ·{" "}
             {score === 100
               ? "A+ Desk Ready"
@@ -733,7 +733,7 @@ export function InteractiveTradingLab({
             {meta.badge}
           </p>
           <h4
-            className="font-heading mt-1 mb-0 text-[15.5px] font-bold"
+            className="font-editorial mt-1 mb-0 text-[15.5px] font-semibold"
             style={{ color: "var(--text)" }}
           >
             {meta.title}

@@ -220,6 +220,11 @@ export const managedCourseCreateSchema = z.strictObject({
   telegramUrl: optionalTelegramUrlSchema,
   isFeatured: z.boolean().default(false),
   isPublished: z.boolean().default(true),
+  productKind: z.enum(["COURSE", "MENTORSHIP"]).default("COURSE"),
+  isPaid: z.boolean().default(false),
+  priceUsdCents: z.number().int().min(0).max(500_000_00).default(0),
+  priceKes: z.number().int().min(0).max(50_000_000).optional().nullable(),
+  billingInterval: z.enum(["ONE_TIME", "MONTHLY", "QUARTERLY"]).default("ONE_TIME"),
   sortOrder: z.number().int().min(0).max(999).default(10),
 });
 

@@ -256,19 +256,34 @@ export default async function EventsPage() {
           <div className="mt-2.5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[58ch]">
               <h1
-                className="font-heading m-0 text-[30px] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[42px]"
-                style={{ color: "var(--text)" }}
+                className="font-editorial m-0 font-semibold leading-[1.05] tracking-[-0.02em]"
+                style={{
+                  color: "var(--text)",
+                  fontSize: "clamp(34px, 4.4vw, 56px)",
+                }}
               >
-                Events, Seminars &amp; Workshops
+                Events, Seminars &amp;{" "}
+                <em className="italic" style={{ color: "var(--p1)" }}>
+                  Workshops.
+                </em>
               </h1>
               <p
-                className="mt-3 mb-0 text-[15px] leading-[1.6]"
+                className="mt-4 mb-0 text-[17.5px] leading-[1.78] sm:text-[19px]"
                 style={{ color: "var(--muted)" }}
               >
-                Engage with experienced market participants, industry
-                representatives and fellow traders through live seminars and
-                workshops—or explore schedules, galleries and insights from our
-                previous events.
+                Engage with{" "}
+                <span className="font-semibold" style={{ color: "var(--text)" }}>
+                  experienced market participants, industry representatives
+                </span>{" "}
+                and fellow traders through{" "}
+                <span className="font-medium" style={{ color: "var(--p1)" }}>
+                  live seminars and workshops
+                </span>
+                —or explore{" "}
+                <span className="font-medium" style={{ color: "var(--label)" }}>
+                  schedules, galleries and insights
+                </span>{" "}
+                from our previous events.
               </p>
             </div>
 
@@ -292,14 +307,14 @@ export default async function EventsPage() {
           {/* Quiet Inline Facts */}
           <dl className="mt-8 mb-0 flex flex-wrap gap-x-10 gap-y-3">
             {[
-              { value: "18,400+", label: "Traders reached" },
-              { value: "68+", label: `Events since ${FOUNDING_YEAR}` },
-              { value: "38+", label: "Countries" },
+              { value: "18,400+", label: "Traders reached", color: "var(--p1)" },
+              { value: "68+", label: `Events since ${FOUNDING_YEAR}`, color: "var(--status)" },
+              { value: "38+", label: "Countries", color: "var(--label)" },
             ].map((item) => (
               <div key={item.label} className="flex items-baseline gap-2">
                 <dt
-                  className="font-heading text-[20px] font-extrabold tracking-[-0.02em]"
-                  style={{ color: "var(--text)" }}
+                  className="font-editorial text-[22px] font-semibold tracking-[-0.02em]"
+                  style={{ color: item.color }}
                 >
                   {item.value}
                 </dt>
@@ -355,7 +370,7 @@ export default async function EventsPage() {
                     </div>
 
                     <h3
-                      className="font-heading mt-5 mb-2 text-[20px] font-bold tracking-[-0.015em]"
+                      className="font-editorial mt-5 mb-2 text-[20px] font-semibold tracking-[-0.02em]"
                       style={{ color: "var(--text)" }}
                     >
                       {cat.label}

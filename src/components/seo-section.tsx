@@ -102,14 +102,14 @@ export function InstitutionalFaqSection() {
                 style={{ borderColor: "var(--line)" }}
               >
                 <dt
-                  className="text-[10.5px] font-bold tracking-[0.14em] uppercase sm:col-span-4"
+                  className="text-[10.5px] font-bold tracking-[0.18em] uppercase sm:col-span-4"
                   style={{ color: "var(--label)" }}
                 >
                   {fact.label}
                 </dt>
                 <dd className="m-0 sm:col-span-8">
                   <span
-                    className="font-heading block text-[15px] font-bold"
+                    className="font-editorial block text-[15px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     {fact.value}
@@ -131,7 +131,7 @@ export function InstitutionalFaqSection() {
             style={{ borderTop: "1px solid var(--line)" }}
           >
             <p
-              className="m-0 text-[10.5px] font-bold tracking-[0.14em] uppercase"
+              className="m-0 text-[10.5px] font-bold tracking-[0.18em] uppercase"
               style={{ color: "var(--label)" }}
             >
               Multi-Asset Coverage &amp; Execution Telemetry

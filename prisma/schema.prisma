@@ -24,6 +24,8 @@ model User {
   courseEnrollments    CourseEnrollment[]
   lessonProgress       LessonProgress[]
   webinarRegistrations WebinarRegistration[]
+  paymentTransactions  PaymentTransaction[]
+  entitlements         CourseEntitlement[]
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 
@@ -227,10 +229,15 @@ model ManagedCourse {
   imageUrl    String   @default("/images/programs/foundations-chart-study.jpg")
   targetUrl   String   @default("/classes")
   telegramUrl String?
-  isFeatured  Boolean  @default(false)
-  isPublished Boolean  @default(true)
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
+  isFeatured      Boolean  @default(false)
+  isPublished     Boolean  @default(true)
+  productKind     String   @default("COURSE") // COURSE | MENTORSHIP
+  isPaid          Boolean  @default(false)
+  priceUsdCents   Int      @default(0)
+  priceKes        Int?
+  billingInterval String   @default("ONE_TIME") // ONE_TIME | MONTHLY | QUARTERLY
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   @@index([isPublished, sortOrder])
@@ -250,6 +257,29 @@ model SystemSetting {
   updatedAt            DateTime @updatedAt
 }
 
+/// Support tickets raised through the on-site Guild Guide assistant.
+/// `topicKey` lets the support desk group repeated / common issues.
+model SupportTicket {
+  id           String   @id @default(cuid())
+  reference    String   @unique
+  name         String
+  email        String
+  category     String
+  topicKey     String
+  subject      String
+  message      String   @db.Text
+  userQuestion String?  @db.Text
+  status       String   @default("OPEN") // OPEN | IN_PROGRESS | RESOLVED
+  userId       String?
+  ipHash       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([topicKey, createdAt])
+  @@index([email])
+}
+
 model ContactChannel {
   id        String   @id @default(cuid())
   kind      String   // "SOCIAL" | "EMAIL" | "PHONE"
@@ -263,4 +293,124 @@ model ContactChannel {
   updatedAt DateTime @updatedAt
 
   @@index([isActive, kind, sortOrder])
+}
+
+model PaymentGatewayConfig {
+  id                   String    @id @default(cuid())
+  provider             String    @unique // STRIPE | PAYPAL | PAYSTACK | MPESA_DARAJA | PESALINK_DIRECT | MPESA_MANUAL
+  displayName          String
+  enabled              Boolean   @default(false)
+  mode                 String    @default("sandbox") // sandbox | live
+  supportedCurrencies  String[]  @default(["USD"])
+  publicConfigJson     String    @default("{}") @db.Text
+  encryptedSecretsJson String    @default("{}") @db.Text
+  secretHintsJson      String    @default("{}") @db.Text
+  lastTestedAt         DateTime?
+  lastTestStatus       String?   // ok | error
+  lastTestMessage      String?
+  updatedByUserId      String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+model PaymentSettings {
+  id                        String   @id @default(cuid())
+  key                       String   @unique @default("global")
+  paymentsEnabled           Boolean  @default(true)
+  defaultCurrency           String   @default("USD") // USD | KES
+  usdToKesRate              Int      @default(130)
+  consentVersion            String   @default("2026-01")
+  refundPolicySummary       String   @default("Digital courses and advanced modules unlock immediately after verified payment. Contact support@thetradersgulid.com within 7 days for billing disputes or duplicate charge reversals.") @db.Text
+  mentorshipPaymentsEnabled Boolean  @default(false)
+  receiptEmailEnabled       Boolean  @default(true)
+  updatedByUserId           String?
+  updatedAt                 DateTime @updatedAt
+}
+
+model PaymentTransaction {
+  id                 String            @id @default(cuid())
+  reference          String            @unique
+  userId             String
+  itemType           String            // CRASH_COURSE_MODULE | MANAGED_COURSE | MENTORSHIP
+  itemId             String
+  itemTitle          String
+  provider           String            // STRIPE | PAYPAL | PAYSTACK | MPESA_DARAJA | PESALINK_DIRECT | MPESA_MANUAL
+  paymentChannel     String            // CARD | PAYPAL | MPESA_STK | MPESA_MANUAL | PESALINK
+  mode               String            @default("sandbox") // sandbox | live
+  currency           String            // USD | KES
+  amountMinor        Int               // cents for USD, cents (x100) for KES
+  usdEquivalentCents Int
+  status             String            @default("PENDING") // PENDING | PROCESSING | AWAITING_VERIFICATION | COMPLETED | FAILED | CANCELLED | EXPIRED | REFUNDED
+  providerRef        String?           @unique
+  providerReceipt    String?
+  payerPhoneMasked   String?
+  customerNote       String?           @db.Text
+  failureReason      String?           @db.Text
+  consentVersion     String
+  consentAcceptedAt  DateTime
+  consentTextHash    String
+  consentIpHash      String?
+  consentUserAgent   String?
+  verifiedAt         DateTime?
+  verifiedBy         String?
+  adminReviewNote    String?           @db.Text
+  expiresAt          DateTime?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  auditLogs PaymentAuditLog[]
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([provider, status])
+  @@index([providerReceipt])
+}
+
+model CourseEntitlement {
+  id            String    @id @default(cuid())
+  userId        String
+  itemType      String    // CRASH_COURSE_MODULE | MANAGED_COURSE | MENTORSHIP
+  itemId        String
+  status        String    @default("ACTIVE") // ACTIVE | REVOKED | EXPIRED
+  transactionId String?
+  grantedBy     String    @default("PAYMENT") // PAYMENT | ADMIN
+  grantedAt     DateTime  @default(now())
+  expiresAt     DateTime?
+  revokedAt     DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemType, itemId])
+  @@index([userId, status])
+}
+
+model PaymentWebhookEvent {
+  id             String   @id @default(cuid())
+  provider       String
+  eventId        String
+  eventType      String
+  signatureValid Boolean  @default(false)
+  payloadHash    String
+  processedAt    DateTime @default(now())
+
+  @@unique([provider, eventId])
+  @@index([provider, processedAt])
+}
+
+model PaymentAuditLog {
+  id            String   @id @default(cuid())
+  transactionId String?
+  actorType     String   // USER | ADMIN | WEBHOOK | SYSTEM
+  actorId       String?
+  action        String
+  summary       String   @db.Text
+  ipHash        String?
+  createdAt     DateTime @default(now())
+
+  transaction PaymentTransaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([transactionId, createdAt])
+  @@index([action, createdAt])
 }

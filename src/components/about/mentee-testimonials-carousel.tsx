@@ -91,7 +91,7 @@ export function MenteeTestimonialsCarousel({
           <p className="landing-eyebrow m-0">Student &amp; Mentee Stories</p>
           <h2
             id="testimonials-heading"
-            className="font-heading mt-2 mb-0 font-extrabold tracking-[-0.025em]"
+            className="font-editorial mt-2 mb-0 font-semibold tracking-[-0.02em]"
             style={{
               color: "var(--text)",
               fontSize: "clamp(26px, 3.2vw, 38px)",
@@ -191,7 +191,7 @@ export function MenteeTestimonialsCarousel({
             </div>
             <div className="mt-3">
               <p
-                className="font-heading m-0 text-[13.5px] font-bold"
+                className="font-editorial m-0 text-[13.5px] font-semibold"
                 style={{ color: "var(--text)" }}
               >
                 {prevItem.name}
@@ -260,7 +260,7 @@ export function MenteeTestimonialsCarousel({
                     {active.achievementBadge}
                   </span>
                   <span
-                    className="font-heading flex h-9 w-9 items-center justify-center rounded-full text-[12px] font-extrabold text-white shadow-md"
+                    className="font-editorial flex h-9 w-9 items-center justify-center rounded-full text-[12px] font-semibold text-white shadow-md"
                     style={{
                       background:
                         "linear-gradient(135deg, var(--p1), var(--p2))",
@@ -275,7 +275,7 @@ export function MenteeTestimonialsCarousel({
                   <p className="m-0 text-[10.5px] font-semibold tracking-[0.12em] uppercase text-[#CBD5E1]">
                     {active.programCompleted}
                   </p>
-                  <p className="font-heading mt-0.5 mb-0 text-[17px] font-extrabold text-white">
+                  <p className="font-editorial mt-0.5 mb-0 text-[17px] font-semibold text-white">
                     {active.milestoneMetric}
                   </p>
                 </div>
@@ -341,7 +341,7 @@ export function MenteeTestimonialsCarousel({
               >
                 <div>
                   <p
-                    className="font-heading m-0 text-[17px] font-extrabold"
+                    className="font-editorial m-0 text-[17px] font-semibold"
                     style={{ color: "var(--text)" }}
                   >
                     {active.name}{" "}
@@ -436,7 +436,7 @@ export function MenteeTestimonialsCarousel({
             </div>
             <div className="mt-3">
               <p
-                className="font-heading m-0 text-[13.5px] font-bold"
+                className="font-editorial m-0 text-[13.5px] font-semibold"
                 style={{ color: "var(--text)" }}
               >
                 {nextItem.name}
@@ -499,7 +499,7 @@ export function MenteeTestimonialsCarousel({
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className="font-heading flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[12px] font-extrabold text-white"
+                    className="font-editorial flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[12px] font-semibold text-white"
                     style={{
                       background:
                         "linear-gradient(135deg, var(--p1), var(--p2))",
@@ -509,7 +509,7 @@ export function MenteeTestimonialsCarousel({
                   </span>
                   <div>
                     <p
-                      className="font-heading m-0 text-[14px] font-bold"
+                      className="font-editorial m-0 text-[14px] font-semibold"
                       style={{ color: "var(--text)" }}
                     >
                       {item.name}

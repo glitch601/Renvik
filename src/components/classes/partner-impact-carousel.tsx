@@ -41,7 +41,7 @@ export function PartnerImpactCarousel({
       {/* Top eyebrow labels (no carousel indicators or controls) */}
       <div className="flex flex-wrap items-center gap-2.5">
         <span
-          className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] uppercase"
+          className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase"
           style={{ color: "var(--label)" }}
         >
           <ActiveIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -63,13 +63,16 @@ export function PartnerImpactCarousel({
         {/* Left: Big Stat Callout */}
         <div className="lg:col-span-4">
           <p
-            className="font-heading m-0 text-[38px] font-extrabold leading-none tracking-[-0.03em] sm:text-[46px]"
-            style={{ color: active.accent }}
+            className="font-editorial m-0 font-semibold leading-none tracking-[-0.02em]"
+            style={{
+              color: active.accent,
+              fontSize: "clamp(38px, 4vw, 54px)",
+            }}
           >
             {active.metricValue}
           </p>
           <p
-            className="mt-2 mb-0 text-[14px] font-semibold leading-[1.35]"
+            className="mt-2.5 mb-0 text-[15px] font-semibold leading-[1.4]"
             style={{ color: "var(--text)" }}
           >
             {active.metricUnit}
@@ -82,19 +85,22 @@ export function PartnerImpactCarousel({
           style={{ borderColor: active.accent }}
         >
           <h2
-            className="font-heading m-0 text-[21px] font-extrabold leading-[1.2] tracking-[-0.02em] sm:text-[26px]"
-            style={{ color: "var(--text)" }}
+            className="font-editorial m-0 font-semibold leading-[1.12] tracking-[-0.02em]"
+            style={{
+              color: "var(--text)",
+              fontSize: "clamp(24px, 2.5vw, 34px)",
+            }}
           >
             {active.headline}
           </h2>
           <p
-            className="mt-2 mb-0 max-w-[74ch] text-[14px] leading-[1.65]"
+            className="mt-3 mb-0 max-w-[74ch] text-[16.5px] leading-[1.72] sm:text-[17.5px]"
             style={{ color: "var(--muted)" }}
           >
             {active.subcopy}
           </p>
           <p
-            className="mt-3 mb-0 text-[12px] font-semibold tracking-[0.04em]"
+            className="mt-3.5 mb-0 text-[13px] font-semibold tracking-[0.04em]"
             style={{ color: "var(--label)" }}
           >
             {active.highlights.join("  •  ")}
