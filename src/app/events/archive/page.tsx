@@ -84,7 +84,7 @@ export default async function EventArchivePage() {
                       pastEv.isRebrandMilestone
                         ? {
                             backgroundColor: "#FBBF24",
-                            color: "#060B1C",
+                            color: "#091B1F",
                           }
                         : {
                             backgroundColor: "rgba(14, 165, 233, 0.85)",

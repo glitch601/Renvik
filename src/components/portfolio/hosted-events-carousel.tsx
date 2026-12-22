@@ -32,15 +32,19 @@ export interface HostedEventSlide {
   /** 3 compact stats near the bottom of the card */
   stats: readonly [HostedEventStat, HostedEventStat, HostedEventStat];
   title: string;
+  caption?: string;
   imageUrl: string;
   imageAlt: string;
   imagePosition?: string;
   href: string;
+  ctaLabel?: string;
 }
 
 interface HostedEventsCarouselProps {
   items: readonly HostedEventSlide[];
   intervalMs?: number;
+  ariaLabel?: string;
+  showHeader?: boolean;
 }
 
 type TransitionEffect = "glide" | "fan3d" | "lift" | "tilt";
@@ -72,7 +76,7 @@ function getCardStyle(
     }
     if (offset === -1) {
       return {
-        transform: "translate3d(-62%, 0, 0) scale(0.84)",
+        transform: "translate3d(-48%, 0, 0) scale(0.84)",
         opacity: 0.72,
         zIndex: 20,
         filter: "brightness(0.75)",
@@ -81,7 +85,7 @@ function getCardStyle(
     }
     if (offset === 1) {
       return {
-        transform: "translate3d(62%, 0, 0) scale(0.84)",
+        transform: "translate3d(48%, 0, 0) scale(0.84)",
         opacity: 0.72,
         zIndex: 20,
         filter: "brightness(0.75)",
@@ -128,16 +132,16 @@ function getCardStyle(
   if (offset === -1) {
     const leftTransform =
       effect === "fan3d"
-        ? "perspective(1600px) translate3d(-62%, 1%, -90px) scale(0.85) rotateY(16deg)"
+        ? "perspective(1700px) translate3d(-48%, 1%, -80px) scale(0.85) rotateY(16deg)"
         : effect === "tilt"
-          ? "translate3d(-64%, 3%, 0) scale(0.84) rotateZ(-3.5deg)"
+          ? "translate3d(-50%, 3%, 0) scale(0.83) rotateZ(-3.5deg)"
           : effect === "lift"
-            ? "translate3d(-60%, 5%, 0) scale(0.84)"
-            : "translate3d(-62%, 0%, 0) scale(0.84)";
+            ? "translate3d(-46%, 5%, 0) scale(0.83)"
+            : "translate3d(-48%, 0%, 0) scale(0.84)";
 
     return {
       transform: leftTransform,
-      opacity: 0.78,
+      opacity: 0.8,
       zIndex: 20,
       filter: "brightness(0.74) saturate(0.9)",
       transition,
@@ -147,16 +151,16 @@ function getCardStyle(
   if (offset === 1) {
     const rightTransform =
       effect === "fan3d"
-        ? "perspective(1600px) translate3d(62%, 1%, -90px) scale(0.85) rotateY(-16deg)"
+        ? "perspective(1700px) translate3d(48%, 1%, -80px) scale(0.85) rotateY(-16deg)"
         : effect === "tilt"
-          ? "translate3d(64%, 3%, 0) scale(0.84) rotateZ(3.5deg)"
+          ? "translate3d(50%, 3%, 0) scale(0.83) rotateZ(3.5deg)"
           : effect === "lift"
-            ? "translate3d(60%, 5%, 0) scale(0.84)"
-            : "translate3d(62%, 0%, 0) scale(0.84)";
+            ? "translate3d(46%, 5%, 0) scale(0.83)"
+            : "translate3d(48%, 0%, 0) scale(0.84)";
 
     return {
       transform: rightTransform,
-      opacity: 0.78,
+      opacity: 0.8,
       zIndex: 20,
       filter: "brightness(0.74) saturate(0.9)",
       transition,
@@ -167,8 +171,8 @@ function getCardStyle(
     return {
       transform:
         effect === "fan3d"
-          ? "perspective(1400px) translate3d(-86%, 4%, -180px) scale(0.68) rotateY(26deg)"
-          : "translate3d(-86%, 2%, 0) scale(0.68)",
+          ? "perspective(1700px) translate3d(-76%, 4%, -180px) scale(0.70) rotateY(24deg)"
+          : "translate3d(-76%, 2%, 0) scale(0.70)",
       opacity: 0,
       zIndex: 10,
       filter: "brightness(0.55) blur(1px)",
@@ -181,8 +185,8 @@ function getCardStyle(
     return {
       transform:
         effect === "fan3d"
-          ? "perspective(1400px) translate3d(86%, 4%, -180px) scale(0.68) rotateY(-26deg)"
-          : "translate3d(86%, 2%, 0) scale(0.68)",
+          ? "perspective(1700px) translate3d(76%, 4%, -180px) scale(0.70) rotateY(-24deg)"
+          : "translate3d(76%, 2%, 0) scale(0.70)",
       opacity: 0,
       zIndex: 10,
       filter: "brightness(0.55) blur(1px)",
@@ -203,6 +207,8 @@ function getCardStyle(
 export function HostedEventsCarousel({
   items,
   intervalMs = 3400,
+  ariaLabel = "Events hosted showcase",
+  showHeader = true,
 }: HostedEventsCarouselProps) {
   const [stepState, setStepState] = useState({ index: 0, cycle: 0 });
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -240,39 +246,41 @@ export function HostedEventsCarousel({
 
   return (
     <section
-      aria-label="Events hosted showcase"
-      className="mt-7 overflow-x-clip py-2"
+      aria-label={ariaLabel}
+      className={showHeader ? "mt-10 overflow-x-clip py-2" : "overflow-x-clip py-2"}
     >
       {/* Minimal Section Title */}
-      <div className="mb-3 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p
-            className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+      {showHeader ? (
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p
+              className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
+              style={{ color: "var(--label)" }}
+            >
+              Events Hosted
+            </p>
+            <h2
+              className="font-heading mt-1 mb-0 text-[22px] font-bold tracking-[-0.02em] sm:text-[26px]"
+              style={{ color: "var(--text)" }}
+            >
+              Moments from past summits &amp; clinics
+            </h2>
+          </div>
+
+          <Link
+            href="/events/archive"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold no-underline transition-opacity hover:opacity-80"
             style={{ color: "var(--label)" }}
           >
-            Events Hosted
-          </p>
-          <h2
-            className="font-heading mt-1 mb-0 text-[22px] font-bold tracking-[-0.02em] sm:text-[26px]"
-            style={{ color: "var(--text)" }}
-          >
-            Moments from past summits &amp; clinics
-          </h2>
+            <span>Explore full archive</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
-
-        <Link
-          href="/events/archive"
-          className="inline-flex items-center gap-1.5 text-[13px] font-semibold no-underline transition-opacity hover:opacity-80"
-          style={{ color: "var(--label)" }}
-        >
-          <span>Explore full archive</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
-      </div>
+      ) : null}
 
       {/* Stacked Depth Deck — Pure Autonomous Motion */}
       <div
-        className="relative mx-auto flex h-[500px] w-full max-w-[1480px] items-center justify-center sm:h-[580px] lg:h-[650px] xl:h-[700px]"
+        className="relative mx-auto flex h-[490px] w-full max-w-[1380px] items-center justify-center sm:h-[580px] lg:h-[660px] xl:h-[700px]"
         style={{ perspective: "1700px" }}
       >
         {items.map((slide, idx) => {
@@ -286,7 +294,7 @@ export function HostedEventsCarousel({
               href={slide.href}
               aria-hidden={!isCurrent}
               tabIndex={isCurrent ? 0 : -1}
-              className="group absolute flex h-[470px] w-[min(94vw,420px)] overflow-hidden rounded-[28px] no-underline sm:h-[545px] sm:w-[540px] lg:h-[620px] lg:w-[680px] xl:h-[660px] xl:w-[760px]"
+              className="group absolute flex h-[460px] w-[min(92vw,420px)] overflow-hidden rounded-[28px] no-underline sm:h-[550px] sm:w-[540px] lg:h-[630px] lg:w-[680px] xl:h-[670px] xl:w-[740px]"
               style={{
                 ...cardStyle,
                 backgroundColor: "#030908",
@@ -294,18 +302,18 @@ export function HostedEventsCarousel({
                   ? "1px solid rgba(167, 210, 194, 0.28)"
                   : "1px solid rgba(167, 210, 194, 0.14)",
                 boxShadow: isCurrent
-                  ? "0 36px 80px -20px rgba(0, 0, 0, 0.76), 0 0 0 1px rgba(62, 207, 142, 0.10)"
-                  : "0 22px 48px -18px rgba(0, 0, 0, 0.58)",
+                  ? "0 36px 80px -18px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(60, 215, 157, 0.08)"
+                  : "0 22px 50px -18px rgba(0, 0, 0, 0.55)",
               }}
             >
               {/* Left Full-Bleed Image Stage */}
-              <div className="relative flex-1 overflow-hidden bg-[#04110E]">
+              <div className="relative flex-1 overflow-hidden bg-[#091B1F]">
                 <Image
                   key={isCurrent ? `${slide.id}-${stepState.cycle}` : slide.id}
                   src={slide.imageUrl}
                   alt={slide.imageAlt}
                   fill
-                  sizes="(max-width: 640px) 94vw, (max-width: 1280px) 680px, 760px"
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 540px, 740px"
                   priority={idx === 0}
                   className={`object-cover ${slide.imagePosition ?? "object-center"} ${
                     isCurrent ? photoFxClass : ""
@@ -318,21 +326,21 @@ export function HostedEventsCarousel({
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(3, 10, 8, 0.22) 0%, rgba(3, 10, 8, 0.06) 44%, rgba(3, 10, 8, 0.68) 76%, rgba(3, 10, 8, 0.94) 100%)",
+                      "linear-gradient(180deg, rgba(3, 10, 8, 0.22) 0%, rgba(3, 10, 8, 0.06) 44%, rgba(3, 10, 8, 0.68) 78%, rgba(3, 10, 8, 0.94) 100%)",
                   }}
                 />
 
                 {/* Left Vertical Frosted-Glass Metadata Pill (Reference Layout) */}
                 <div
-                  className={`absolute top-4 left-4 flex w-[104px] flex-col overflow-hidden rounded-[20px] sm:top-6 sm:left-6 sm:w-[120px] lg:w-[132px] ${
+                  className={`absolute top-5 left-5 flex w-[96px] flex-col overflow-hidden rounded-[20px] sm:top-6 sm:left-6 sm:w-[116px] lg:w-[126px] ${
                     isCurrent && !prefersReducedMotion ? "deck-rail-reveal" : ""
                   }`}
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(6, 20, 16, 0.52) 0%, rgba(6, 20, 16, 0.36) 100%)",
-                    border: "1px solid rgba(255, 255, 255, 0.26)",
-                    backdropFilter: "blur(16px)",
-                    WebkitBackdropFilter: "blur(16px)",
+                      "linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%)",
+                    border: "1px solid rgba(255, 255, 255, 0.24)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
                   }}
                 >
                   {[
@@ -353,10 +361,10 @@ export function HostedEventsCarousel({
                         }
                       >
                         <MetaIcon
-                          className="h-4 w-4 text-[#F4F9F6]/95 lg:h-4.5 lg:w-4.5"
+                          className="h-4 w-4 text-[#E8F1EE]/90 sm:h-4.5 sm:w-4.5"
                           aria-hidden="true"
                         />
-                        <span className="line-clamp-1 text-[10.5px] font-semibold tracking-[0.01em] text-[#F4F9F6] sm:text-[11.5px] lg:text-[12px]">
+                        <span className="line-clamp-1 text-[10.5px] font-semibold tracking-[0.01em] text-[#E8F1EE] sm:text-[11.5px]">
                           {meta.text}
                         </span>
                       </div>
@@ -364,15 +372,34 @@ export function HostedEventsCarousel({
                   })}
                 </div>
 
-                {/* Bottom 3 Stats + Frosted Pill Action (Reference Layout) */}
-                <div className="absolute right-4 bottom-4 left-4 sm:right-6 sm:bottom-6 sm:left-6 lg:right-7 lg:bottom-7 lg:left-7">
+                {/* Bottom Title/Caption (when provided) + 3 Stats + Frosted Pill Action */}
+                <div className="absolute right-5 bottom-5 left-5 sm:right-6 sm:bottom-6 sm:left-6 lg:right-7 lg:bottom-7 lg:left-7">
+                  {slide.caption ? (
+                    <div
+                      className="mb-3.5 rounded-2xl px-4 py-3 sm:mb-4"
+                      style={{
+                        backgroundColor: "rgba(9, 27, 31, 0.72)",
+                        border: "1px solid rgba(255, 255, 255, 0.16)",
+                        backdropFilter: "blur(10px)",
+                        WebkitBackdropFilter: "blur(10px)",
+                      }}
+                    >
+                      <p className="font-heading m-0 line-clamp-1 text-[14.5px] font-bold text-[#FFFFFF] sm:text-[16px]">
+                        {slide.title}
+                      </p>
+                      <p className="mt-1 mb-0 line-clamp-2 text-[12px] leading-[1.5] text-[#D6E5DF]/90 sm:text-[12.5px]">
+                        {slide.caption}
+                      </p>
+                    </div>
+                  ) : null}
+
                   <div className="mb-3.5 grid grid-cols-3 gap-3 sm:mb-4">
                     {slide.stats.map((stat) => (
                       <div key={stat.label} className="min-w-0">
-                        <p className="font-heading m-0 truncate text-[20px] leading-tight font-extrabold tracking-[-0.025em] text-[#FFFFFF] sm:text-[25px] lg:text-[30px]">
+                        <p className="font-heading m-0 truncate text-[19px] leading-tight font-extrabold tracking-[-0.02em] text-[#FFFFFF] sm:text-[24px] lg:text-[28px]">
                           {stat.value}
                         </p>
-                        <p className="mt-0.5 mb-0 truncate text-[10.5px] font-medium text-[#D6E5DF]/90 sm:text-[11.5px] lg:text-[12.5px]">
+                        <p className="mt-0.5 mb-0 truncate text-[10px] font-medium text-[#D6E5DF]/85 sm:text-[11.5px]">
                           {stat.label}
                         </p>
                       </div>
@@ -380,16 +407,16 @@ export function HostedEventsCarousel({
                   </div>
 
                   <div
-                    className="flex h-11 w-full items-center justify-center gap-2 rounded-full text-[13px] font-semibold text-[#F4F9F6] transition-all duration-200 group-hover:bg-[rgba(62,207,142,0.28)] sm:h-12 sm:text-[14px] lg:h-[52px] lg:text-[14.5px]"
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-full text-[13px] font-semibold text-[#E8F1EE] transition-all duration-200 group-hover:bg-[rgba(60,215,157,0.28)] sm:h-12 sm:text-[14px]"
                     style={{
                       background:
-                        "linear-gradient(90deg, rgba(16, 42, 34, 0.80), rgba(6, 20, 16, 0.86))",
-                      border: "1px solid rgba(255, 255, 255, 0.24)",
+                        "linear-gradient(90deg, rgba(16, 42, 34, 0.78), rgba(6, 20, 16, 0.82))",
+                      border: "1px solid rgba(255, 255, 255, 0.22)",
                       backdropFilter: "blur(12px)",
                       WebkitBackdropFilter: "blur(12px)",
                     }}
                   >
-                    <span>View Event</span>
+                    <span>{slide.ctaLabel ?? "View Event"}</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                       aria-hidden="true"
@@ -400,7 +427,7 @@ export function HostedEventsCarousel({
 
               {/* Right Dark Vertical Spine Strip (Reference Signature) */}
               <div
-                className="flex w-[62px] shrink-0 flex-col items-center justify-between py-5 sm:w-[76px] sm:py-6 lg:w-[88px] lg:py-7"
+                className="flex w-[60px] shrink-0 flex-col items-center justify-between py-5 sm:w-[76px] sm:py-6 lg:w-[86px] lg:py-7"
                 style={{
                   backgroundColor: "#020706",
                   borderLeft: "1px solid rgba(255, 255, 255, 0.08)",
@@ -408,12 +435,12 @@ export function HostedEventsCarousel({
               >
                 {/* Top Vertical Badge */}
                 <span
-                  className="rounded-md px-2 py-2.5 text-[9.5px] font-bold tracking-[0.14em] uppercase text-[#3ECF8E] sm:text-[10.5px] lg:text-[11px]"
+                  className="rounded-md px-2 py-2.5 text-[9.5px] font-bold tracking-[0.12em] uppercase text-[#3CD79D] sm:text-[10.5px]"
                   style={{
                     writingMode: "vertical-rl",
                     transform: "rotate(180deg)",
-                    backgroundColor: "rgba(62, 207, 142, 0.12)",
-                    border: "1px solid rgba(62, 207, 142, 0.26)",
+                    backgroundColor: "rgba(60, 215, 157, 0.12)",
+                    border: "1px solid rgba(60, 215, 157, 0.24)",
                   }}
                 >
                   {slide.spineBadge}
@@ -421,7 +448,7 @@ export function HostedEventsCarousel({
 
                 {/* Middle Subtle Subtitle */}
                 <span
-                  className="line-clamp-1 max-h-[210px] overflow-hidden text-[11px] font-medium tracking-[0.04em] text-[#9FB4AC] sm:text-[12px] lg:text-[13px]"
+                  className="line-clamp-1 max-h-[210px] overflow-hidden text-[10.5px] font-medium tracking-[0.04em] text-[#9FB4AC] sm:text-[12px]"
                   style={{
                     writingMode: "vertical-rl",
                     transform: "rotate(180deg)",
@@ -432,7 +459,7 @@ export function HostedEventsCarousel({
 
                 {/* Bottom Bold Vertical Title */}
                 <span
-                  className="font-heading text-[24px] leading-none font-extrabold tracking-[-0.025em] text-[#FFFFFF] sm:text-[32px] lg:text-[40px]"
+                  className="font-heading text-[24px] leading-none font-extrabold tracking-[-0.02em] text-[#FFFFFF] sm:text-[32px] lg:text-[38px]"
                   style={{
                     writingMode: "vertical-rl",
                     transform: "rotate(180deg)",

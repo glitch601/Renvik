@@ -89,7 +89,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Trading education highlights"
-      className="hero-carousel-shell relative w-full overflow-hidden rounded-[28px] bg-[#060B1C]"
+      className="hero-carousel-shell relative w-full overflow-hidden rounded-[28px] bg-[#091B1F]"
       style={{ border: "1px solid var(--line)" }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}

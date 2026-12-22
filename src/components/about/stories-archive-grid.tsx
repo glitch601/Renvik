@@ -54,7 +54,7 @@ export function StoriesArchiveGrid({
               className="cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-colors"
               style={{
                 backgroundColor: isActive ? "var(--p1)" : "var(--input)",
-                color: isActive ? "#041612" : "var(--text)",
+                color: isActive ? "#091B1F" : "var(--text)",
                 border: `1px solid ${isActive ? "var(--p1)" : "var(--line)"}`,
               }}
             >
@@ -97,16 +97,16 @@ export function StoriesArchiveGrid({
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(to top, rgba(4, 17, 14, 0.88) 0%, rgba(4, 17, 14, 0.16) 55%, transparent 100%)",
+                      "linear-gradient(to top, rgba(9, 27, 31, 0.88) 0%, rgba(9, 27, 31, 0.16) 55%, transparent 100%)",
                   }}
                 />
                 <div className="absolute right-5 bottom-5 left-5">
                   <span
                     className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold tracking-[0.08em] uppercase"
                     style={{
-                      backgroundColor: "rgba(4, 17, 14, 0.84)",
-                      color: "#3ECF8E",
-                      border: "1px solid rgba(62, 207, 142, 0.4)",
+                      backgroundColor: "rgba(9, 27, 31, 0.84)",
+                      color: "#3CD79D",
+                      border: "1px solid rgba(60, 215, 157, 0.4)",
                     }}
                   >
                     <Award className="h-3.5 w-3.5" aria-hidden="true" />

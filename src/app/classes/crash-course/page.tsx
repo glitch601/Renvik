@@ -220,7 +220,7 @@ export default async function CrashCoursePage() {
                         <li key={lesson.id}>
                           <Link
                             href={`/classes/crash-course/${cat.id}?lesson=${encodeURIComponent(lesson.id)}`}
-                            className="flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-[13px] no-underline transition-colors hover:bg-[rgba(62,207,142,0.06)]"
+                            className="flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-[13px] no-underline transition-colors hover:bg-[rgba(60,215,157,0.06)]"
                             style={{ color: "var(--text)" }}
                           >
                             <span className="flex min-w-0 items-center gap-2">

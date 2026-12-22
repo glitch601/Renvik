@@ -63,7 +63,7 @@ export function PortfolioMediaCarousel({
     <section
       aria-roledescription="carousel"
       aria-label={ariaLabel}
-      className="relative overflow-hidden rounded-[28px] bg-[#060B1C]"
+      className="relative overflow-hidden rounded-[28px] bg-[#091B1F]"
       style={{ border: "1px solid var(--line)" }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}

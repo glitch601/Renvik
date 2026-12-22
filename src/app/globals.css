@@ -1,69 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #04110E;
-  --card: rgba(6, 22, 18, 0.96);
-  --line: rgba(167, 210, 194, 0.22);
-  --line-strong: rgba(62, 207, 142, 0.34);
-  --text: #F7FBF9;
-  --muted: #CBE0D8;
-  --input: #081F1A;
-  --p1: #3ECF8E;
-  --p2: #10B981;
-  --label: #4AE09E;
-  --hdr: rgba(4, 17, 14, 0.94);
-  --glow: rgba(62, 207, 142, 0.16);
-  --status: #FCD34D;
-  --btn-shadow: 0 8px 24px rgba(16, 185, 129, 0.24);
-  --focus-ring: rgba(62, 207, 142, 0.28);
+  --bg: #132235;
+  --card: rgba(15, 29, 46, 0.92);
+  --line: rgba(148, 179, 214, 0.22);
+  --line-strong: rgba(96, 165, 250, 0.38);
+  --text: #F8FAFC;
+  --muted: #CBD5E1;
+  --input: #101E30;
+  --p1: #34D399;
+  --p2: #059669;
+  --label: #7DD3FC;
+  --hdr: rgba(15, 28, 45, 0.94);
+  --glow: rgba(96, 165, 250, 0.18);
+  --status: #FBBF24;
+  --btn-shadow: 0 10px 26px rgba(16, 185, 129, 0.24);
+  --focus-ring: rgba(125, 211, 252, 0.32);
   --alive-veil: linear-gradient(
-    180deg,
-    rgba(4, 17, 14, 0.96) 0%,
-    rgba(5, 22, 18, 0.97) 45%,
-    rgba(4, 18, 14, 0.97) 78%,
-    rgba(3, 13, 11, 0.99) 100%
+    135deg,
+    rgba(19, 34, 53, 0.96) 0%,
+    rgba(24, 43, 66, 0.95) 64%,
+    rgba(43, 70, 102, 0.94) 100%
   );
   --alive-vignette: radial-gradient(
     1100px 620px at 80% 0%,
-    rgba(62, 207, 142, 0.07) 0%,
+    rgba(125, 211, 252, 0.08) 0%,
     transparent 65%
   );
-  --alive-orb-bull: rgba(62, 207, 142, 0.06);
-  --alive-orb-bear: rgba(16, 185, 129, 0.04);
-  --alive-orb-brand: rgba(20, 83, 45, 0.10);
+  --alive-orb-bull: rgba(52, 211, 153, 0.06);
+  --alive-orb-bear: rgba(251, 191, 36, 0.04);
+  --alive-orb-brand: rgba(96, 165, 250, 0.10);
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #F4F8F6;
-  --card: rgba(255, 255, 255, 0.97);
-  --line: #C3D5CD;
-  --line-strong: rgba(5, 150, 105, 0.30);
-  --text: #041612;
-  --muted: #2F4B42;
-  --input: #EAF2EE;
-  --p1: #047857;
-  --p2: #065F46;
-  --label: #047857;
-  --hdr: rgba(244, 248, 246, 0.96);
-  --glow: rgba(5, 150, 105, 0.10);
-  --status: #92400E;
-  --btn-shadow: 0 8px 20px rgba(5, 150, 105, 0.18);
-  --focus-ring: rgba(5, 150, 105, 0.22);
+  --bg: #DBE6F2;
+  --card: rgba(255, 255, 255, 0.94);
+  --line: #B6C9DF;
+  --line-strong: rgba(37, 99, 235, 0.28);
+  --text: #0F172A;
+  --muted: #334155;
+  --input: #EDF3FA;
+  --p1: #059669;
+  --p2: #047857;
+  --label: #0369A1;
+  --hdr: rgba(219, 230, 242, 0.95);
+  --glow: rgba(3, 105, 161, 0.12);
+  --status: #B45309;
+  --btn-shadow: 0 8px 20px rgba(5, 150, 105, 0.20);
+  --focus-ring: rgba(3, 105, 161, 0.24);
   --alive-veil: linear-gradient(
-    180deg,
-    rgba(244, 248, 246, 0.96) 0%,
-    rgba(238, 245, 241, 0.94) 50%,
-    rgba(244, 248, 246, 0.98) 100%
+    135deg,
+    rgba(219, 230, 242, 0.97) 0%,
+    rgba(208, 222, 238, 0.96) 64%,
+    rgba(191, 210, 232, 0.95) 100%
   );
   --alive-vignette: radial-gradient(
     1100px 620px at 80% 0%,
-    rgba(5, 150, 105, 0.05) 0%,
+    rgba(3, 105, 161, 0.06) 0%,
     transparent 65%
   );
   --alive-orb-bull: rgba(5, 150, 105, 0.05);
-  --alive-orb-bear: rgba(16, 185, 129, 0.04);
-  --alive-orb-brand: rgba(5, 150, 105, 0.06);
+  --alive-orb-bear: rgba(180, 83, 9, 0.03);
+  --alive-orb-brand: rgba(37, 99, 235, 0.06);
   color-scheme: light;
 }
 
@@ -324,11 +323,11 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.26;
+  opacity: 0.14;
 }
 
 :root[data-theme="light"] .alive-bg-canvas {
-  opacity: 0.20;
+  opacity: 0.10;
 }
 
 .alive-bg-vignette {
@@ -518,7 +517,7 @@ h4,
   justify-content: center;
   gap: 8px;
   background: var(--p1);
-  color: #04110E;
+  color: #091B1F;
   border: 1px solid transparent;
   border-radius: 4px;
   font-weight: 600;
@@ -556,7 +555,7 @@ h4,
 
 .btn-secondary:hover:not(:disabled) {
   border-color: var(--label);
-  background-color: rgba(62, 207, 142, 0.08);
+  background-color: rgba(60, 215, 157, 0.09);
 }
 
 .btn-secondary:disabled {
@@ -1109,7 +1108,7 @@ summary:focus-visible {
 
 
 /* ============================================================================
-   Uniform Editorial Emerald-Obsidian Design System (All Pages)
+   Uniform Emerald-on-Deep-Ink Design System (All Pages)
    ============================================================================ */
 .font-editorial {
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
@@ -1118,15 +1117,15 @@ summary:focus-visible {
 .editorial-grid-bg {
   background-color: var(--bg);
   background-image:
-    linear-gradient(to right, rgba(62, 207, 142, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(62, 207, 142, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(125, 211, 252, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.04) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
 :root[data-theme="light"] .editorial-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(5, 150, 105, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(5, 150, 105, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(3, 105, 161, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(3, 105, 161, 0.05) 1px, transparent 1px);
 }
 
 .landing-eyebrow {
@@ -1139,7 +1138,7 @@ summary:focus-visible {
 
 .arch-grid {
   border: 1px solid var(--line);
-  background: rgba(5, 19, 15, 0.90);
+  background: rgba(15, 29, 46, 0.90);
 }
 
 :root[data-theme="light"] .arch-grid {
@@ -1148,21 +1147,19 @@ summary:focus-visible {
 
 .landing-body-gradient {
   background: linear-gradient(
-    180deg,
-    rgba(4, 17, 14, 0.82) 0%,
-    rgba(6, 27, 22, 0.76) 32%,
-    rgba(5, 22, 18, 0.80) 68%,
-    rgba(3, 13, 11, 0.88) 100%
+    135deg,
+    rgba(19, 34, 53, 0.94) 0%,
+    rgba(24, 43, 66, 0.92) 64%,
+    rgba(43, 70, 102, 0.90) 100%
   );
 }
 
 :root[data-theme="light"] .landing-body-gradient {
   background: linear-gradient(
-    180deg,
-    rgba(244, 248, 246, 0.84) 0%,
-    rgba(236, 244, 240, 0.78) 40%,
-    rgba(230, 240, 236, 0.82) 75%,
-    rgba(244, 248, 246, 0.88) 100%
+    135deg,
+    rgba(219, 230, 242, 0.94) 0%,
+    rgba(208, 222, 238, 0.92) 64%,
+    rgba(191, 210, 232, 0.90) 100%
   );
 }
 
@@ -1172,11 +1169,11 @@ summary:focus-visible {
 }
 
 .arch-cell-hover:hover {
-  background-color: rgba(62, 207, 142, 0.045);
+  background-color: rgba(125, 211, 252, 0.08);
 }
 
 :root[data-theme="light"] .arch-cell-hover:hover {
-  background-color: rgba(5, 150, 105, 0.045);
+  background-color: rgba(13, 138, 98, 0.045);
 }
 
 .landing-stat:nth-child(even) {

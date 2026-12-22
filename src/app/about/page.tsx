@@ -162,8 +162,9 @@ export default async function AboutPage() {
               and{" "}
               <strong style={{ color: "var(--text)" }}>
                 100,000+ traders globally
-              </strong>
-              .
+              </strong>{" "}
+              through personalised mentorship, institutional partnerships, and
+              structured market education.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -225,7 +226,7 @@ export default async function AboutPage() {
                     className="flex items-center gap-3 px-3.5 py-2.5"
                     style={{
                       backgroundColor:
-                        idx < 2 ? "rgba(62, 207, 142, 0.09)" : "var(--input)",
+                        idx < 2 ? "rgba(60, 215, 157, 0.09)" : "var(--input)",
                       border: `1px solid ${
                         idx < 2 ? "var(--line-strong)" : "var(--line)"
                       }`,
@@ -326,11 +327,11 @@ export default async function AboutPage() {
                         className="absolute inset-0"
                         style={{
                           background:
-                            "linear-gradient(to top, rgba(4, 17, 14, 0.86) 0%, transparent 55%)",
+                            "linear-gradient(to top, rgba(9, 27, 31, 0.86) 0%, transparent 55%)",
                         }}
                       />
                       <figcaption className="absolute right-5 bottom-5 left-5">
-                        <span className="block text-[11px] font-bold tracking-[0.14em] uppercase text-[#4AE09E]">
+                        <span className="block text-[11px] font-bold tracking-[0.14em] uppercase text-[#4CE2AA]">
                           {partner.name} &times; {BRAND_NAME}
                         </span>
                         <span className="font-heading mt-1 block text-[15px] font-bold text-white">
@@ -500,7 +501,7 @@ export default async function AboutPage() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(to top, rgba(4, 17, 14, 0.78) 0%, transparent 55%)",
+                      "linear-gradient(to top, rgba(9, 27, 31, 0.78) 0%, transparent 55%)",
                   }}
                 />
                 <p className="font-heading absolute right-5 bottom-4 left-5 m-0 text-[15px] font-bold text-white">
@@ -574,15 +575,15 @@ export default async function AboutPage() {
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(to top, rgba(4, 17, 14, 0.84) 0%, transparent 58%)",
+                          "linear-gradient(to top, rgba(9, 27, 31, 0.84) 0%, transparent 58%)",
                       }}
                     />
                     <span
                       className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] uppercase"
                       style={{
-                        backgroundColor: "rgba(4, 17, 14, 0.84)",
-                        color: "#3ECF8E",
-                        border: "1px solid rgba(62, 207, 142, 0.4)",
+                        backgroundColor: "rgba(9, 27, 31, 0.84)",
+                        color: "#3CD79D",
+                        border: "1px solid rgba(60, 215, 157, 0.4)",
                       }}
                     >
                       <Award className="h-3.5 w-3.5" aria-hidden="true" />
@@ -678,7 +679,7 @@ export default async function AboutPage() {
             className="arch-grid p-8 text-center sm:p-12 lg:p-14"
             style={{
               backgroundImage:
-                "radial-gradient(600px 260px at 50% 0%, rgba(62, 207, 142, 0.14), transparent 72%)",
+                "radial-gradient(600px 260px at 50% 0%, rgba(60, 215, 157, 0.14), transparent 72%)",
             }}
           >
             <p className="landing-eyebrow m-0">Join {BRAND_NAME}</p>

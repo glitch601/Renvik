@@ -239,7 +239,7 @@ export function EventMediaManager({
 
       {/* Live Cover / Gallery Preview */}
       <div
-        className="relative h-[156px] w-full overflow-hidden rounded-xl bg-[#060B1C]"
+        className="relative h-[156px] w-full overflow-hidden rounded-xl bg-[#091B1F]"
         style={{ border: "1px solid var(--line)" }}
       >
         <Image
@@ -495,7 +495,7 @@ export function EventMediaManager({
             return (
               <div
                 key={`${photoUrl}-${idx}`}
-                className="group relative overflow-hidden rounded-lg bg-[#060B1C]"
+                className="group relative overflow-hidden rounded-lg bg-[#091B1F]"
                 style={{
                   border: isSelected
                     ? "2px solid var(--label)"

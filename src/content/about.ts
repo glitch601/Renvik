@@ -277,7 +277,7 @@ export const STUDENT_TESTIMONIALS: readonly StudentTestimonial[] = [
     imageUrl: "/images/programs/one-on-one-debrief.jpg",
     imageAlt:
       "Mentee Brian K. in a one-on-one risk faculty ledger review session at The Trader's Guild",
-    accent: "#3ECF8E",
+    accent: "#3CD79D",
   },
   {
     id: "mentee-amara-lagos",
@@ -361,7 +361,7 @@ export const STUDENT_TESTIMONIALS: readonly StudentTestimonial[] = [
     imageUrl: "/images/programs/cohort-classroom.jpg",
     imageAlt:
       "Lerato N. collaborating during a live cohort evaluation readiness session",
-    accent: "#3ECF8E",
+    accent: "#3CD79D",
   },
   {
     id: "mentee-tariq-dubai",

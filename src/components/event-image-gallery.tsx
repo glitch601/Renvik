@@ -60,7 +60,7 @@ export function EventImageGallery({
 
   return (
     <>
-      <div className={`group overflow-hidden bg-[#060B1C] ${className}`}>
+      <div className={`group overflow-hidden bg-[#091B1F] ${className}`}>
         <Image
           src={activeSrc}
           alt={

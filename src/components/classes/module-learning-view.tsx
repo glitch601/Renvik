@@ -1229,7 +1229,7 @@ export function ModuleLearningView({
                                   : "var(--card)",
                               color:
                                 currentSelfRating === "review"
-                                  ? "#060B1C"
+                                  ? "#091B1F"
                                   : "var(--text)",
                               border: `1px solid ${
                                 currentSelfRating === "review"

@@ -27,10 +27,10 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#060B1C",
+          backgroundColor: "#091B1F",
           backgroundImage:
-            "radial-gradient(circle at 82% 18%, rgba(37,99,235,0.28), transparent 55%), radial-gradient(circle at 8% 92%, rgba(14,165,233,0.22), transparent 55%)",
-          color: "#F1F5FF",
+            "radial-gradient(circle at 82% 18%, rgba(60,215,157,0.22), transparent 55%), radial-gradient(circle at 8% 92%, rgba(18,38,45,0.65), transparent 55%)",
+          color: "#E8F1EE",
           fontFamily: "sans-serif",
         }}
       >
@@ -94,8 +94,8 @@ export default async function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               fontSize: "15px",
-              color: "#9FB0CF",
-              border: "1px solid rgba(120, 150, 210, 0.35)",
+              color: "#A9C4BE",
+              border: "1px solid rgba(169, 206, 201, 0.28)",
               borderRadius: "999px",
               padding: "8px 18px",
             }}
@@ -110,7 +110,7 @@ export default async function OpenGraphImage() {
               fontSize: "18px",
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#38BDF8",
+              color: "#3CD79D",
               fontWeight: 700,
             }}
           >
@@ -129,7 +129,7 @@ export default async function OpenGraphImage() {
           <div
             style={{
               fontSize: "23px",
-              color: "#9FB0CF",
+              color: "#A9C4BE",
               maxWidth: "920px",
               lineHeight: 1.4,
             }}
@@ -140,7 +140,7 @@ export default async function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ fontSize: "18px", color: "#9FB0CF" }}>
+        <div style={{ fontSize: "18px", color: "#A9C4BE" }}>
           100% Educational · Zero trade signals · Serving 38+ countries across
           UTC, GMT &amp; EST sessions.
         </div>

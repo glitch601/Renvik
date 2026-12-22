@@ -62,7 +62,7 @@ export function EventsPortfolioGrid({
             >
               {/* Photo Column */}
               <div
-                className={`relative min-h-[250px] w-full overflow-hidden rounded-[24px] bg-[#060B1C] sm:min-h-[310px] lg:col-span-6 lg:min-h-[380px] ${
+                className={`relative min-h-[250px] w-full overflow-hidden rounded-[24px] bg-[#091B1F] sm:min-h-[310px] lg:col-span-6 lg:min-h-[380px] ${
                   reverseOnDesktop ? "lg:order-2" : "lg:order-1"
                 }`}
                 style={{ border: "1px solid var(--line)" }}

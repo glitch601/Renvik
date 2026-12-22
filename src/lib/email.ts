@@ -70,7 +70,7 @@ function getTrademarkWordmarkParts(rawBrandName: string): {
 
 /**
  * Builds the OTP email HTML styled after The Trader's Guild website theme
- * (obsidian-emerald #04110E canvas, #071814 card, #3ECF8E accents, and the
+ * (deep-ink #091B1F canvas, #12262D card, #3CD79D accents, and the
  * two-weight THE TRADER'S GUILD trademark lockup). Uses pure email-safe HTML
  * tables with zero external image dependencies or tracking pixels so it
  * renders crisply in Gmail/Outlook/Apple Mail and stays friendly to Primary
@@ -98,38 +98,38 @@ function buildOtpHtml(name: string, code: string): string {
   <meta name="supported-color-schemes" content="dark">
   <title>${safeCode} is your ${safeBrand} verification code</title>
 </head>
-<body style="margin:0;padding:0;background-color:#04110E;color:#F2F7F4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#04110E;">
+<body style="margin:0;padding:0;background-color:#091B1F;color:#E8F1EE;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#091B1F;">
     ${preheader}&#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847;
   </div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#04110E;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#091B1F;">
     <tr>
       <td align="center" style="padding:36px 16px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;width:100%;background-color:#071814;border:1px solid #1A3A31;border-radius:12px;overflow:hidden;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;width:100%;background-color:#12262D;border:1px solid #213E47;border-radius:12px;overflow:hidden;">
           <tr>
-            <td style="height:3px;line-height:3px;font-size:0;background-color:#10B981;background-image:linear-gradient(90deg,#10B981 0%,#3ECF8E 50%,#10B981 100%);">&nbsp;</td>
+            <td style="height:3px;line-height:3px;font-size:0;background-color:#22B582;background-image:linear-gradient(90deg,#22B582 0%,#3CD79D 50%,#22B582 100%);">&nbsp;</td>
           </tr>
           <tr>
-            <td style="padding:24px 32px 20px;border-bottom:1px solid #142E27;">
+            <td style="padding:24px 32px 20px;border-bottom:1px solid #1C353D;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                 <tr>
                   <td align="left" valign="middle">
                     <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                       <tr>
-                        <td valign="middle" style="width:28px;height:28px;background-color:#0B2A22;border:1px solid #2A634E;border-radius:6px;text-align:center;vertical-align:middle;font-size:14px;font-weight:800;line-height:26px;color:#3ECF8E;">
+                        <td valign="middle" style="width:28px;height:28px;background-color:#0D2026;border:1px solid #2A5B52;border-radius:6px;text-align:center;vertical-align:middle;font-size:14px;font-weight:800;line-height:26px;color:#3CD79D;">
                           &#9650;
                         </td>
                         <td valign="middle" style="padding-left:10px;white-space:nowrap;">
                           <span style="font-size:15px;font-weight:800;letter-spacing:0.04em;color:#FFFFFF;">${safePrimary}</span>${
                             safeSecondary
-                              ? `<span style="font-size:15px;font-weight:500;letter-spacing:0.04em;color:#E6F2ED;">&nbsp;${safeSecondary}</span>`
+                              ? `<span style="font-size:15px;font-weight:500;letter-spacing:0.04em;color:#E8F1EE;">&nbsp;${safeSecondary}</span>`
                               : ""
-                          }<sup style="font-size:8px;font-weight:700;letter-spacing:0.04em;color:#93ABA3;vertical-align:super;line-height:0;">&nbsp;TM</sup>
+                          }<sup style="font-size:8px;font-weight:700;letter-spacing:0.04em;color:#A9C4BE;vertical-align:super;line-height:0;">&nbsp;TM</sup>
                         </td>
                       </tr>
                     </table>
                   </td>
-                  <td align="right" valign="middle" style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#3ECF8E;white-space:nowrap;">
+                  <td align="right" valign="middle" style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#3CD79D;white-space:nowrap;">
                     Security
                   </td>
                 </tr>
@@ -138,39 +138,39 @@ function buildOtpHtml(name: string, code: string): string {
           </tr>
           <tr>
             <td style="padding:32px 32px 28px;">
-              <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#3ECF8E;">
+              <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#3CD79D;">
                 Email Verification
               </p>
-              <h1 style="margin:0 0 14px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-0.02em;color:#F2F7F4;">
+              <h1 style="margin:0 0 14px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-0.02em;color:#E8F1EE;">
                 Verify your email address
               </h1>
-              <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#9FB5AD;">
-                Hi <strong style="color:#F2F7F4;font-weight:600;">${safeName}</strong>, enter the 6-digit verification code below to confirm your email for ${safeBrand}. This code expires in <strong style="color:#F2F7F4;font-weight:600;">10 minutes</strong>.
+              <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#A9C4BE;">
+                Hi <strong style="color:#E8F1EE;font-weight:600;">${safeName}</strong>, enter the 6-digit verification code below to confirm your email for ${safeBrand}. This code expires in <strong style="color:#E8F1EE;font-weight:600;">10 minutes</strong>.
               </p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">
                 <tr>
-                  <td align="center" style="padding:22px 16px;background-color:#04110E;border:1px solid #235947;border-radius:10px;">
-                    <span style="display:inline-block;padding-left:0.28em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace;font-size:34px;font-weight:700;line-height:1.2;letter-spacing:0.28em;color:#3ECF8E;-webkit-user-select:all;user-select:all;">${safeCode}</span>
+                  <td align="center" style="padding:22px 16px;background-color:#091B1F;border:1px solid #2A5B52;border-radius:10px;">
+                    <span style="display:inline-block;padding-left:0.28em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace;font-size:34px;font-weight:700;line-height:1.2;letter-spacing:0.28em;color:#3CD79D;-webkit-user-select:all;user-select:all;">${safeCode}</span>
                   </td>
                 </tr>
               </table>
-              <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#93ABA3;">
+              <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#A9C4BE;">
                 Never share this code with anyone. ${safeBrand} staff will never ask you for your verification code or password.
               </p>
-              <p style="margin:0;font-size:13px;line-height:1.6;color:#7A948B;">
+              <p style="margin:0;font-size:13px;line-height:1.6;color:#84A3A0;">
                 If you did not request this code, you can safely ignore this email.
               </p>
             </td>
           </tr>
           <tr>
-            <td style="padding:20px 32px;background-color:#051310;border-top:1px solid #142E27;">
-              <p style="margin:0 0 6px;font-size:12px;line-height:1.5;color:#93ABA3;">
-                <strong style="color:#D6E6E0;font-weight:600;">${safeBrand}</strong> &middot; ${safeDomain}
+            <td style="padding:20px 32px;background-color:#0B1E23;border-top:1px solid #1C353D;">
+              <p style="margin:0 0 6px;font-size:12px;line-height:1.5;color:#A9C4BE;">
+                <strong style="color:#DCEBE6;font-weight:600;">${safeBrand}</strong> &middot; ${safeDomain}
               </p>
-              <p style="margin:0 0 10px;font-size:12px;line-height:1.5;color:#7A948B;">
-                Need help? Reply to this email or contact <a href="mailto:${safeSupportEmail}" style="color:#3ECF8E;text-decoration:none;">${safeSupportEmail}</a>.
+              <p style="margin:0 0 10px;font-size:12px;line-height:1.5;color:#84A3A0;">
+                Need help? Reply to this email or contact <a href="mailto:${safeSupportEmail}" style="color:#3CD79D;text-decoration:none;">${safeSupportEmail}</a>.
               </p>
-              <p style="margin:0;font-size:11px;line-height:1.5;color:#627C73;">
+              <p style="margin:0;font-size:11px;line-height:1.5;color:#688885;">
                 ${safeBrand} provides trading education only &mdash; not financial advice or signals. &copy; ${year} ${safeBrand}.
               </p>
             </td>

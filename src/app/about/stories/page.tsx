@@ -120,7 +120,7 @@ export default async function StudentStoriesPage() {
             className="arch-grid p-8 text-center sm:p-12"
             style={{
               backgroundImage:
-                "radial-gradient(600px 260px at 50% 0%, rgba(62, 207, 142, 0.14), transparent 72%)",
+                "radial-gradient(600px 260px at 50% 0%, rgba(60, 215, 157, 0.14), transparent 72%)",
             }}
           >
             <h2

@@ -44,7 +44,7 @@ export function HeroShowcaseCarousel({
     <section
       aria-roledescription="carousel"
       aria-label={`${BRAND_NAME} multi-asset execution charts, global rebrand summit, prop-firm desk progression, and alumni milestones`}
-      className="group relative h-[400px] w-full overflow-hidden rounded-[28px] bg-[#060B1C] shadow-xl sm:h-[480px] lg:h-[540px] 2xl:h-[600px]"
+      className="group relative h-[400px] w-full overflow-hidden rounded-[28px] bg-[#091B1F] shadow-xl sm:h-[480px] lg:h-[540px] 2xl:h-[600px]"
       style={{ border: "1px solid var(--line)" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

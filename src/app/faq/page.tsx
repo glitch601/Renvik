@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { getActiveContactChannels } from "@/lib/academy-content";
 import {
@@ -78,37 +80,120 @@ export default async function FaqPage() {
   const isAdmin = session?.user?.role === "ADMIN";
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="editorial-grid-bg flex min-h-dvh flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <SiteHeader isSignedIn={isSignedIn} isAdmin={isAdmin} />
 
-      <main
-        id="main-content"
-        className="w-full flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-12 xl:px-10"
-      >
-        <div className="glass-card p-6 sm:p-8 lg:p-10">
-          <div
-            className="mb-8 pb-6"
+      <main id="main-content" className="landing-body-gradient w-full flex-1">
+        <div className="mx-auto w-full max-w-[1680px] space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:space-y-16 lg:px-8 lg:py-16 xl:px-10">
+          {/* Open editorial page header — zero enclosing card box */}
+          <header
+            className="pb-10"
             style={{ borderBottom: "1px solid var(--line)" }}
           >
-            <p
-              className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase"
-              style={{ color: "var(--label)" }}
-            >
-              {BRAND_NAME} Global Knowledge Base &bull; Est. {FOUNDING_YEAR}
+            <p className="landing-eyebrow m-0">
+              {BRAND_NAME} Global Knowledge Base &middot; Est. {FOUNDING_YEAR}
             </p>
-            <h1
-              className="font-heading mt-2 mb-0 text-[28px] font-extrabold tracking-[-0.025em] sm:text-[34px]"
-              style={{ color: "var(--text)" }}
-            >
-              Institutional Overview, Heritage &amp; FAQ
-            </h1>
-          </div>
 
+            <div className="mt-3 max-w-[64ch]">
+              <h1
+                className="font-editorial m-0 font-semibold tracking-[-0.02em]"
+                style={{
+                  color: "var(--text)",
+                  fontSize: "clamp(34px, 4.6vw, 58px)",
+                  lineHeight: 1.05,
+                }}
+              >
+                Institutional Overview,{" "}
+                <em className="italic" style={{ color: "var(--p1)" }}>
+                  Heritage &amp; FAQ
+                </em>
+              </h1>
+              <p
+                className="mt-4 mb-0 max-w-[58ch] text-[15.5px] leading-[1.68] sm:text-[16.5px]"
+                style={{ color: "var(--muted)" }}
+              >
+                Clear answers on our four-term curriculum, prop-firm
+                incubation pathways, AI trade journal telemetry, account
+                verification, and global rebrand from {LEGACY_BRAND_NAME}.
+              </p>
+            </div>
+
+            {/* Quiet inline facts strip (borrowed from /events) */}
+            <dl className="mt-8 mb-0 flex flex-wrap gap-x-10 gap-y-3">
+              {[
+                { value: String(FAQ_ITEMS.length), label: "Institutional guides" },
+                { value: "4", label: "Graded academic terms" },
+                { value: "38+", label: "Countries served" },
+                { value: "100%", label: "Educational only" },
+              ].map((item) => (
+                <div key={item.label} className="flex items-baseline gap-2.5">
+                  <dt
+                    className="font-editorial text-[22px] font-semibold tracking-[-0.02em]"
+                    style={{ color: "var(--text)" }}
+                  >
+                    {item.value}
+                  </dt>
+                  <dd
+                    className="m-0 text-[13px]"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    {item.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </header>
+
+          {/* Main open-canvas overview + interactive FAQ explorer */}
           <InstitutionalFaqSection />
+
+          {/* Flat editorial support handoff band */}
+          <section
+            aria-labelledby="faq-help-handoff"
+            className="flex flex-col items-start justify-between gap-6 pt-12 lg:flex-row lg:items-center"
+            style={{ borderTop: "1px solid var(--line)" }}
+          >
+            <div className="max-w-[58ch]">
+              <p className="landing-eyebrow m-0">Still have a question?</p>
+              <h2
+                id="faq-help-handoff"
+                className="font-editorial mt-2 mb-0 text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[36px]"
+                style={{ color: "var(--text)" }}
+              >
+                Visit the Help Center or reach our{" "}
+                <em className="italic" style={{ color: "var(--p1)" }}>
+                  support desk directly.
+                </em>
+              </h2>
+              <p
+                className="mt-3 mb-0 text-[14.5px] leading-[1.68]"
+                style={{ color: "var(--muted)" }}
+              >
+                Need assistance with 6-digit email verification codes, password
+                recovery, or partnership inquiries? Our team responds through
+                our official channels listed below.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/help"
+                className="btn-primary h-11 px-6 text-[14px] no-underline"
+              >
+                <span>Go to Help Center</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/events/sponsorships"
+                className="btn-secondary h-11 px-6 text-[14px] no-underline"
+              >
+                Sponsorship Inquiries
+              </Link>
+            </div>
+          </section>
         </div>
       </main>
 

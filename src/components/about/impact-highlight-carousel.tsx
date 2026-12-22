@@ -208,7 +208,7 @@ export function ImpactHighlightCarousel({
               className="arch-cell arch-cell-hover flex cursor-pointer items-center gap-3 p-4 text-left"
               style={{
                 backgroundColor: isSelected
-                  ? "rgba(62, 207, 142, 0.10)"
+                  ? "rgba(60, 215, 157, 0.10)"
                   : "transparent",
                 borderRight: idx % 2 === 0 ? "1px solid var(--line)" : "none",
                 borderBottom: idx < 2 ? "1px solid var(--line)" : "none",

@@ -64,29 +64,29 @@ const NAV_GROUPS: readonly NavLinkGroup[] = [
     icon: Home,
     links: [
       {
-        href: "/#explore",
-        label: "Explore the Platform",
-        icon: Layers,
-      },
-      {
-        href: "/#locations-events",
-        label: "Hubs & Live Events",
-        icon: Calendar,
-      },
-      {
-        href: "/#how-it-works",
-        label: "Your Pathway",
-        icon: BarChart3,
-      },
-      {
-        href: "/#heritage",
-        label: "Our Story",
+        href: "/#who-we-are",
+        label: "Who We Are & Mission",
         icon: History,
       },
       {
-        href: "/#get-started",
-        label: "Get Started",
+        href: "/#what-we-do",
+        label: "What We Do",
+        icon: Layers,
+      },
+      {
+        href: "/#track-record",
+        label: "Track Record & Partners",
+        icon: BarChart3,
+      },
+      {
+        href: "/#physical-presence",
+        label: "Physical Hubs",
         icon: Building2,
+      },
+      {
+        href: "/#events",
+        label: "Events & Experiences",
+        icon: Calendar,
       },
     ],
   },
@@ -405,7 +405,7 @@ export function SiteHeader({
                         ? "var(--text)"
                         : "var(--muted)",
                     backgroundColor: isHovered
-                      ? "rgba(62, 207, 142, 0.08)"
+                      ? "rgba(60, 215, 157, 0.08)"
                       : "transparent",
                   }}
                 >

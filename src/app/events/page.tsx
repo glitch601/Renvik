@@ -251,22 +251,24 @@ export default async function EventsPage() {
             className="m-0 text-[11px] font-semibold tracking-[0.18em] uppercase"
             style={{ color: "var(--label)" }}
           >
-            Events
+            Events &amp; Industry Engagement
           </p>
           <div className="mt-2.5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-[56ch]">
+            <div className="max-w-[58ch]">
               <h1
                 className="font-heading m-0 text-[30px] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[42px]"
                 style={{ color: "var(--text)" }}
               >
-                Global events &amp; partnerships
+                Events, Seminars &amp; Workshops
               </h1>
               <p
                 className="mt-3 mb-0 text-[15px] leading-[1.6]"
                 style={{ color: "var(--muted)" }}
               >
-                Select a category below to open its dedicated page with full
-                schedules, galleries, history, or sponsor details.
+                Engage with experienced market participants, industry
+                representatives and fellow traders through live seminars and
+                workshops—or explore schedules, galleries and insights from our
+                previous events.
               </p>
             </div>
 
@@ -338,7 +340,7 @@ export default async function EventsPage() {
                       <span
                         className="flex h-10 w-10 items-center justify-center rounded-lg"
                         style={{
-                          backgroundColor: "rgba(62, 207, 142, 0.12)",
+                          backgroundColor: "rgba(60, 215, 157, 0.12)",
                           color: "var(--label)",
                         }}
                       >
