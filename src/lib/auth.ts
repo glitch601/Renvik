@@ -11,9 +11,11 @@ import { signInSchema } from "@/lib/validators";
 import {
   checkLoginRateLimit,
   clearFailedLogins,
+  consumeSingleUseNonce,
   extractClientIp,
   recordFailedLogin,
 } from "@/lib/rate-limit";
+import { derivePurposeKey } from "@/lib/security-secrets";
 import {
   createDeviceSession,
   isDeviceSessionActive,
@@ -36,20 +38,18 @@ class InvalidCredentialsError extends CredentialsSignin {
 const DUMMY_PASSWORD_HASH =
   "$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHRzb21lc2FsdA$RdescudvJCsgt3ub+b+dWRWJTmaaJObG";
 
-function getInternalProofSecret(): string {
-  return (
-    process.env.AUTH_SECRET?.trim() ||
-    "dev-only-auth-proof-secret-change-in-production"
-  );
+function getInternalProofSecret(): Buffer {
+  return derivePurposeKey("otp-signin-proof");
 }
 
 /**
- * Generates a short-lived (30s) HMAC-signed proof token used exclusively on the server
- * to sign a user in immediately after successful 6-digit OTP email verification.
+ * Generates a short-lived (30s), single-use HMAC-signed proof token used exclusively
+ * on the server to sign a user in immediately after successful 6-digit OTP verification.
  */
 export function createOtpSignInProof(userId: string): string {
   const exp = Date.now() + 30_000;
-  const payload = `${userId}.${exp}`;
+  const nonce = crypto.randomBytes(16).toString("hex");
+  const payload = `${userId}.${exp}.${nonce}`;
   const sig = crypto
     .createHmac("sha256", getInternalProofSecret())
     .update(payload)
@@ -57,23 +57,33 @@ export function createOtpSignInProof(userId: string): string {
   return `${payload}.${sig}`;
 }
 
-function verifyOtpSignInProof(proof: string): string | null {
+export async function verifyAndConsumeOtpSignInProof(
+  proof: string,
+): Promise<string | null> {
   const parts = proof.split(".");
-  if (parts.length !== 3) return null;
-  const [userId, expStr, providedSig] = parts;
-  if (!userId || !expStr || !providedSig) return null;
+  if (parts.length !== 4) return null;
+  const [userId, expStr, nonce, providedSig] = parts;
+  if (!userId || !expStr || !nonce || !providedSig) return null;
+  if (!/^[0-9a-f]{32}$/i.test(nonce) || !/^[0-9a-f]{64}$/i.test(providedSig)) {
+    return null;
+  }
 
   const exp = Number(expStr);
   if (!Number.isFinite(exp) || Date.now() > exp) return null;
 
   const expectedSig = crypto
     .createHmac("sha256", getInternalProofSecret())
-    .update(`${userId}.${expStr}`)
+    .update(`${userId}.${expStr}.${nonce}`)
     .digest("hex");
 
   const a = Buffer.from(providedSig, "hex");
   const b = Buffer.from(expectedSig, "hex");
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return null;
+  }
+
+  const firstUse = await consumeSingleUseNonce("otp-signin-proof", nonce, 60);
+  if (!firstUse) {
     return null;
   }
 
@@ -93,7 +103,7 @@ export const isGoogleAuthConfigured = Boolean(
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
-  trustHost: true,
+  trustHost: !isProd || process.env.AUTH_TRUST_HOST === "true",
   session: {
     strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60, // 30 days
@@ -167,7 +177,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           typeof credentials?.otpProof === "string" &&
           credentials.otpProof.length > 0
         ) {
-          const verifiedUserId = verifyOtpSignInProof(credentials.otpProof);
+          const verifiedUserId = await verifyAndConsumeOtpSignInProof(
+            credentials.otpProof,
+          );
           if (!verifiedUserId) {
             throw new InvalidCredentialsError();
           }

@@ -4,6 +4,7 @@ import { APP_URL, CURRENT_TERMS_VERSION } from "@/lib/brand";
 import { prisma } from "@/lib/prisma";
 import {
   consumeCheckoutRateLimit,
+  consumeMpesaStkRateLimits,
   extractClientIp,
   hashIdentifier,
 } from "@/lib/rate-limit";
@@ -23,7 +24,10 @@ import {
 } from "@/lib/payments/catalog";
 import { generatePaymentReference } from "@/lib/payments/crypto";
 import { CUSTOMER_METHOD_LABELS } from "@/lib/payments/types";
-import { createStripeCheckoutSession } from "@/lib/payments/gateways/stripe";
+import {
+  createStripeCheckoutSession,
+  createStripePaymentIntent,
+} from "@/lib/payments/gateways/stripe";
 import { createPayPalOrder } from "@/lib/payments/gateways/paypal";
 import { initializePaystackTransaction } from "@/lib/payments/gateways/paystack";
 import {
@@ -32,6 +36,8 @@ import {
 } from "@/lib/payments/gateways/mpesa-daraja";
 import {
   validateMethodAmountLimits,
+  validatePesaLinkAccountNumber,
+  validatePesaLinkPhone,
   validateSafaricomMpesaPhone,
 } from "@/lib/payments/validation";
 
@@ -251,6 +257,37 @@ export async function POST(request: Request) {
     }
     normalizedPhone = phoneCheck.normalized;
     maskedPhone = maskKenyanPhone(normalizedPhone);
+    const stkLimit = await consumeMpesaStkRateLimits({
+      ip: clientIp,
+      normalizedPhone,
+    });
+    if (!stkLimit.allowed) {
+      return NextResponse.json(
+        { ok: false, message: stkLimit.message },
+        {
+          status: 429,
+          headers: { "Retry-After": String(stkLimit.retryAfterSeconds) },
+        },
+      );
+    }
+  }
+
+  let maskedPesaLinkAccount: string | null = null;
+  let maskedPesaLinkPhone: string | null = null;
+  if (input.method === "pesalink") {
+    const acctRes = validatePesaLinkAccountNumber(
+      input.senderBank || "Other PesaLink-Enabled Bank",
+      input.senderAccountNumber || "",
+    );
+    if (!acctRes.ok) {
+      return NextResponse.json({ ok: false, message: acctRes.message }, { status: 400 });
+    }
+    const phoneRes = validatePesaLinkPhone(input.senderPhone || "");
+    if (!phoneRes.ok) {
+      return NextResponse.json({ ok: false, message: phoneRes.message }, { status: 400 });
+    }
+    maskedPesaLinkAccount = acctRes.masked;
+    maskedPesaLinkPhone = phoneRes.masked;
   }
 
   // Smart backend router — completely encapsulated from the client
@@ -311,12 +348,12 @@ export async function POST(request: Request) {
       amountMinor: item.amountMinor,
       usdEquivalentCents: item.priceUsdCents,
       status: "PENDING",
-      payerPhoneMasked: maskedPhone,
+      payerPhoneMasked: maskedPhone ?? maskedPesaLinkPhone,
       customerNote:
         input.method === "pesalink" && input.senderBank
-          ? `${input.senderBank}${input.billingName ? ` — ${input.billingName}` : ""}`.slice(0, 280)
+          ? `${input.senderBank} · ${input.billingName || ""} · Acct ${maskedPesaLinkAccount || "••••"}`.slice(0, 280)
           : input.billingName
-            ? `${input.billingName}${input.billingCountry ? ` (${input.billingCountry})` : ""}`.slice(0, 280)
+            ? `${input.billingName}${input.billingCountry ? ` (${input.billingCountry})` : ""}${input.billingPostalCode ? ` ${input.billingPostalCode}` : ""}`.slice(0, 280)
             : null,
       consentVersion: settings.consentVersion,
       consentAcceptedAt,
@@ -343,6 +380,47 @@ export async function POST(request: Request) {
 
   try {
     if (resolved.provider === "STRIPE") {
+      const pubKey = String(gatewayCfg.publicConfig.publishableKey || "").trim();
+      const useInlineElements = /^pk_(test|live)_[A-Za-z0-9]+$/.test(pubKey);
+
+      if (useInlineElements) {
+        const intentRes = await createStripePaymentIntent({
+          credentials: {
+            secretKey: gatewayCfg.secrets.secretKey || "",
+            webhookSecret: gatewayCfg.secrets.webhookSecret,
+            statementDescriptor: String(gatewayCfg.publicConfig.statementDescriptor || ""),
+            mode: gatewayCfg.mode,
+          },
+          reference,
+          customerEmail: dbUser.email,
+          itemTitle: item.title,
+          amountMinor: item.amountMinor,
+          currency: item.currency,
+          metadata: {
+            userId: dbUser.id,
+            itemType: item.itemType,
+            itemId: item.itemId,
+            billingName: input.billingName || "",
+            billingCountry: input.billingCountry || "",
+            billingPostalCode: input.billingPostalCode || "",
+            consentHash: consentTextHash.slice(0, 32),
+          },
+        });
+
+        await prisma.paymentTransaction.update({
+          where: { id: txRow.id },
+          data: { providerRef: intentRes.paymentIntentId, status: "PROCESSING" },
+        });
+
+        return NextResponse.json({
+          ok: true,
+          flow: "stripe_intent",
+          reference,
+          clientSecret: intentRes.clientSecret,
+          returnPath: item.returnPath,
+        });
+      }
+
       const sessionRes = await createStripeCheckoutSession({
         credentials: {
           secretKey: gatewayCfg.secrets.secretKey || "",

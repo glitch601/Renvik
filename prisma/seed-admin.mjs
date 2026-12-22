@@ -6,10 +6,28 @@ const prisma = new PrismaClient();
 const ADMIN_EMAIL = (
   process.env.ADMIN_EMAIL?.trim() || "info@thetradersgulid.com"
 ).toLowerCase();
-const ADMIN_PASSWORD =
-  process.env.ADMIN_PASSWORD?.trim() || "TraderGulidAdmin#2026!";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD?.trim() || "";
 const ADMIN_NAME = process.env.ADMIN_NAME?.trim() || "The Trader's Guild Admin";
 const TERMS_VERSION = process.env.CURRENT_TERMS_VERSION?.trim() || "2026-01";
+
+function assertStrongAdminPassword(password) {
+  if (!password) {
+    throw new Error(
+      "ADMIN_PASSWORD environment variable is required to run seed:admin. Never use default passwords.",
+    );
+  }
+  if (
+    password.length < 16 ||
+    !/[a-z]/.test(password) ||
+    !/[A-Z]/.test(password) ||
+    !/[0-9]/.test(password) ||
+    !/[^A-Za-z0-9]/.test(password)
+  ) {
+    throw new Error(
+      "ADMIN_PASSWORD must be at least 16 characters and include uppercase, lowercase, number, and symbol characters.",
+    );
+  }
+}
 
 const DEFAULT_TELEGRAM_COMMUNITIES = [
   {
@@ -145,6 +163,8 @@ const DEFAULT_COURSES = [
 ];
 
 async function main() {
+  assertStrongAdminPassword(ADMIN_PASSWORD);
+
   const passwordHash = await argon2.hash(ADMIN_PASSWORD, {
     type: argon2.argon2id,
     memoryCost: 65536,

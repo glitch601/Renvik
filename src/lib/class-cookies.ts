@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { derivePurposeKey } from "@/lib/security-secrets";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -40,11 +41,8 @@ export interface CourseProgressSnapshot {
   cachedAt: number;
 }
 
-function getCookieSigningSecret(): string {
-  return (
-    process.env.AUTH_SECRET?.trim() ||
-    "dev-only-class-cookie-secret-change-in-production"
-  );
+function getCookieSigningSecret(): Buffer {
+  return derivePurposeKey("class-cookie-hmac");
 }
 
 function signPayload(encodedPayload: string): string {

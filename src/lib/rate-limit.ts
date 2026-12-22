@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
+import net from "node:net";
 import { Redis } from "@upstash/redis";
+import { derivePurposeKey } from "@/lib/security-secrets";
 
 export interface RateLimitResult {
   allowed: boolean;
@@ -11,10 +13,17 @@ export interface RateLimitResult {
 const DAILY_GLOBAL_SIGNUP_LIMIT = 100;
 const DAILY_IP_SIGNUP_LIMIT = 5;
 const LOGIN_FAIL_LIMIT = 5;
+const LOGIN_ACCOUNT_FAIL_LIMIT = 8;
+const LOGIN_IP_SPRAY_LIMIT = 15;
 const LOGIN_FAIL_WINDOW_SECONDS = 15 * 60; // 15 minutes
 const OTP_RESEND_COOLDOWN_SECONDS = 60;
 const OTP_HOURLY_LIMIT = 5;
+const OTP_IP_HOURLY_LIMIT = 10;
 const OTP_HOURLY_WINDOW_SECONDS = 60 * 60; // 1 hour
+const MPESA_PHONE_HOURLY_LIMIT = 3;
+const MPESA_PHONE_DAILY_LIMIT = 6;
+const MPESA_IP_HOURLY_LIMIT = 6;
+const MPESA_GLOBAL_DAILY_LIMIT = 150;
 
 interface MemoryBucket {
   count: number;
@@ -95,25 +104,109 @@ export function getNairobiDayWindow(now: Date = new Date()): {
   return { dayKey, secondsUntilReset };
 }
 
-export function extractClientIp(headers: Headers): string {
-  const forwardedFor = headers.get("x-forwarded-for");
-  if (forwardedFor) {
-    const first = forwardedFor.split(",")[0]?.trim();
-    if (first) return first;
+function normalizeValidIp(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  let candidate = raw.trim();
+  if (!candidate) return null;
+
+  const ipv4WithPort = candidate.match(/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/);
+  if (ipv4WithPort?.[1]) {
+    candidate = ipv4WithPort[1];
+  } else if (candidate.startsWith("[") && candidate.includes("]")) {
+    candidate = candidate.slice(1, candidate.indexOf("]"));
   }
-  const realIp = headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
-  return "127.0.0.1";
+
+  candidate = candidate.replace(/^::ffff:/i, "");
+  return net.isIP(candidate) !== 0 ? candidate : null;
+}
+
+function getTrustedProxyHops(): number {
+  const raw = process.env.TRUSTED_PROXY_HOPS?.trim();
+  if (raw !== undefined && raw !== "") {
+    const parsed = Number.parseInt(raw, 10);
+    if (Number.isInteger(parsed) && parsed >= 0 && parsed <= 10) {
+      return parsed;
+    }
+  }
+  return 1;
+}
+
+/**
+ * Extracts the client IP without trusting client-spoofable leftmost X-Forwarded-For values.
+ * - Uses an explicit edge-verified header when TRUSTED_IP_HEADER is set (e.g. cf-connecting-ip),
+ *   or x-vercel-forwarded-for when running on Vercel.
+ * - Otherwise selects the rightmost untrusted hop from X-Forwarded-For based on TRUSTED_PROXY_HOPS
+ *   (default 1 reverse-proxy hop). If TRUSTED_PROXY_HOPS=0, X-Forwarded-For is ignored completely.
+ */
+export function extractClientIp(headers: Headers): string {
+  const configuredHeader = process.env.TRUSTED_IP_HEADER?.trim().toLowerCase();
+  if (configuredHeader) {
+    const val = headers.get(configuredHeader)?.split(",")[0]?.trim();
+    const valid = normalizeValidIp(val);
+    if (valid) return valid;
+  }
+
+  if (process.env.VERCEL === "1") {
+    const vercelIp = normalizeValidIp(
+      headers.get("x-vercel-forwarded-for")?.split(",")[0],
+    );
+    if (vercelIp) return vercelIp;
+  }
+
+  const hops = getTrustedProxyHops();
+  if (hops > 0) {
+    const forwardedFor = headers.get("x-forwarded-for");
+    if (forwardedFor) {
+      const parts = forwardedFor
+        .split(",")
+        .map((part) => normalizeValidIp(part))
+        .filter((ip): ip is string => ip !== null);
+      if (parts.length > 0) {
+        const index = Math.max(0, parts.length - hops);
+        const selected = parts[index];
+        if (selected) return selected;
+      }
+    }
+
+    const realIp = normalizeValidIp(headers.get("x-real-ip"));
+    if (realIp) return realIp;
+  }
+
+  return process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1";
 }
 
 export function hashIdentifier(value: string): string {
-  const secret =
-    process.env.AUTH_SECRET?.trim() || "dev-rate-limit-hash-salt";
   return crypto
-    .createHmac("sha256", secret)
+    .createHmac("sha256", derivePurposeKey("rate-limit-identifier-hmac"))
     .update(value)
     .digest("hex")
     .slice(0, 32);
+}
+
+/**
+ * Atomically consumes a single-use nonce (returns true on first use, false on replay).
+ */
+export async function consumeSingleUseNonce(
+  namespace: string,
+  nonce: string,
+  ttlSeconds: number,
+): Promise<boolean> {
+  const key = `nonce:${namespace}:${hashIdentifier(nonce)}`;
+  const backend = ensureRateLimitBackend();
+
+  if (backend === "memory") {
+    const store = getMemoryStore();
+    const now = Date.now();
+    const existing = store.get(key);
+    if (existing && existing.expiresAt > now) {
+      return false;
+    }
+    store.set(key, { count: 1, expiresAt: now + ttlSeconds * 1000 });
+    return true;
+  }
+
+  const res = await backend.set(key, 1, { nx: true, ex: ttlSeconds });
+  return res === "OK";
 }
 
 async function incrementCounter(
@@ -182,7 +275,7 @@ async function deleteKey(key: string): Promise<void> {
 
 /**
  * Checks if daily global (100/day) and per-IP (5/day) sign-up limits allow a new sign-up.
- * Does not increment until `consumeSignupLimits` is called when creating a brand-new user.
+ * Does not increment until `consumeSignupLimits` is called when creating or updating an unverified user.
  */
 export async function checkSignupLimits(ip: string): Promise<RateLimitResult> {
   const { dayKey, secondsUntilReset } = getNairobiDayWindow();
@@ -269,20 +362,43 @@ export async function checkLoginRateLimit(
   ip: string,
   email: string,
 ): Promise<RateLimitResult> {
-  const key = `rl:login:fail:${hashIdentifier(`${ip}:${email.toLowerCase()}`)}`;
-  const state = await getCounter(key);
-  if (state.count >= LOGIN_FAIL_LIMIT) {
+  const normalizedEmail = email.toLowerCase();
+  const pairKey = `rl:login:fail:${hashIdentifier(`${ip}:${normalizedEmail}`)}`;
+  const accountKey = `rl:login:acct:${hashIdentifier(normalizedEmail)}`;
+  const ipKey = `rl:login:ip:${hashIdentifier(ip)}`;
+
+  const [pairState, accountState, ipState] = await Promise.all([
+    getCounter(pairKey),
+    getCounter(accountKey),
+    getCounter(ipKey),
+  ]);
+
+  if (
+    pairState.count >= LOGIN_FAIL_LIMIT ||
+    accountState.count >= LOGIN_ACCOUNT_FAIL_LIMIT ||
+    ipState.count >= LOGIN_IP_SPRAY_LIMIT
+  ) {
+    const retryAfter = Math.max(
+      pairState.count >= LOGIN_FAIL_LIMIT ? pairState.ttl : 0,
+      accountState.count >= LOGIN_ACCOUNT_FAIL_LIMIT ? accountState.ttl : 0,
+      ipState.count >= LOGIN_IP_SPRAY_LIMIT ? ipState.ttl : 0,
+    );
     return {
       allowed: false,
       remaining: 0,
-      retryAfterSeconds: state.ttl || LOGIN_FAIL_WINDOW_SECONDS,
+      retryAfterSeconds: retryAfter || LOGIN_FAIL_WINDOW_SECONDS,
       message:
         "Too many failed sign-in attempts. Please wait 15 minutes and try again.",
     };
   }
+
   return {
     allowed: true,
-    remaining: LOGIN_FAIL_LIMIT - state.count,
+    remaining: Math.min(
+      LOGIN_FAIL_LIMIT - pairState.count,
+      LOGIN_ACCOUNT_FAIL_LIMIT - accountState.count,
+      LOGIN_IP_SPRAY_LIMIT - ipState.count,
+    ),
     retryAfterSeconds: 0,
   };
 }
@@ -291,20 +407,38 @@ export async function recordFailedLogin(
   ip: string,
   email: string,
 ): Promise<RateLimitResult> {
-  const key = `rl:login:fail:${hashIdentifier(`${ip}:${email.toLowerCase()}`)}`;
-  const res = await incrementCounter(key, LOGIN_FAIL_WINDOW_SECONDS);
-  if (res.count >= LOGIN_FAIL_LIMIT) {
+  const normalizedEmail = email.toLowerCase();
+  const pairKey = `rl:login:fail:${hashIdentifier(`${ip}:${normalizedEmail}`)}`;
+  const accountKey = `rl:login:acct:${hashIdentifier(normalizedEmail)}`;
+  const ipKey = `rl:login:ip:${hashIdentifier(ip)}`;
+
+  const [pairRes, accountRes, ipRes] = await Promise.all([
+    incrementCounter(pairKey, LOGIN_FAIL_WINDOW_SECONDS),
+    incrementCounter(accountKey, LOGIN_FAIL_WINDOW_SECONDS),
+    incrementCounter(ipKey, LOGIN_FAIL_WINDOW_SECONDS),
+  ]);
+
+  if (
+    pairRes.count >= LOGIN_FAIL_LIMIT ||
+    accountRes.count >= LOGIN_ACCOUNT_FAIL_LIMIT ||
+    ipRes.count >= LOGIN_IP_SPRAY_LIMIT
+  ) {
     return {
       allowed: false,
       remaining: 0,
-      retryAfterSeconds: res.ttl,
+      retryAfterSeconds: Math.max(pairRes.ttl, accountRes.ttl, ipRes.ttl),
       message:
         "Too many failed sign-in attempts. Please wait 15 minutes and try again.",
     };
   }
+
   return {
     allowed: true,
-    remaining: LOGIN_FAIL_LIMIT - res.count,
+    remaining: Math.min(
+      LOGIN_FAIL_LIMIT - pairRes.count,
+      LOGIN_ACCOUNT_FAIL_LIMIT - accountRes.count,
+      LOGIN_IP_SPRAY_LIMIT - ipRes.count,
+    ),
     retryAfterSeconds: 0,
   };
 }
@@ -313,8 +447,11 @@ export async function clearFailedLogins(
   ip: string,
   email: string,
 ): Promise<void> {
-  const key = `rl:login:fail:${hashIdentifier(`${ip}:${email.toLowerCase()}`)}`;
-  await deleteKey(key);
+  const normalizedEmail = email.toLowerCase();
+  await Promise.all([
+    deleteKey(`rl:login:fail:${hashIdentifier(`${ip}:${normalizedEmail}`)}`),
+    deleteKey(`rl:login:acct:${hashIdentifier(normalizedEmail)}`),
+  ]);
 }
 
 export async function consumeOtpSendLimit(
@@ -495,4 +632,173 @@ export async function consumeAdminPaymentConfigRateLimit(
     };
   }
   return { allowed: true, remaining: 25 - count, retryAfterSeconds: 0 };
+}
+
+/** Caps OTP resend requests per IP (10 per hour) to stop email bombing across distinct targets. */
+export async function consumeOtpResendIpLimit(
+  ip: string,
+): Promise<RateLimitResult> {
+  const key = `rl:otp:ip:${hashIdentifier(ip)}`;
+  const { count, ttl } = await incrementCounter(key, OTP_HOURLY_WINDOW_SECONDS);
+  if (count > OTP_IP_HOURLY_LIMIT) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: ttl,
+      message:
+        "Too many verification code requests from this network. Please try again later.",
+    };
+  }
+  return { allowed: true, remaining: OTP_IP_HOURLY_LIMIT - count, retryAfterSeconds: 0 };
+}
+
+/**
+ * Caps M-Pesa STK Push prompts per phone number (hourly & daily), per IP, and per day globally
+ * so attackers cannot harass phone numbers or exhaust Daraja quotas.
+ */
+export async function consumeMpesaStkRateLimits(params: {
+  ip: string;
+  normalizedPhone: string;
+}): Promise<RateLimitResult> {
+  const { dayKey, secondsUntilReset } = getNairobiDayWindow();
+  const phoneHash = hashIdentifier(params.normalizedPhone);
+  const ipHash = hashIdentifier(params.ip);
+
+  const phoneHourKey = `rl:stk:phone:hr:${phoneHash}`;
+  const phoneDayKey = `rl:stk:phone:day:${dayKey}:${phoneHash}`;
+  const ipHourKey = `rl:stk:ip:hr:${ipHash}`;
+  const globalDayKey = `rl:stk:global:${dayKey}`;
+
+  const [phoneHr, phoneDay, ipHr, globalDay] = await Promise.all([
+    incrementCounter(phoneHourKey, 60 * 60),
+    incrementCounter(phoneDayKey, secondsUntilReset),
+    incrementCounter(ipHourKey, 60 * 60),
+    incrementCounter(globalDayKey, secondsUntilReset),
+  ]);
+
+  if (phoneHr.count > MPESA_PHONE_HOURLY_LIMIT) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: phoneHr.ttl,
+      message:
+        "Too many M-Pesa prompts sent to this phone number recently. Please wait before retrying or use M-Pesa Paybill/Till.",
+    };
+  }
+
+  if (phoneDay.count > MPESA_PHONE_DAILY_LIMIT) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: phoneDay.ttl,
+      message:
+        "Daily M-Pesa Express prompt limit reached for this phone number. Please use M-Pesa Paybill/Till or try again tomorrow.",
+    };
+  }
+
+  if (ipHr.count > MPESA_IP_HOURLY_LIMIT) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: ipHr.ttl,
+      message:
+        "Too many M-Pesa prompt requests from this network. Please wait before trying again.",
+    };
+  }
+
+  if (globalDay.count > MPESA_GLOBAL_DAILY_LIMIT) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: globalDay.ttl,
+      message:
+        "M-Pesa Express is experiencing high daily volume. Please use M-Pesa Paybill/Till or Card.",
+    };
+  }
+
+  return {
+    allowed: true,
+    remaining: Math.min(
+      MPESA_PHONE_HOURLY_LIMIT - phoneHr.count,
+      MPESA_PHONE_DAILY_LIMIT - phoneDay.count,
+    ),
+    retryAfterSeconds: 0,
+  };
+}
+
+/** Caps password-reset requests per email (3/hr) and per IP (8/hr). */
+export async function consumePasswordResetRateLimit(
+  ip: string,
+  email: string,
+): Promise<RateLimitResult> {
+  const emailKey = `rl:pwreset:email:${hashIdentifier(email.toLowerCase())}`;
+  const ipKey = `rl:pwreset:ip:${hashIdentifier(ip)}`;
+
+  const [emailRes, ipRes] = await Promise.all([
+    incrementCounter(emailKey, 60 * 60),
+    incrementCounter(ipKey, 60 * 60),
+  ]);
+
+  if (emailRes.count > 3 || ipRes.count > 8) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: Math.max(emailRes.ttl, ipRes.ttl),
+      message:
+        "Too many password reset requests. Please wait an hour before trying again.",
+    };
+  }
+
+  return {
+    allowed: true,
+    remaining: Math.min(3 - emailRes.count, 8 - ipRes.count),
+    retryAfterSeconds: 0,
+  };
+}
+
+/** Caps admin 2FA verification attempts per admin user (5/15m) and per IP (10/15m). */
+export async function consumeAdmin2faRateLimit(
+  ip: string,
+  adminId: string,
+): Promise<RateLimitResult> {
+  const userKey = `rl:admin:2fa:user:${hashIdentifier(adminId)}`;
+  const ipKey = `rl:admin:2fa:ip:${hashIdentifier(ip)}`;
+
+  const [userRes, ipRes] = await Promise.all([
+    incrementCounter(userKey, 15 * 60),
+    incrementCounter(ipKey, 15 * 60),
+  ]);
+
+  if (userRes.count > 5 || ipRes.count > 10) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: Math.max(userRes.ttl, ipRes.ttl),
+      message:
+        "Too many 2FA verification attempts. Please wait 15 minutes and sign in again.",
+    };
+  }
+
+  return {
+    allowed: true,
+    remaining: Math.min(5 - userRes.count, 10 - ipRes.count),
+    retryAfterSeconds: 0,
+  };
+}
+
+/** Caps admin media upload batches (20 per 10 minutes). */
+export async function consumeAdminUploadRateLimit(
+  adminId: string,
+): Promise<RateLimitResult> {
+  const key = `rl:admin:upload:${hashIdentifier(adminId)}`;
+  const { count, ttl } = await incrementCounter(key, 10 * 60);
+  if (count > 20) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: ttl,
+      message: "Too many media uploads in a short window. Please wait a few minutes.",
+    };
+  }
+  return { allowed: true, remaining: 20 - count, retryAfterSeconds: 0 };
 }
