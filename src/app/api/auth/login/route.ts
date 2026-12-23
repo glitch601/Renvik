@@ -11,6 +11,7 @@ import {
   recordFailedLogin,
 } from "@/lib/rate-limit";
 import { signInSchema } from "@/lib/validators";
+import { logSecurityAudit } from "@/lib/security-audit";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -116,6 +117,38 @@ export async function POST(request: Request) {
           message: otp.ok
             ? "Please verify your email first. We sent a 6-digit code to your inbox."
             : "Please verify your email first. Enter the code we sent you recently.",
+        },
+        { status: 403 },
+      );
+    }
+
+    if (account?.role === "ADMIN") {
+      const passwordValid = account.passwordHash
+        ? await argon2.verify(account.passwordHash, password).catch(() => false)
+        : false;
+      if (!passwordValid) {
+        await recordFailedLogin(ip, email);
+        await logSecurityAudit({
+          event: "ADMIN_LOGIN_FAILED",
+          severity: "WARN",
+          actorType: "ADMIN",
+          actorId: account.id,
+          ip,
+          summary: `Failed password attempt for administrator ${account.id} on student login endpoint.`,
+        });
+        return NextResponse.json(
+          { ok: false, message: "Invalid email or password." },
+          { status: 401 },
+        );
+      }
+
+      return NextResponse.json(
+        {
+          ok: false,
+          requiresAdminPortal: true,
+          redirectTo: "/admin/login",
+          message:
+            "Administrator accounts require two-factor sign-in at the Admin Control Portal.",
         },
         { status: 403 },
       );

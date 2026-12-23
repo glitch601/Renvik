@@ -7,7 +7,10 @@ import {
   completeTransactionAndGrantEntitlement,
   resolvePurchasableItem,
 } from "@/lib/payments/catalog";
-import { retrieveStripeCheckoutSession } from "@/lib/payments/gateways/stripe";
+import {
+  retrieveStripeCheckoutSession,
+  retrieveStripePaymentIntent,
+} from "@/lib/payments/gateways/stripe";
 import { verifyPaystackTransaction } from "@/lib/payments/gateways/paystack";
 import { queryDarajaStkPushStatus } from "@/lib/payments/gateways/mpesa-daraja";
 import { mapDarajaResultCode } from "@/lib/payments/validation";
@@ -69,40 +72,70 @@ export async function GET(
         if (tx.provider === "STRIPE") {
           const cfg = await getServerGatewayConfig("STRIPE");
           if (cfg.secrets.secretKey) {
-            const stripeSession = await retrieveStripeCheckoutSession(
-              {
-                secretKey: cfg.secrets.secretKey,
-                mode: cfg.mode,
-              },
-              tx.providerRef,
-            );
-            const matchesRef =
-              stripeSession.clientReferenceId === tx.reference ||
-              stripeSession.metadataReference === tx.reference;
-            const matchesAmount =
-              stripeSession.amountTotal === tx.amountMinor &&
-              stripeSession.currency === tx.currency;
+            if (tx.providerRef.startsWith("pi_")) {
+              const pi = await retrieveStripePaymentIntent(
+                {
+                  secretKey: cfg.secrets.secretKey,
+                  mode: cfg.mode,
+                },
+                tx.providerRef,
+              );
+              const matchesRef = pi.metadataReference === tx.reference;
+              const matchesAmount =
+                pi.amount === tx.amountMinor && pi.currency === tx.currency;
+              if (pi.status === "succeeded" && matchesRef && matchesAmount) {
+                await completeTransactionAndGrantEntitlement({
+                  transactionId: tx.id,
+                  providerReceipt: pi.latestChargeId ?? pi.id,
+                  verifiedBy: "STRIPE_INTENT_VERIFY",
+                  actorType: "SYSTEM",
+                });
+                currentStatus = "COMPLETED";
+                currentReceipt = pi.latestChargeId ?? pi.id;
+                currentVerifiedAt = new Date();
+              } else if (pi.status === "canceled") {
+                await prisma.paymentTransaction.update({
+                  where: { id: tx.id },
+                  data: { status: "CANCELLED" },
+                });
+                currentStatus = "CANCELLED";
+              }
+            } else {
+              const stripeSession = await retrieveStripeCheckoutSession(
+                {
+                  secretKey: cfg.secrets.secretKey,
+                  mode: cfg.mode,
+                },
+                tx.providerRef,
+              );
+              const matchesRef =
+                stripeSession.clientReferenceId === tx.reference ||
+                stripeSession.metadataReference === tx.reference;
+              const matchesAmount =
+                stripeSession.amountTotal === tx.amountMinor &&
+                stripeSession.currency === tx.currency;
 
-            if (
-              stripeSession.paymentStatus === "paid" &&
-              matchesRef &&
-              matchesAmount
-            ) {
-              await completeTransactionAndGrantEntitlement({
-                transactionId: tx.id,
-                providerReceipt: stripeSession.paymentIntentId ?? stripeSession.id,
-                verifiedBy: "STRIPE_SERVER_VERIFY",
-                actorType: "SYSTEM",
-              });
-              currentStatus = "COMPLETED";
-              currentReceipt = stripeSession.paymentIntentId ?? stripeSession.id;
-              currentVerifiedAt = new Date();
-            } else if (stripeSession.status === "expired") {
-              await prisma.paymentTransaction.update({
-                where: { id: tx.id },
-                data: { status: "EXPIRED" },
-              });
-              currentStatus = "EXPIRED";
+              if (
+                stripeSession.paymentStatus === "paid" &&
+                matchesRef &&
+                matchesAmount
+              ) {
+                await completeTransactionAndGrantEntitlement({
+                  transactionId: tx.id,
+                  providerReceipt: stripeSession.paymentIntentId ?? stripeSession.id,
+                  verifiedBy: "STRIPE_SERVER_VERIFY",
+                  actorType: "SYSTEM",
+                });
+                currentStatus = "COMPLETED";
+                currentReceipt = stripeSession.paymentIntentId ?? stripeSession.id;
+                currentVerifiedAt = new Date();
+              } else if (stripeSession.status === "expired") {
+                await prisma.paymentTransaction.update({
+                  where: { id: tx.id },
+                  data: { status: "EXPIRED" },
+                });
+                currentStatus = "EXPIRED";
+              }
             }
           }
         } else if (tx.provider === "PAYSTACK") {

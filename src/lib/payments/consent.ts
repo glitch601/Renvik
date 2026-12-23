@@ -13,7 +13,11 @@ import {
   type MpesaSubOption,
   type PaymentCurrency,
 } from "@/lib/payments/types";
-import { isValidBillingCountryCode } from "@/lib/payments/validation";
+import {
+  isValidBillingCountryCode,
+  validatePesaLinkAccountNumber,
+  validatePesaLinkPhone,
+} from "@/lib/payments/validation";
 
 export const MANUAL_RECEIPT_CODE_RE = /^[A-Z0-9][A-Z0-9\-/]{5,39}$/;
 
@@ -89,12 +93,30 @@ export const checkoutCreateSchema = z
       .optional()
       .nullable()
       .transform((v) => (v ? v.toUpperCase() : null)),
+    billingPostalCode: z
+      .string()
+      .max(20)
+      .optional()
+      .nullable()
+      .transform((v) => (v ? sanitizePlainText(v) : null)),
     senderBank: z
       .string()
       .max(64)
       .optional()
       .nullable()
       .transform((v) => (v ? sanitizePlainText(v) : null)),
+    senderAccountNumber: z
+      .string()
+      .max(32)
+      .optional()
+      .nullable()
+      .transform((v) => (v ? v.replace(/\s+/g, "").trim() : null)),
+    senderPhone: z
+      .string()
+      .max(24)
+      .optional()
+      .nullable()
+      .transform((v) => (v ? v.trim() : null)),
     consentVersion: z
       .string()
       .trim()
@@ -142,6 +164,41 @@ export const checkoutCreateSchema = z
           path: ["billingName"],
           message: "Please enter the bank account holder name for transfer matching.",
         });
+      }
+      if (!data.senderAccountNumber) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["senderAccountNumber"],
+          message: "Please enter your bank account number for PesaLink verification.",
+        });
+      } else {
+        const acctCheck = validatePesaLinkAccountNumber(
+          data.senderBank || "Other PesaLink-Enabled Bank",
+          data.senderAccountNumber,
+        );
+        if (!acctCheck.ok) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["senderAccountNumber"],
+            message: acctCheck.message,
+          });
+        }
+      }
+      if (!data.senderPhone) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["senderPhone"],
+          message: "Please enter the phone number linked to your PesaLink bank account.",
+        });
+      } else {
+        const phoneCheck = validatePesaLinkPhone(data.senderPhone);
+        if (!phoneCheck.ok) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["senderPhone"],
+            message: phoneCheck.message,
+          });
+        }
       }
     }
 

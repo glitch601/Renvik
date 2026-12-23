@@ -8,13 +8,14 @@ const cspDirectives = [
   "frame-ancestors 'none'",
   "object-src 'none'",
   "form-action 'self' https://accounts.google.com",
-  "img-src 'self' data: blob: https://lh3.googleusercontent.com",
+  "img-src 'self' data: blob: https://lh3.googleusercontent.com https://*.stripe.com",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   isProd
-    ? "script-src 'self' 'unsafe-inline'"
-    : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-  "connect-src 'self' https://accounts.google.com",
+    ? "script-src 'self' 'unsafe-inline' https://js.stripe.com https://*.js.stripe.com"
+    : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://*.js.stripe.com",
+  "frame-src 'self' https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com",
+  "connect-src 'self' https://accounts.google.com https://api.stripe.com",
   ...(isProd ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 

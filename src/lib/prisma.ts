@@ -19,7 +19,8 @@ function isPrismaClientCurrent(client: PrismaClient | undefined): client is Pris
     "paymentTransaction" in client &&
     "courseEntitlement" in client &&
     "paymentWebhookEvent" in client &&
-    "paymentAuditLog" in client
+    "paymentAuditLog" in client &&
+    "securityAuditLog" in client
   );
 }
 

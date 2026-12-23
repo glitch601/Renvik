@@ -14,6 +14,9 @@ interface StripeWebhookEvent {
   data?: {
     object?: {
       id?: string;
+      status?: string;
+      amount?: number;
+      latest_charge?: string | null;
       payment_status?: string;
       amount_total?: number;
       currency?: string;
@@ -82,7 +85,51 @@ export async function POST(request: Request) {
   });
 
   const obj = event.data?.object;
-  if (
+  if (eventType === "payment_intent.succeeded" && obj?.id) {
+    const reference = obj.metadata?.reference || null;
+    const tx = await prisma.paymentTransaction.findFirst({
+      where: {
+        provider: "STRIPE",
+        OR: [{ providerRef: obj.id }, ...(reference ? [{ reference }] : [])],
+      },
+    });
+    if (tx) {
+      const currencyMatches =
+        typeof obj.currency === "string" &&
+        obj.currency.toUpperCase() === tx.currency;
+      const amountMatches =
+        typeof obj.amount === "number" && obj.amount === tx.amountMinor;
+      if (currencyMatches && amountMatches) {
+        await completeTransactionAndGrantEntitlement({
+          transactionId: tx.id,
+          providerReceipt:
+            typeof obj.latest_charge === "string" ? obj.latest_charge : obj.id,
+          providerRef: obj.id,
+          verifiedBy: "STRIPE_WEBHOOK",
+          actorType: "WEBHOOK",
+        });
+      } else {
+        await logPaymentAudit({
+          transactionId: tx.id,
+          actorType: "WEBHOOK",
+          action: "STRIPE_AMOUNT_MISMATCH",
+          summary: `Blocked PaymentIntent fulfillment for ${tx.reference}: expected ${tx.currency} ${tx.amountMinor}, got ${obj.currency} ${obj.amount}.`,
+        });
+      }
+    }
+  } else if (eventType === "payment_intent.payment_failed" && obj?.id) {
+    await prisma.paymentTransaction.updateMany({
+      where: {
+        provider: "STRIPE",
+        providerRef: obj.id,
+        status: { not: "COMPLETED" },
+      },
+      data: {
+        status: "FAILED",
+        failureReason: "Your card issuer declined the payment.",
+      },
+    });
+  } else if (
     (eventType === "checkout.session.completed" ||
       eventType === "checkout.session.async_payment_succeeded") &&
     obj?.id

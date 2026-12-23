@@ -47,6 +47,7 @@ export interface CustomerCheckoutConfig {
   usdToKesRate: number;
   consentVersion: string;
   refundPolicySummary: string;
+  inlineCardTokenKey?: string | null;
   methods: CustomerMethodPublicMeta[];
 }
 

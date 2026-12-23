@@ -213,6 +213,233 @@ export function validateMethodAmountLimits(params: {
   return { ok: true };
 }
 
+/* ============================================================================
+   CARD VALIDATION HELPERS (STRICTLY CLIENT-SIDE ONLY — NEVER SEND PAN/CVV TO SERVER)
+============================================================================ */
+
+export type CardBrand =
+  | "VISA"
+  | "MASTERCARD"
+  | "AMEX"
+  | "DISCOVER"
+  | "VERVE"
+  | "UNKNOWN";
+
+export function stripDigits(raw: string): string {
+  return raw.replace(/\D/g, "");
+}
+
+export function detectCardBrand(rawOrDigits: string): CardBrand {
+  const digits = stripDigits(rawOrDigits);
+  if (!digits) return "UNKNOWN";
+  if (/^4/.test(digits)) return "VISA";
+  if (/^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d{2}|27[01]\d|2720)/.test(digits)) {
+    return "MASTERCARD";
+  }
+  if (/^3[47]/.test(digits)) return "AMEX";
+  if (/^(6011|65|64[4-9])/.test(digits)) return "DISCOVER";
+  if (/^(506(099|1)|6500(02|0[3-9]|[1-9])|507(865|87|88|89|9))/.test(digits)) {
+    return "VERVE";
+  }
+  return "UNKNOWN";
+}
+
+/**
+ * ISO/IEC 7812 Luhn mod-10 checksum used by Visa, Mastercard, Amex & Discover.
+ */
+export function passesLuhnCheck(rawOrDigits: string): boolean {
+  const digits = stripDigits(rawOrDigits);
+  if (digits.length < 13 || digits.length > 19) return false;
+  let sum = 0;
+  let shouldDouble = false;
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    let digit = Number(digits[i]);
+    if (!Number.isInteger(digit)) return false;
+    if (shouldDouble) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    sum += digit;
+    shouldDouble = !shouldDouble;
+  }
+  return sum % 10 === 0;
+}
+
+export function formatCardNumberInput(raw: string): string {
+  const digits = stripDigits(raw).slice(0, 19);
+  const brand = detectCardBrand(digits);
+  if (brand === "AMEX") {
+    const p1 = digits.slice(0, 4);
+    const p2 = digits.slice(4, 10);
+    const p3 = digits.slice(10, 15);
+    return [p1, p2, p3].filter(Boolean).join(" ");
+  }
+  return digits.replace(/(.{4})/g, "$1 ").trim();
+}
+
+export function formatCardExpiryInput(raw: string): string {
+  const digits = stripDigits(raw).slice(0, 4);
+  if (digits.length <= 2) return digits;
+  return `${digits.slice(0, 2)} / ${digits.slice(2, 4)}`;
+}
+
+export function validateCardNumber(raw: string):
+  | { ok: true; brand: CardBrand; last4: string }
+  | { ok: false; brand: CardBrand; message: string } {
+  const digits = stripDigits(raw);
+  const brand = detectCardBrand(digits);
+  if (!digits) {
+    return { ok: false, brand, message: "Enter your card number." };
+  }
+  if (brand === "AMEX" && digits.length !== 15) {
+    return { ok: false, brand, message: "American Express card numbers must be 15 digits." };
+  }
+  if (brand !== "AMEX" && (digits.length < 13 || digits.length > 19)) {
+    return { ok: false, brand, message: "Enter a valid card number (13–19 digits)." };
+  }
+  if (!passesLuhnCheck(digits)) {
+    return { ok: false, brand, message: "Invalid card number. Please double-check the digits." };
+  }
+  return { ok: true, brand, last4: digits.slice(-4) };
+}
+
+export function validateCardExpiry(
+  raw: string,
+  now: Date = new Date(),
+): { ok: true; month: number; year: number } | { ok: false; message: string } {
+  const digits = stripDigits(raw);
+  if (digits.length !== 4) {
+    return { ok: false, message: "Enter expiry date as MM / YY." };
+  }
+  const month = Number(digits.slice(0, 2));
+  const yy = Number(digits.slice(2, 4));
+  if (!Number.isInteger(month) || month < 1 || month > 12) {
+    return { ok: false, message: "Expiry month must be between 01 and 12." };
+  }
+  const year = 2000 + yy;
+  const currentYear = now.getUTCFullYear();
+  const currentMonth = now.getUTCMonth() + 1;
+  if (year < currentYear || (year === currentYear && month < currentMonth)) {
+    return { ok: false, message: "This card has expired. Please use a valid card." };
+  }
+  if (year > currentYear + 25) {
+    return { ok: false, message: "Please check the expiry year on your card." };
+  }
+  return { ok: true, month, year };
+}
+
+export function validateCardCvv(
+  raw: string,
+  brand: CardBrand,
+): { ok: true } | { ok: false; message: string } {
+  const digits = stripDigits(raw);
+  const expected = brand === "AMEX" ? 4 : 3;
+  if (!digits) {
+    return {
+      ok: false,
+      message:
+        brand === "AMEX"
+          ? "Enter the 4-digit security code (CID) on the front of your card."
+          : "Enter the 3-digit CVV/CVC on the back of your card.",
+    };
+  }
+  if (brand === "AMEX" ? digits.length !== 4 : digits.length !== 3) {
+    return {
+      ok: false,
+      message:
+        brand === "AMEX"
+          ? "American Express security code must be 4 digits."
+          : `CVV / CVC must be ${expected} digits.`,
+    };
+  }
+  return { ok: true };
+}
+
+/* ============================================================================
+   KENYAN PESALINK PER-BANK ACCOUNT & PHONE VALIDATION
+============================================================================ */
+
+export interface PesaLinkBankProfile {
+  name: string;
+  code: string;
+  minDigits: number;
+  maxDigits: number;
+  hint: string;
+}
+
+export const PESALINK_BANK_PROFILES: readonly PesaLinkBankProfile[] = [
+  { name: "Equity Bank Kenya", code: "68", minDigits: 10, maxDigits: 14, hint: "Typically 13 digits (e.g. 0240...)" },
+  { name: "KCB Bank Kenya", code: "01", minDigits: 10, maxDigits: 12, hint: "Typically 10 digits" },
+  { name: "Co-operative Bank of Kenya", code: "11", minDigits: 13, maxDigits: 14, hint: "Typically 13–14 digits (e.g. 011...)" },
+  { name: "NCBA Bank", code: "07", minDigits: 10, maxDigits: 12, hint: "Typically 10 digits" },
+  { name: "Absa Bank Kenya", code: "03", minDigits: 10, maxDigits: 12, hint: "Typically 10 digits" },
+  { name: "Stanbic Bank Kenya", code: "31", minDigits: 10, maxDigits: 13, hint: "Typically 10–12 digits" },
+  { name: "Diamond Trust Bank (DTB)", code: "63", minDigits: 10, maxDigits: 13, hint: "Typically 10–13 digits" },
+  { name: "I&M Bank Kenya", code: "57", minDigits: 12, maxDigits: 14, hint: "Typically 12–14 digits" },
+  { name: "Standard Chartered Kenya", code: "02", minDigits: 10, maxDigits: 14, hint: "Typically 10–13 digits" },
+  { name: "Family Bank", code: "70", minDigits: 10, maxDigits: 14, hint: "Typically 12–13 digits" },
+  { name: "HF Group (HFC)", code: "61", minDigits: 8, maxDigits: 16, hint: "8–16 digits" },
+  { name: "Sidian Bank", code: "66", minDigits: 8, maxDigits: 16, hint: "8–16 digits" },
+  { name: "Prime Bank", code: "10", minDigits: 8, maxDigits: 16, hint: "8–16 digits" },
+  { name: "Bank of Africa Kenya", code: "19", minDigits: 8, maxDigits: 16, hint: "8–16 digits" },
+  { name: "National Bank of Kenya", code: "12", minDigits: 8, maxDigits: 16, hint: "8–16 digits" },
+  { name: "Gulf African Bank", code: "72", minDigits: 8, maxDigits: 16, hint: "8–16 digits" },
+  { name: "Other PesaLink-Enabled Bank", code: "99", minDigits: 8, maxDigits: 18, hint: "8–18 digits" },
+] as const;
+
+export function getPesaLinkBankProfile(bankName: string): PesaLinkBankProfile {
+  return (
+    PESALINK_BANK_PROFILES.find((b) => b.name === bankName) ??
+    PESALINK_BANK_PROFILES[PESALINK_BANK_PROFILES.length - 1]!
+  );
+}
+
+export function validatePesaLinkAccountNumber(
+  bankName: string,
+  rawAccount: string,
+): { ok: true; masked: string } | { ok: false; message: string } {
+  const digits = stripDigits(rawAccount);
+  const profile = getPesaLinkBankProfile(bankName);
+
+  if (!digits) {
+    return {
+      ok: false,
+      message: `Enter your ${profile.name} bank account number.`,
+    };
+  }
+  if (!/^\d+$/.test(digits)) {
+    return {
+      ok: false,
+      message: "Bank account number must contain digits only.",
+    };
+  }
+  if (digits.length < profile.minDigits || digits.length > profile.maxDigits) {
+    return {
+      ok: false,
+      message: `${profile.name} account numbers should be ${profile.minDigits}–${profile.maxDigits} digits (${profile.hint}).`,
+    };
+  }
+  return { ok: true, masked: `••••${digits.slice(-4)}` };
+}
+
+export function validatePesaLinkPhone(rawPhone: string):
+  | { ok: true; normalized: string; masked: string }
+  | { ok: false; message: string } {
+  const normalized = normalizeKenyanMobileDigits(rawPhone);
+  if (!normalized) {
+    return {
+      ok: false,
+      message:
+        "Enter the Kenyan mobile number linked to your bank / PesaLink (e.g. 0712 345 678).",
+    };
+  }
+  return {
+    ok: true,
+    normalized,
+    masked: `+${normalized.slice(0, 5)}••••${normalized.slice(-3)}`,
+  };
+}
+
 /**
  * Translates Safaricom Daraja STK result codes into clear, actionable customer messages.
  */

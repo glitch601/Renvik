@@ -9,6 +9,13 @@ export interface CreatedDeviceSession {
   revokedOldest: boolean;
 }
 
+export interface LiveDeviceSessionState {
+  active: boolean;
+  mfaVerified: boolean;
+  role: "USER" | "ADMIN";
+  termsVersion: string | null;
+}
+
 /**
  * Creates a new active device session for a user and enforces a strict cap of
  * 6 active devices by revoking the oldest active session(s) when exceeded.
@@ -17,9 +24,11 @@ export async function createDeviceSession(params: {
   userId: string;
   userAgent?: string | null;
   ip?: string | null;
+  mfaVerified?: boolean;
 }): Promise<CreatedDeviceSession> {
   const safeUa = params.userAgent ? params.userAgent.slice(0, 255) : null;
   const ipHash = params.ip ? hashIdentifier(params.ip) : null;
+  const now = new Date();
 
   return prisma.$transaction(async (tx) => {
     const created = await tx.userSession.create({
@@ -27,6 +36,7 @@ export async function createDeviceSession(params: {
         userId: params.userId,
         userAgent: safeUa,
         ipHash,
+        mfaVerifiedAt: params.mfaVerified ? now : null,
       },
       select: { id: true },
     });
@@ -49,7 +59,7 @@ export async function createDeviceSession(params: {
 
       await tx.userSession.updateMany({
         where: { id: { in: toRevoke } },
-        data: { revokedAt: new Date() },
+        data: { revokedAt: now },
       });
       revokedOldest = true;
     }
@@ -61,16 +71,37 @@ export async function createDeviceSession(params: {
   });
 }
 
-export async function isDeviceSessionActive(
+/**
+ * Checks device session validity AND loads live user role + termsVersion + MFA state
+ * in a single indexed PostgreSQL query so role demotions take effect immediately.
+ */
+export async function getLiveDeviceSessionState(
   sessionId: string,
-): Promise<boolean> {
+  expectedUserId?: string,
+): Promise<LiveDeviceSessionState | null> {
   const session = await prisma.userSession.findUnique({
     where: { id: sessionId },
-    select: { id: true, revokedAt: true, lastActiveAt: true },
+    select: {
+      id: true,
+      userId: true,
+      revokedAt: true,
+      lastActiveAt: true,
+      mfaVerifiedAt: true,
+      user: {
+        select: {
+          role: true,
+          termsVersion: true,
+        },
+      },
+    },
   });
 
-  if (!session || session.revokedAt !== null) {
-    return false;
+  if (
+    !session ||
+    session.revokedAt !== null ||
+    (expectedUserId && session.userId !== expectedUserId)
+  ) {
+    return null;
   }
 
   const now = Date.now();
@@ -85,7 +116,19 @@ export async function isDeviceSessionActive(
       });
   }
 
-  return true;
+  return {
+    active: true,
+    mfaVerified: session.mfaVerifiedAt !== null,
+    role: session.user.role === "ADMIN" ? "ADMIN" : "USER",
+    termsVersion: session.user.termsVersion ?? null,
+  };
+}
+
+export async function isDeviceSessionActive(
+  sessionId: string,
+): Promise<boolean> {
+  const state = await getLiveDeviceSessionState(sessionId);
+  return Boolean(state?.active);
 }
 
 export async function revokeDeviceSession(sessionId: string): Promise<void> {
@@ -97,4 +140,29 @@ export async function revokeDeviceSession(sessionId: string): Promise<void> {
     .catch(() => {
       // Ignore if session already removed
     });
+}
+
+/**
+ * Revokes all active device sessions (and NextAuth DB sessions if any) for a user,
+ * e.g. upon password reset, role demotion, or administrative revocation.
+ */
+export async function revokeAllUserSessions(
+  userId: string,
+  exceptSessionId?: string,
+): Promise<number> {
+  const now = new Date();
+  const [deviceRes] = await prisma.$transaction([
+    prisma.userSession.updateMany({
+      where: {
+        userId,
+        revokedAt: null,
+        ...(exceptSessionId ? { id: { not: exceptSessionId } } : {}),
+      },
+      data: { revokedAt: now },
+    }),
+    prisma.session.deleteMany({
+      where: { userId },
+    }),
+  ]);
+  return deviceRes.count;
 }

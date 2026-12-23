@@ -652,12 +652,26 @@ export async function getAllPaymentRailCatalog(): Promise<PaymentRailCatalogItem
  * names (Stripe, Paystack, Daraja), admin setup status, webhook URLs, or secrets.
  */
 export async function getCustomerCheckoutConfig(): Promise<CustomerCheckoutConfig> {
-  const settings = await getPaymentSettings();
+  const [settings, configs] = await Promise.all([
+    getPaymentSettings(),
+    getAdminGatewayConfigs().catch(() => [] as AdminGatewayConfigView[]),
+  ]);
+
+  const stripeCfg = configs.find((c) => c.provider === "STRIPE");
+  const stripePubKey =
+    settings.paymentsEnabled && stripeCfg?.enabled && stripeCfg?.ready
+      ? String(stripeCfg.publicConfig.publishableKey || "").trim()
+      : "";
+  const validInlineKey = /^pk_(test|live)_[A-Za-z0-9]+$/.test(stripePubKey)
+    ? stripePubKey
+    : null;
+
   return {
     defaultCurrency: settings.defaultCurrency,
     usdToKesRate: settings.usdToKesRate,
     consentVersion: settings.consentVersion,
     refundPolicySummary: settings.refundPolicySummary,
+    inlineCardTokenKey: validInlineKey,
     methods: [
       {
         id: "mpesa",

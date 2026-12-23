@@ -17,6 +17,9 @@ model User {
   image                String?
   termsVersion         String?
   termsAcceptedAt      DateTime?
+  totpSecretEncrypted  String?
+  totpEnabledAt        DateTime?
+  totpRecoveryHashes   String[]              @default([])
   accounts             Account[]
   sessions             Session[]
   deviceSessions       UserSession[]
@@ -76,8 +79,9 @@ model UserSession {
   userAgent    String?
   ipHash       String?
   createdAt    DateTime  @default(now())
-  lastActiveAt DateTime  @default(now())
-  revokedAt    DateTime?
+  lastActiveAt  DateTime  @default(now())
+  mfaVerifiedAt DateTime?
+  revokedAt     DateTime?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -413,4 +417,20 @@ model PaymentAuditLog {
   @@index([createdAt])
   @@index([transactionId, createdAt])
   @@index([action, createdAt])
+}
+
+model SecurityAuditLog {
+  id        String   @id @default(cuid())
+  event     String
+  severity  String   @default("INFO") // INFO | WARN | CRITICAL
+  actorType String   // ANONYMOUS | USER | ADMIN | WEBHOOK | SYSTEM
+  actorId   String?
+  targetId  String?
+  ipHash    String?
+  summary   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([event, createdAt])
+  @@index([severity, createdAt])
+  @@index([actorId, createdAt])
 }

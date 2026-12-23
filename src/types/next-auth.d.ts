@@ -11,6 +11,7 @@ declare module "next-auth" {
       requiresTermsAcceptance: boolean;
     } & DefaultSession["user"];
     sessionId?: string;
+    mfaVerified?: boolean;
     revokedOldestSession?: boolean;
   }
 
@@ -18,6 +19,7 @@ declare module "next-auth" {
     role?: UserRole;
     termsVersion?: string | null;
     emailVerified?: Date | null;
+    mfaVerified?: boolean;
   }
 }
 
@@ -26,6 +28,7 @@ declare module "@auth/core/jwt" {
     userId?: string;
     role?: UserRole;
     sessionId?: string;
+    mfaVerified?: boolean;
     termsVersion?: string | null;
     revokedOldestSession?: boolean;
   }
@@ -36,6 +39,7 @@ declare module "next-auth/jwt" {
     userId?: string;
     role?: UserRole;
     sessionId?: string;
+    mfaVerified?: boolean;
     termsVersion?: string | null;
     revokedOldestSession?: boolean;
   }

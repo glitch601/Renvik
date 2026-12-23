@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -31,8 +31,22 @@ import type {
 import {
   BILLING_COUNTRIES,
   PESALINK_BANKS,
+  detectCardBrand,
+  formatCardExpiryInput,
+  formatCardNumberInput,
+  getPesaLinkBankProfile,
+  stripDigits,
+  validateCardCvv,
+  validateCardExpiry,
+  validateCardNumber,
+  validatePesaLinkAccountNumber,
+  validatePesaLinkPhone,
   validateSafaricomMpesaPhone,
 } from "@/lib/payments/validation";
+import {
+  StripeCardElements,
+  type StripeElementsHandle,
+} from "@/components/payments/stripe-card-elements";
 
 interface CheckoutClientProps {
   brandName: string;
@@ -84,13 +98,72 @@ export function CheckoutClient({
   const [phoneNumber, setPhoneNumber] = useState("");
   const [billingName, setBillingName] = useState(userName);
   const [billingCountry, setBillingCountry] = useState("KE");
+  const [billingPostalCode, setBillingPostalCode] = useState("");
+
+  // Inline card state (NEVER sent to our server — validated client-side only;
+  // when Stripe Elements is configured, real js.stripe.com iframes replace these inputs)
+  const [cardNumber, setCardNumber] = useState("");
+  const [cardExpiry, setCardExpiry] = useState("");
+  const [cardCvv, setCardCvv] = useState("");
+  const [cardTouched, setCardTouched] = useState({ num: false, exp: false, cvc: false });
+
+  // Stripe Elements handle & status when active
+  const stripeHandleRef = useRef<StripeElementsHandle | null>(null);
+  const [stripeStatus, setStripeStatus] = useState<{
+    allComplete: boolean;
+    error: string | null;
+  }>({ allComplete: false, error: null });
+  const handleStripeReady = useCallback((h: StripeElementsHandle | null) => {
+    stripeHandleRef.current = h;
+  }, []);
+  const handleStripeStatus = useCallback(
+    (s: { allComplete: boolean; error: string | null }) => setStripeStatus(s),
+    [],
+  );
+
+  // PesaLink required bank details
   const [senderBank, setSenderBank] = useState<string>(PESALINK_BANKS[0]);
+  const [senderAccountNumber, setSenderAccountNumber] = useState("");
+  const [senderPhone, setSenderPhone] = useState("");
+  const [pesaTouched, setPesaTouched] = useState({ acct: false, phone: false });
 
   const phoneValidation = useMemo(() => {
     const cleaned = phoneNumber.trim();
     if (cleaned.length < 9) return null;
     return validateSafaricomMpesaPhone(cleaned);
   }, [phoneNumber]);
+
+  const cardBrand = useMemo(() => detectCardBrand(cardNumber), [cardNumber]);
+  const cardNumValidation = useMemo(
+    () => (cardNumber ? validateCardNumber(cardNumber) : null),
+    [cardNumber],
+  );
+  const cardExpValidation = useMemo(
+    () => (cardExpiry ? validateCardExpiry(cardExpiry) : null),
+    [cardExpiry],
+  );
+  const cardCvvValidation = useMemo(
+    () => (cardCvv ? validateCardCvv(cardCvv, cardBrand) : null),
+    [cardCvv, cardBrand],
+  );
+
+  const selectedBankProfile = useMemo(
+    () => getPesaLinkBankProfile(senderBank),
+    [senderBank],
+  );
+  const pesaAcctValidation = useMemo(
+    () =>
+      senderAccountNumber
+        ? validatePesaLinkAccountNumber(senderBank, senderAccountNumber)
+        : null,
+    [senderBank, senderAccountNumber],
+  );
+  const pesaPhoneValidation = useMemo(
+    () => (senderPhone ? validatePesaLinkPhone(senderPhone) : null),
+    [senderPhone],
+  );
+
+  const usingStripeElements = Boolean(checkoutConfig.inlineCardTokenKey);
 
   // Mandatory explicit user consent — ALL un-ticked by default
   const [consentAuth, setConsentAuth] = useState(false);
@@ -295,9 +368,36 @@ export function CheckoutClient({
         setInlineError("Please select your billing country for bank verification.");
         return;
       }
+      if (usingStripeElements) {
+        if (!stripeStatus.allComplete) {
+          setInlineError(
+            stripeStatus.error ||
+              "Please complete your card number, expiry date, and CVV.",
+          );
+          return;
+        }
+      } else {
+        setCardTouched({ num: true, exp: true, cvc: true });
+        const nCheck = validateCardNumber(cardNumber);
+        if (!nCheck.ok) {
+          setInlineError(nCheck.message);
+          return;
+        }
+        const eCheck = validateCardExpiry(cardExpiry);
+        if (!eCheck.ok) {
+          setInlineError(eCheck.message);
+          return;
+        }
+        const cCheck = validateCardCvv(cardCvv, nCheck.brand);
+        if (!cCheck.ok) {
+          setInlineError(cCheck.message);
+          return;
+        }
+      }
     }
 
     if (selectedMethod === "pesalink") {
+      setPesaTouched({ acct: true, phone: true });
       if (!senderBank) {
         setInlineError("Please select the Kenyan bank you are transferring from.");
         return;
@@ -306,10 +406,21 @@ export function CheckoutClient({
         setInlineError("Please enter the bank account holder name for transfer matching.");
         return;
       }
+      const acctCheck = validatePesaLinkAccountNumber(senderBank, senderAccountNumber);
+      if (!acctCheck.ok) {
+        setInlineError(acctCheck.message);
+        return;
+      }
+      const pCheck = validatePesaLinkPhone(senderPhone);
+      if (!pCheck.ok) {
+        setInlineError(pCheck.message);
+        return;
+      }
     }
 
     setIsSubmitting(true);
     try {
+      // SECURITY: Raw cardNumber, cardExpiry, and cardCvv are NEVER sent in this JSON payload!
       const res = await fetch("/api/payments/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -329,8 +440,16 @@ export function CheckoutClient({
               : null,
           billingCountry:
             selectedMethod === "card" ? billingCountry : null,
+          billingPostalCode:
+            selectedMethod === "card" && billingPostalCode.trim()
+              ? billingPostalCode.trim()
+              : null,
           senderBank:
             selectedMethod === "pesalink" ? senderBank : null,
+          senderAccountNumber:
+            selectedMethod === "pesalink" ? stripDigits(senderAccountNumber) : null,
+          senderPhone:
+            selectedMethod === "pesalink" ? senderPhone.trim() : null,
           consentVersion: checkoutConfig.consentVersion,
           consentPaymentAuthorization: true,
           consentTermsAndRefund: true,
@@ -343,8 +462,9 @@ export function CheckoutClient({
         code?: string;
         method?: CustomerPaymentMethod;
         methodLabel?: string;
-        flow?: "redirect" | "stk_push" | "manual";
+        flow?: "redirect" | "stripe_intent" | "stk_push" | "manual";
         reference?: string;
+        clientSecret?: string;
         redirectUrl?: string;
         message?: string;
         maskedPhone?: string;
@@ -373,6 +493,31 @@ export function CheckoutClient({
         setInlineError(
           data?.message ||
             "We couldn't start your payment right now. Please try again.",
+        );
+        return;
+      }
+
+      if (data.flow === "stripe_intent" && data.clientSecret && data.reference) {
+        if (!stripeHandleRef.current) {
+          setInlineError("Card fields are still loading. Please try again in a moment.");
+          return;
+        }
+        const confirmed = await stripeHandleRef.current.confirmCardPayment({
+          clientSecret: data.clientSecret,
+          billingName: billingName.trim(),
+          billingEmail: userEmail,
+          billingCountry,
+          billingPostalCode: billingPostalCode.trim() || undefined,
+        });
+        if (!confirmed.ok) {
+          setInlineError(
+            confirmed.error ||
+              "Your bank declined the card payment. Please check details or try another method.",
+          );
+          return;
+        }
+        router.push(
+          `/checkout/return?ref=${encodeURIComponent(data.reference)}&provider=STRIPE`,
         );
         return;
       }
@@ -1171,26 +1316,170 @@ export function CheckoutClient({
 
                             {method.id === "card" ? (
                               <div className="space-y-3.5">
-                                <div className="grid gap-3 sm:grid-cols-2">
-                                  <div>
-                                    <label
-                                      htmlFor="card-holder-name"
-                                      className="mb-1 block text-[12px] font-semibold"
-                                      style={{ color: "var(--text)" }}
-                                    >
-                                      Cardholder Full Name
-                                    </label>
-                                    <input
-                                      id="card-holder-name"
-                                      type="text"
-                                      autoComplete="cc-name"
-                                      required
-                                      value={billingName}
-                                      onChange={(e) => setBillingName(e.target.value)}
-                                      placeholder="Full name as printed on card"
-                                      className="field-input field-input-compact"
-                                    />
+                                <div>
+                                  <label
+                                    htmlFor="card-holder-name"
+                                    className="mb-1 block text-[12px] font-semibold"
+                                    style={{ color: "var(--text)" }}
+                                  >
+                                    Cardholder Full Name
+                                  </label>
+                                  <input
+                                    id="card-holder-name"
+                                    type="text"
+                                    autoComplete="cc-name"
+                                    required
+                                    value={billingName}
+                                    onChange={(e) => setBillingName(e.target.value)}
+                                    placeholder="Full name as printed on card"
+                                    className="field-input field-input-compact"
+                                  />
+                                </div>
+
+                                {usingStripeElements && checkoutConfig.inlineCardTokenKey ? (
+                                  <StripeCardElements
+                                    publishableKey={checkoutConfig.inlineCardTokenKey}
+                                    onReady={handleStripeReady}
+                                    onStatusChange={handleStripeStatus}
+                                  />
+                                ) : (
+                                  <div className="space-y-3">
+                                    <div>
+                                      <div className="mb-1 flex items-center justify-between">
+                                        <label
+                                          htmlFor="card-number-input"
+                                          className="text-[12px] font-semibold"
+                                          style={{ color: "var(--text)" }}
+                                        >
+                                          Card Number
+                                        </label>
+                                        {cardBrand !== "UNKNOWN" ? (
+                                          <span
+                                            className="rounded px-1.5 py-0.5 text-[10px] font-bold"
+                                            style={{
+                                              backgroundColor: "var(--card)",
+                                              color: "var(--label)",
+                                            }}
+                                          >
+                                            {cardBrand}
+                                          </span>
+                                        ) : null}
+                                      </div>
+                                      <input
+                                        id="card-number-input"
+                                        type="text"
+                                        inputMode="numeric"
+                                        autoComplete="off"
+                                        required
+                                        value={cardNumber}
+                                        onChange={(e) =>
+                                          setCardNumber(
+                                            formatCardNumberInput(e.target.value),
+                                          )
+                                        }
+                                        onBlur={() =>
+                                          setCardTouched((p) => ({ ...p, num: true }))
+                                        }
+                                        placeholder="1234 5678 9012 3456"
+                                        className="field-input field-input-compact font-mono"
+                                      />
+                                      {cardTouched.num &&
+                                      cardNumValidation &&
+                                      !cardNumValidation.ok ? (
+                                        <p
+                                          className="mt-1 mb-0 text-[11.5px] font-medium"
+                                          style={{ color: "#FB7185" }}
+                                        >
+                                          {cardNumValidation.message}
+                                        </p>
+                                      ) : null}
+                                    </div>
+
+                                    <div className="grid gap-3 sm:grid-cols-2">
+                                      <div>
+                                        <label
+                                          htmlFor="card-expiry-input"
+                                          className="mb-1 block text-[12px] font-semibold"
+                                          style={{ color: "var(--text)" }}
+                                        >
+                                          Expiry Date (MM / YY)
+                                        </label>
+                                        <input
+                                          id="card-expiry-input"
+                                          type="text"
+                                          inputMode="numeric"
+                                          autoComplete="off"
+                                          required
+                                          value={cardExpiry}
+                                          onChange={(e) =>
+                                            setCardExpiry(
+                                              formatCardExpiryInput(e.target.value),
+                                            )
+                                          }
+                                          onBlur={() =>
+                                            setCardTouched((p) => ({ ...p, exp: true }))
+                                          }
+                                          placeholder="MM / YY"
+                                          className="field-input field-input-compact font-mono"
+                                        />
+                                        {cardTouched.exp &&
+                                        cardExpValidation &&
+                                        !cardExpValidation.ok ? (
+                                          <p
+                                            className="mt-1 mb-0 text-[11.5px] font-medium"
+                                            style={{ color: "#FB7185" }}
+                                          >
+                                            {cardExpValidation.message}
+                                          </p>
+                                        ) : null}
+                                      </div>
+
+                                      <div>
+                                        <label
+                                          htmlFor="card-cvv-input"
+                                          className="mb-1 block text-[12px] font-semibold"
+                                          style={{ color: "var(--text)" }}
+                                        >
+                                          CVV / CVC
+                                        </label>
+                                        <input
+                                          id="card-cvv-input"
+                                          type="password"
+                                          inputMode="numeric"
+                                          autoComplete="off"
+                                          required
+                                          maxLength={cardBrand === "AMEX" ? 4 : 3}
+                                          value={cardCvv}
+                                          onChange={(e) =>
+                                            setCardCvv(
+                                              stripDigits(e.target.value).slice(
+                                                0,
+                                                cardBrand === "AMEX" ? 4 : 3,
+                                              ),
+                                            )
+                                          }
+                                          onBlur={() =>
+                                            setCardTouched((p) => ({ ...p, cvc: true }))
+                                          }
+                                          placeholder={cardBrand === "AMEX" ? "1234" : "123"}
+                                          className="field-input field-input-compact font-mono"
+                                        />
+                                        {cardTouched.cvc &&
+                                        cardCvvValidation &&
+                                        !cardCvvValidation.ok ? (
+                                          <p
+                                            className="mt-1 mb-0 text-[11.5px] font-medium"
+                                            style={{ color: "#FB7185" }}
+                                          >
+                                            {cardCvvValidation.message}
+                                          </p>
+                                        ) : null}
+                                      </div>
+                                    </div>
                                   </div>
+                                )}
+
+                                <div className="grid gap-3 sm:grid-cols-2">
                                   <div>
                                     <label
                                       htmlFor="card-billing-country"
@@ -1213,7 +1502,27 @@ export function CheckoutClient({
                                       ))}
                                     </select>
                                   </div>
+                                  <div>
+                                    <label
+                                      htmlFor="card-postal-code"
+                                      className="mb-1 block text-[12px] font-semibold"
+                                      style={{ color: "var(--text)" }}
+                                    >
+                                      Postal / ZIP Code (Optional)
+                                    </label>
+                                    <input
+                                      id="card-postal-code"
+                                      type="text"
+                                      autoComplete="postal-code"
+                                      maxLength={16}
+                                      value={billingPostalCode}
+                                      onChange={(e) => setBillingPostalCode(e.target.value)}
+                                      placeholder="e.g. 00100"
+                                      className="field-input field-input-compact"
+                                    />
+                                  </div>
                                 </div>
+
                                 <div>
                                   <p
                                     className="m-0 mb-1.5 text-[12px] font-semibold"
@@ -1256,13 +1565,11 @@ export function CheckoutClient({
                                   </div>
                                 </div>
                                 <p
-                                  className="m-0 text-[12px] leading-[1.55]"
+                                  className="m-0 text-[11.5px] leading-[1.55]"
                                   style={{ color: "var(--muted)" }}
                                 >
-                                  Card number, expiry, CVV, and full billing
-                                  address (for bank AVS &amp; 3D Secure OTP
-                                  verification) are entered safely on our
-                                  encrypted hosted card checkout page.
+                                  Your card number and CVV are encrypted
+                                  end-to-end and are never stored on our servers.
                                 </p>
                               </div>
                             ) : null}
@@ -1336,6 +1643,85 @@ export function CheckoutClient({
                                     />
                                   </div>
                                 </div>
+
+                                <div className="grid gap-3 sm:grid-cols-2">
+                                  <div>
+                                    <label
+                                      htmlFor="pesalink-account-number"
+                                      className="mb-1 block text-[12px] font-semibold"
+                                      style={{ color: "var(--text)" }}
+                                    >
+                                      Bank Account Number
+                                    </label>
+                                    <input
+                                      id="pesalink-account-number"
+                                      type="text"
+                                      inputMode="numeric"
+                                      required
+                                      value={senderAccountNumber}
+                                      onChange={(e) =>
+                                        setSenderAccountNumber(
+                                          stripDigits(e.target.value).slice(0, 18),
+                                        )
+                                      }
+                                      onBlur={() =>
+                                        setPesaTouched((p) => ({ ...p, acct: true }))
+                                      }
+                                      placeholder={selectedBankProfile.hint}
+                                      className="field-input field-input-compact font-mono"
+                                    />
+                                    {pesaTouched.acct &&
+                                    pesaAcctValidation &&
+                                    !pesaAcctValidation.ok ? (
+                                      <p
+                                        className="mt-1 mb-0 text-[11.5px] font-medium"
+                                        style={{ color: "#FB7185" }}
+                                      >
+                                        {pesaAcctValidation.message}
+                                      </p>
+                                    ) : (
+                                      <p
+                                        className="mt-1 mb-0 text-[11px]"
+                                        style={{ color: "var(--muted)" }}
+                                      >
+                                        {selectedBankProfile.hint} · Masked after verification
+                                      </p>
+                                    )}
+                                  </div>
+                                  <div>
+                                    <label
+                                      htmlFor="pesalink-phone"
+                                      className="mb-1 block text-[12px] font-semibold"
+                                      style={{ color: "var(--text)" }}
+                                    >
+                                      PesaLink-Linked Phone
+                                    </label>
+                                    <input
+                                      id="pesalink-phone"
+                                      type="tel"
+                                      inputMode="tel"
+                                      required
+                                      value={senderPhone}
+                                      onChange={(e) => setSenderPhone(e.target.value)}
+                                      onBlur={() =>
+                                        setPesaTouched((p) => ({ ...p, phone: true }))
+                                      }
+                                      placeholder="0712 345 678"
+                                      className="field-input field-input-compact"
+                                    />
+                                    {pesaTouched.phone &&
+                                    pesaPhoneValidation &&
+                                    !pesaPhoneValidation.ok ? (
+                                      <p
+                                        className="mt-1 mb-0 text-[11.5px] font-medium"
+                                        style={{ color: "#FB7185" }}
+                                      >
+                                        {pesaPhoneValidation.message}
+                                      </p>
+                                    ) : null}
+                                  </div>
+                                </div>
+
                                 <p
                                   className="m-0 text-[11.5px] leading-[1.55]"
                                   style={{ color: "var(--muted)" }}

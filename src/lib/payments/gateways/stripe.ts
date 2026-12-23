@@ -201,6 +201,142 @@ export async function retrieveStripeCheckoutSession(
 }
 
 /**
+ * Creates a Stripe PaymentIntent for inline PCI-DSS SAQ A Stripe Elements confirmation
+ * (`cardNumber`, `cardExpiry`, `cardCvc` mounted directly from js.stripe.com iframes).
+ */
+export async function createStripePaymentIntent(params: {
+  credentials: StripeCredentials;
+  reference: string;
+  customerEmail: string;
+  itemTitle: string;
+  amountMinor: number;
+  currency: PaymentCurrency;
+  metadata: Record<string, string>;
+}): Promise<{ paymentIntentId: string; clientSecret: string }> {
+  const keyCheck = validateStripeKeyMatchesMode(
+    params.credentials.secretKey,
+    params.credentials.mode,
+  );
+  if (!keyCheck.ok) {
+    throw new Error(keyCheck.message || "Stripe key mode mismatch.");
+  }
+
+  if (params.currency === "USD" && params.amountMinor < PAYMENT_LIMITS.CARD_MIN_USD_CENTS) {
+    throw new Error("Stripe minimum charge is $0.50 USD.");
+  }
+  if (params.currency === "KES" && params.amountMinor < PAYMENT_LIMITS.CARD_MIN_KES_MINOR) {
+    throw new Error("Minimum KES card charge is KES 70.");
+  }
+
+  const form = new URLSearchParams({
+    amount: String(params.amountMinor),
+    currency: params.currency.toLowerCase(),
+    capture_method: "automatic",
+    "payment_method_types[0]": "card",
+    receipt_email: params.customerEmail,
+    description: params.itemTitle.slice(0, 120),
+    "metadata[reference]": params.reference,
+  });
+
+  if (params.credentials.statementDescriptor?.trim()) {
+    form.set(
+      "statement_descriptor_suffix",
+      params.credentials.statementDescriptor
+        .trim()
+        .replace(/[^A-Za-z0-9 ]/g, "")
+        .slice(0, 22),
+    );
+  }
+
+  for (const [k, v] of Object.entries(params.metadata)) {
+    if (k && v) {
+      form.set(`metadata[${k}]`, v.slice(0, 200));
+    }
+  }
+
+  const response = await fetch(`${STRIPE_API_BASE}/payment_intents`, {
+    method: "POST",
+    headers: {
+      Authorization: buildStripeAuthHeader(params.credentials.secretKey),
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Idempotency-Key": `intent-${params.reference}`,
+    },
+    body: form.toString(),
+    signal: AbortSignal.timeout(15_000),
+  });
+
+  const data = (await response.json().catch(() => null)) as {
+    id?: string;
+    client_secret?: string;
+    error?: { message?: string };
+  } | null;
+
+  if (!response.ok || !data?.id || !data?.client_secret) {
+    throw new Error(
+      data?.error?.message || `Stripe PaymentIntent creation failed (HTTP ${response.status}).`,
+    );
+  }
+
+  return {
+    paymentIntentId: data.id,
+    clientSecret: data.client_secret,
+  };
+}
+
+export async function retrieveStripePaymentIntent(
+  credentials: StripeCredentials,
+  paymentIntentId: string,
+): Promise<{
+  id: string;
+  status: string;
+  amount: number | null;
+  currency: string | null;
+  metadataReference: string | null;
+  latestChargeId: string | null;
+}> {
+  const response = await fetch(
+    `${STRIPE_API_BASE}/payment_intents/${encodeURIComponent(paymentIntentId)}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: buildStripeAuthHeader(credentials.secretKey),
+      },
+      signal: AbortSignal.timeout(12_000),
+    },
+  );
+
+  const data = (await response.json().catch(() => null)) as {
+    id?: string;
+    status?: string;
+    amount?: number;
+    currency?: string;
+    latest_charge?: string | { id?: string } | null;
+    metadata?: Record<string, string>;
+    error?: { message?: string };
+  } | null;
+
+  if (!response.ok || !data?.id) {
+    throw new Error(
+      data?.error?.message || `Could not verify Stripe PaymentIntent (HTTP ${response.status}).`,
+    );
+  }
+
+  const latestChargeId =
+    typeof data.latest_charge === "string"
+      ? data.latest_charge
+      : data.latest_charge?.id ?? null;
+
+  return {
+    id: data.id,
+    status: data.status ?? "unknown",
+    amount: typeof data.amount === "number" ? data.amount : null,
+    currency: typeof data.currency === "string" ? data.currency.toUpperCase() : null,
+    metadataReference: data.metadata?.reference ?? null,
+    latestChargeId,
+  };
+}
+
+/**
  * Verifies the `Stripe-Signature` header over the exact raw request body text
  * using HMAC-SHA256, checking all v1 signatures and enforcing a 5-minute replay window.
  */

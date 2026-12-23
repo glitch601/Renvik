@@ -276,9 +276,16 @@ export function AuthCard({
         redirectTo?: string;
         message?: string;
         needsVerification?: boolean;
+        requiresAdminPortal?: boolean;
         email?: string;
         cooldownSeconds?: number;
       } | null;
+
+      if (data?.requiresAdminPortal) {
+        dispatchNavigationStart();
+        router.push(data.redirectTo || "/admin/login");
+        return;
+      }
 
       if (data?.needsVerification) {
         setPendingEmail(data.email || trimmedEmail);
